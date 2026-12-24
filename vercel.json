@@ -1,0 +1,15 @@
+{
+ "rewrites": [
+  {
+   "source": "/api/x",
+   "destination": "https://lomedpro.aorizoro.workers.dev/api/x"
+  }
+ ],
+ "redirects": [
+  {
+   "source": "/((?!api/).*)",
+   "destination": "https://lomedpro.github.io/$1",
+   "permanent": false
+  }
+ ]
+}
