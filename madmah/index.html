@@ -1427,7 +1427,8 @@ const EX={
 '3a':['תשפ״ג','מועד א׳','1RKLKl51AwRoZf4Y3HuJKR9Evabl5H1bD'],'3o':['תשפ״ג','מועד א׳','1tBB0CbVkHmAfS_5MpqaLsbVDKF72GE2U'],'3b':['תשפ״ג','מועד ב׳','1O83FdbVXOMxdhzG3As0iOqDKDYYu_wI5'],
 '2a':['תשפ״ב','מועד א׳','1_kGuWv5Jd-5RccemlGRp8HkeNBzUiNgd'],'2b':['תשפ״ב','מועד ב׳','1lmXZKkDwtsl_4-47VRS3jXut85RdFCrj'],'0a':['תש״פ','מועד א׳','1xhwHfX15DC994dBd3wUABKhlObypDIO0'],
 'ys':['תשע״ו','מועד א׳, סמסטר שנתי','18Wm4hxxgQrVYXMdqfsro7xyl41TSf9ot'],'da':['תשע״ד','מועד א׳','19wpkwjshWL9Paq2SMnYTF2een0BlFgrH'],'dp':['תשע״ד','מועד א׳','1bcsjvDJmXDYT2w_u6t8c-jfeAjms2kJn'],'db':['תשע״ד','מועד ב׳','19wpkwjshWL9Paq2SMnYTF2een0BlFgrH'],
-'ca':['תשע״ג','מועד א׳','1xUrgL1IaYLq0vYdlBqz9bl_87DoxAO69'],'cb':['תשע״ג','מועד ב׳','1xUrgL1IaYLq0vYdlBqz9bl_87DoxAO69']};
+'ca':['תשע״ג','מועד א׳','1xUrgL1IaYLq0vYdlBqz9bl_87DoxAO69'],'cb':['תשע״ג','מועד ב׳','1xUrgL1IaYLq0vYdlBqz9bl_87DoxAO69'],
+'4w':['תשפ״ד','בוחן אמצע שני','1L5WU6WJ9JjKX2DNYFuec5NmBuA8qsOh7'],'4x':['תשפ״ד','בוחן אמצע שני, אמריקאיות','10Ty3Cb7hCi5aAGFzSoA6i9Hb4ZzTTYOM'],'4u':['תשפ״ד','בוחן אמצע ראשון','1FJ6ARUOM_SUSaoaEjWZtznbpeZ017D3m'],'4v':['תשפ״ד','בוחן אמצע ראשון, אמריקאיות','16iMoVhfyZBiz63cPvSYOibnGr_RcF4j5'],'3q':['תשפ״ג','בוחן אמצע לדוגמה','1BMbMGbCg4tBcqY6stGoBNnvJ_RXMx2S4']};
 const XQ=[
 // ---------- תשפ״ו א ----------
 {id:'6a1',e:'6a',r:'חלק א׳, שאלה 1',t:'45',p:`<p>כתוב פונקציה בשם <code>merge</code> שתפקידה למזג שני מערכים של מספרים שלמים, הממוינים בסדר לא יורד, למערך שלישי, כך שהשלישי יהיה ממוין בסדר <b>לא עולה</b>, על ידי שימוש במצביעים בלבד. אין להשתמש כלל באינדקס.</p><p>הפונקציה מקבלת: <code>n</code>, גודל שני המערכים הראשונים (זהה). <code>arr1</code> ו־<code>arr2</code>, מערכים ממוינים בגודל n. <code>arr3</code>, מערך ריק בגודל 2n.</p><pre>arr1: 2 3 3 7      arr2: 4 5 7 10
@@ -3473,6 +3474,136 @@ int main()
 {id:'0a7',e:'0a',r:'חלק א׳, שאלה 7',T:['files'],p:'מהו הסדר הנכון לקריאת נתונים מקובץ, לפי מה שנלמד בהרצאות ובמעבדות?',o:['פתיחה, בדיקה אם הקובץ נפתח, קריאה, סגירה.','פתיחה, קריאה, בדיקה אם הקובץ נפתח, סגירה.','פתיחה, בדיקה אם הקובץ נפתח, קריאה.','פתיחה, קריאה, בדיקה אם הקובץ נפתח.','פתיחה, בדיקה אם לא הגענו לסוף הקובץ, בדיקה אם הקובץ נפתח, קריאה, סגירה.'],i:0,s:'אי אפשר לקרוא לפני שיודעים שהקובץ נפתח, ובסוף סוגרים.'}
 );
 Object.assign(XT,{'3o11b':'קליטת מנויים מקובץ','3b4b':'קליטת שמות מקובץ','2a4c':'main שכותב שמות לקובץ','2b4b':'main שקורא מספרים מקובץ','0a7':'סדר הפעולות בקריאה מקובץ'});
+// questions from the midterm quizzes of 5783 and 5784. every solution was compiled and run
+XQ.push(
+{id:'4w1',e:'4w',r:'חלק ב׳',T:['1','func'],p:`<p>נתון לוח: שורה של 5 משבצות. בכל משבצת יש אחד מאלה: ריק <code>E</code>, מפלצת <code>M</code>, דובדבן <code>C</code>, או השחקן <code>P</code> (מופיע פעם אחת בדיוק).</p>
+<p>בכל צעד השחקן זז משבצת אחת: ימינה אם נקלט <code>R</code>, שמאלה אם נקלט <code>L</code>. אם הוא "נופל" מהלוח, הוא חוזר מהצד השני (הלוח מעגלי).</p>
+<ul><li>עבר למשבצת עם דובדבן: מוסיפים לו 20 נקודות.</li><li>עבר למשבצת עם מפלצת: מספר הנקודות מתאפס.</li></ul>
+<p>כתבו פונקציה שמקבלת לוח מוכן, את גודל הלוח, את כיוון הצעד ואת מספר הנקודות כרגע. הפונקציה מרוקנת את התא שבו עמד השחקן, שמה את השחקן במקום החדש (הוא "אוכל" את מה שהיה שם), ומעדכנת את מספר הנקודות. זה ה־main הנתון:</p>`,code:R`int main()
+{
+    char game[5];
+    cout << "Enter a values: ";
+    for (int i = 0; i < 5; i++)
+        cin >> game[i];
+    int score = 100;
+    char direct;
+    cout << "Enter a direction: ";
+    cin >> direct;
+    play(game, 5, direct, score);
+    for (int i = 0; i < 5; i++)
+        cout << game[i];
+    cout << endl;
+    cout << "The score is: " << score;
+    return 0;
+}`,
+sol:R`void play(char game[], int size, char direct, int& score)
+{
+    int pos = 0;
+    while (game[pos] != 'P')      // where is the player?
+        pos++;
+
+    int next;
+    if (direct == 'R')
+        next = pos + 1;
+    else
+        next = pos - 1;
+    if (next == size)             // fell off the right side
+        next = 0;
+    if (next < 0)                 // fell off the left side
+        next = size - 1;
+
+    if (game[next] == 'C')        // check before erasing
+        score += 20;
+    if (game[next] == 'M')
+        score = 0;
+
+    game[pos] = 'E';
+    game[next] = 'P';
+}`,s:'שני דברים שקל לפספס. main קורא ל־<code>play</code> בלי לקבל ערך חזרה ואז מדפיס את <code>score</code>, ולכן <code>score</code> חייב לעבור לפי הפניה (<code>&</code>). ובודקים מה יש בתא החדש <b>לפני</b> ששמים שם P.'},
+{id:'4x1',e:'4x',r:'שאלה 1',T:['func'],p:'מה הפלט?',code:R`void mystery(int a, int& b) {
+    a++;
+    b++;
+}
+int main() {
+    int a = 9;
+    int b = 6;
+    mystery(b, a);
+    cout << a << endl << b;
+    return 0;
+}`,o:['9 ואחריו 6','10 ואחריו 7','9 ואחריו 7','10 ואחריו 6'],i:3,s:'השמות מבלבלים בכוונה. מה שקובע הוא <b>המקום</b>: הפרמטר השני הוא ההפניה, ושם נשלח a של main. לכן רק a גדל ל־10. b נשלח לפי ערך ונשאר 6.'},
+{id:'4x2',e:'4x',r:'שאלה 2',T:['5','1'],p:'מה הפלט?',code:R`void doSomething(int a[], int b[]) {
+    int* p = a;
+    int* q = b;
+    int count = 0;
+    while (*p++)
+        count++;
+    q += count;
+
+    p = a;
+    while (*p)
+        *q-- = *p++;
+}
+int main() {
+    int a[5] = { 6, 7, 8, 9 };
+    int b[5] = { 0 };
+    doSomething(a, b);
+    for (int i = 0; i < 5; i++)
+        cout << b[i] << " ";
+}`,o:['9 8 7 6 0','6 7 8 9 0','6 7 8 9 -858993460','0 6 7 8 9','0 9 8 7 6'],i:4,s:'התא החמישי של <code>a</code> הוא 0 (אתחול חלקי), ולכן הלולאות נעצרות שם ו־count הוא 4. <code>q</code> מתחיל בתא האחרון של <code>b</code> וזז שמאלה, ולכן המספרים נכנסים בסדר הפוך. התא הראשון של <code>b</code> נשאר 0.'},
+{id:'4u1',e:'4u',r:'חלק ב׳',T:['loops'],p:`<p>קולטים מספר שלם שמספר הספרות בו לא ידוע. בנו מספר חדש רק מהספרות שבמקומות האי זוגיים: אחדות, מאות וכן הלאה. הוסיפו קוד רק במקום המסומן.</p><pre>182      12
+1239656  1366
+1234567  1357</pre>`,code:R`int main() {
+    int num;
+    cin >> num;
+    int oddDigNum;
+    /*
+        Here you have to insert your code
+    */
+    cout << "The new number is: " << oddDigNum;
+    return 0;
+}`,
+sol:R`    oddDigNum = 0;
+    int place = 1;                       // 1, 10, 100...
+    while (num > 0)
+    {
+        oddDigNum += num % 10 * place;   // the digit goes to its new place
+        place *= 10;
+        num /= 100;                      // jump over one digit
+    }`,s:'הטריק: מחלקים ב־100 במקום ב־10, וכך מדלגים על כל ספרה שנייה. <code>place</code> דואג שהסדר לא יתהפך. ולא לשכוח ש־<code>oddDigNum</code> לא אותחל בקוד הנתון.'},
+{id:'4v1',e:'4v',r:'שאלה 1',T:['cond','loops'],p:'מה יהיה הפלט, משמאל לימין?',code:R`enum DIRECTION { UP, DOWN = 5, RIGHT, LEFT, STAY };
+int main() {
+    for (int i = 8; i >= 0; i--) {
+        switch (i) {
+        case UP: cout << "A";
+        case DOWN: cout << "B";
+            break;
+        case RIGHT: cout << "C";
+        case LEFT: cout << "D";
+            break;
+        case STAY: cout << "E";
+        default: cout << "F";
+            break;
+        }
+    }
+}`,o:['FEFDCDBFFFAB','EDCBFFFFA','FFEFDCDBFFAB','EFDCDBFFFFAB','BEDCDAB'],i:3,s:'<p>הערכים: <code>UP = 0, DOWN = 5, RIGHT = 6, LEFT = 7, STAY = 8</code></p><table><thead><tr><th>i</th><th>מה מודפס</th></tr></thead><tbody><tr><td>8</td><td>EF, כי אין break אחרי E</td></tr><tr><td>7</td><td>D</td></tr><tr><td>6</td><td>CD, שוב אין break</td></tr><tr><td>5</td><td>B</td></tr><tr><td>4 עד 1</td><td>F בכל פעם, דרך default</td></tr><tr><td>0</td><td>AB</td></tr></tbody></table>'},
+{id:'3q1',e:'3q',r:'חלק ב׳',T:['loops','func'],p:`<p>כתבו פונקציה <code>int fix(int num)</code> המקבלת מספר שלם ומסירה ממנו את כל הספרות האי־זוגיות. הפונקציה מחזירה את המספר החדש. אם אין בו ספרות אי־זוגיות, היא מחזירה אותו כפי שהוא.</p><p>לדוגמה, עבור 574236 היא תחזיר 426.</p>`,
+sol:R`int fix(int num)
+{
+    int result = 0, place = 1;
+    while (num > 0)
+    {
+        int digit = num % 10;
+        if (digit % 2 == 0)
+        {
+            result += digit * place;
+            place *= 10;          // only when a digit was added
+        }
+        num /= 10;
+    }
+    return result;
+}`,s:'<code>place</code> גדל רק כשהוספנו ספרה. אם מגדילים אותו בכל סיבוב, יישארו אפסים באמצע.'}
+);
+Object.assign(XT,{'4w1':'משחק הלוח: שחקן, מפלצות ודובדבנים','4x1':'mystery(b, a) עם הפניה','4x2':'להעתיק הפוך עם מצביעים','4u1':'רק ספרות במקום אי זוגי','4v1':'enum ו־switch בלולאה','3q1':'להסיר ספרות אי־זוגיות'});
 // quiz-material questions, split into chapters 1-5
 {const B={'6m0':'loops','6m1':'ops','6m2':'ops','6m3':'cond loops','6m4':'loops','6m5':'func','6m6':'ops','6m7':'cond','5a5':'loops','5a11':'func','5b5':'ops','5b11':'loops','4a7':'loops ops','4a9':'basics','4a11':'cond ops','3a4':'ops','3a5':'loops','3a7':'cond','3b1':'loops','3b5':'loops func','3b6':'func','0a1':'basics','0a2':'func','0a3':'ops loops','0a4':'loops','0a5':'cond','0a6':'func','ca3':'loops'};
 XQ.forEach(q=>{if(!q.T)q.T=[...q.t].flatMap(x=>x==='b'?B[q.id].split(' '):[x])});}
@@ -4783,10 +4914,11 @@ app.innerHTML=`<header class="band blue"><div><h1>מבוא למדמ״ח למבח
 <section class="band"><div class="gs">${GR.map(([t,h,a])=>{const z=h==='orange';return`<div class="gp ${a.length===3?'half':''}" data-h="${h}" style="--n:${z?2:a.length}"><h2>${t}</h2><div class="map">${z?fin1:''}${a.map(cell).join('')}</div></div>`}).join('')}</div></section>
 <section class="band demo"><div><p>${go('start',ic('eye')+'פעם ראשונה כאן? הסבר של דקה')}</p>
 ${acc('איך נראה המבחן',`<p>לפי תשפ״ו, מועד א׳: 150 דקות, עם דף נוסחאות.</p><ul><li><b>חלק א׳:</b> 2 שאלות כתיבה, 20 נקודות כל אחת.</li><li><b>חלק ב׳:</b> שאלה ארוכה עם סעיפים, 30 נקודות.</li><li><b>חלק ג׳:</b> 5 מתוך 6 שאלות אמריקאיות, 6 נקודות כל אחת. מי שעונה על כולן, נבדקות לו 5 באקראי.</li></ul>`)}
+<div data-h="purple">${acc('איך נראה בוחן אמצע שני',`<p>לפי תשפ״ד, השנה היחידה שמצאנו בה בוחן שני:</p><ul><li><b>חלק א׳:</b> 2 שאלות "מה הפלט". אחת על <a href="#func">העברת פרמטרים</a> ואחת על <a href="#${hash(CX('5'))}">מצביעים</a>.</li><li><b>חלק ב׳:</b> שאלת כתיבה אחת על <a href="#${hash(CX('1'))}">מערך</a>, בערך חצי שעה.</li></ul><p>שלושתן בדף, בשלב "ממבחנים" של הפרקים האלה. יש כאן גם את בוחן האמצע הראשון של תשפ״ו ושל תשפ״ד. מה נכנס השנה, לשאול את המרצה.</p>`)}</div>
 <div data-h="green">${acc('שלושה כללים למבחן',`<ul><li><b>"במצביעים בלבד"</b> פירושו בלי אינדקס בכלל. גם <code>*(arr + i)</code> אסור. מקדמים את המצביע.</li><li><b>הקצאה דינמית:</b> אחרי <code>new</code> בודקים שהמצביע אינו <code>nullptr</code>, ולפני <code>delete</code> בודקים שיש מה לשחרר.</li><li><b>חיפוש בינארי בנספח</b> יכול להחזיר אינדקס או <code>bool</code>. קוראים את הכותרת לפני שמשתמשים.</li></ul><p class="tag">לפי מצגות 7 ו־9 של אפרת עמר.</p>`)}</div>
 <div data-h="red">${acc('מה סומן כלא למבחן',`<ul>${NOTEX.map(x=>`<li>${x[0]}<br><span class="tag">${x[1]}</span></li>`).join('')}</ul><p class="tag">לפי המצגות של אפרת עמר, שעודכנו ב־15.12.2026. אם המרצה שלך אמר אחרת, הולכים לפיו.</p>`)}</div>
 ${acc('מה מכסה כל מעבדה ומטלה',`<table><thead><tr><th>קובץ</th><th>פרקים</th><th>נושאים</th></tr></thead><tbody>${COV.map(([f,k,t])=>`<tr><td style="white-space:nowrap"><a href="${D+F[f][1]}/view">${F[f][0].replace(' (באנגלית)','')}</a></td><td style="white-space:nowrap">${[...k].map(x=>`<a href="#${hash(CX(x))}" title="${kname(x)}">${CX(x)+1}</a>`).join(', ')}</td><td>${t}</td></tr>`).join('')}</tbody></table>
-<p>בדף יש ${XQ.length} שאלות אמיתיות: ממבחנים מתש״פ עד תשפ״ו, ועוד כמה שצוטטו במצגות מתשע״ג עד תשע״ו. בנוסף יש ${LQ.length} שאלות מהמצגות של אפרת עמר. התוכן עודכן ב־24.12.2026.</p>`)}</div></section>`}
+<p>בדף יש ${XQ.length} שאלות אמיתיות: ממבחנים ומבחני אמצע מתש״פ עד תשפ״ו, ועוד כמה שצוטטו במצגות מתשע״ג עד תשע״ו. בנוסף יש ${LQ.length} שאלות מהמצגות של אפרת עמר. התוכן עודכן ב־25.12.2026.</p>`)}</div></section>`}
 
 // ---- chapter ----
 const ST=[['l','שיעור','book','blue'],['r','הרצה','play','teal'],['m','מלכודות','warn','red'],['t','תרגול','pen','purple'],['x','ממבחנים','paper','orange']];
