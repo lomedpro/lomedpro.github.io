@@ -39,7 +39,7 @@ label{display:grid;gap:5px;font-weight:700}input,select,textarea{font:16px/1.5 A
 <section class="band st"><h2>4. מחברים ל־LomedPro</h2><p>רק כשהכול גמור, עברתם על הדף בעצמכם והוא באמת טוב. קלוד מכין קובץ ZIP אחרון, ושולחים אותו לאורי. הוא בודק, והקורס עולה לאתר תחת התואר והשנה שלו, עם השם שלכם.</p><p><a class="go" href="https://wa.me/972584088059">לכתוב לאורי</a></p></section>
 </main>
 <script>
-const DEG=["הנדסת תוכנה","מדעי המחשב"],HAVE={"120131":{"name":"אינפי 1","open":true,"id":"infi"},"120302":{"name":"בדידה","open":false,"id":"bdida"},"141001":{"name":"פיזיקה א׳ להנדסת תוכנה","open":false,"id":"physics-a"},"150005":{"name":"מבוא למדמ״ח","open":true,"id":"madmah"},"150301":{"name":"מערכות ספרתיות","open":true,"id":"digital"}},$=i=>document.getElementById(i),F=['n','c','d','y','l','x','g'];
+const DEG=["הנדסת תוכנה","מדעי המחשב"],HAVE={"120131":{"name":"אינפי 1","open":true,"id":"infi"},"120302":{"name":"בדידה","open":true,"id":"bdida"},"141001":{"name":"פיזיקה א׳ להנדסת תוכנה","open":false,"id":"physics-a"},"150005":{"name":"מבוא למדמ״ח","open":true,"id":"madmah"},"150301":{"name":"מערכות ספרתיות","open":true,"id":"digital"}},$=i=>document.getElementById(i),F=['n','c','d','y','l','x','g'];
 $('d').innerHTML=DEG.map(x=>'<option>'+x+'</option>').join('')+'<option value="">תואר אחר</option>';
 const q=new URLSearchParams(location.hash.slice(1));for(const k of['n','c','d','y'])if(q.get(k))$(k).value=q.get(k);
 const v=k=>$(k).value.trim(),text=()=>`תקרא את https://github.com/aorizoro/lomedpro ותעבוד בדיוק לפי הקובץ BUILD.md, שלב אחרי שלב.
