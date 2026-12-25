@@ -20,4 +20,8 @@ else if(p==='all')return say({me:false,courses:{}});else if(m==='GET')return say
 const r=await both({method:'POST',body:JSON.stringify({m,p,k,b}),keepalive:!!keep});
 if(r.ok&&p==='join'){const j=await r.clone().json();if(j.k)put(j.k)}
 if(r.ok&&p==='me'&&m==='DELETE')put('');
-return r}})();
+return r};
+// counts that this page was opened: once a day for each page on each device, without who. lp-mine: the owner's own devices are not counted
+window.lpHit=c=>{try{const L=localStorage,g='limud-hit-';if(L.getItem('lp-mine')||L.getItem(g+c)===day)return;L.setItem(g+c,day);const f=L.getItem(g+'all')!==day;if(f)L.setItem(g+'all',day);
+const n=navigator,i=/iPhone|iPad|iPod/.test(n.userAgent)||n.platform==='MacIntel'&&n.maxTouchPoints>1;
+lpApi('POST','hit',{c,w:'open',...(f?{f:1,t:matchMedia('(pointer:coarse)').matches?'ph':'pc',i:+i,a:+!!(n.standalone||matchMedia('(display-mode:standalone)').matches)}:{})}).catch(()=>{})}catch(e){}}})();

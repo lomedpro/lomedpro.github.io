@@ -1,9 +1,68 @@
-<!DOCTYPE html><html lang="he" dir="rtl"><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://lomedpro.aorizoro.workers.dev https://lomedprogithubio.vercel.app; manifest-src 'self'; worker-src 'self' blob:; base-uri 'none'; form-action 'none'"><script src="/v/api.js?e69fad0e" data-api="https://lomedpro.aorizoro.workers.dev/api/x" data-api2="https://lomedprogithubio.vercel.app/api/x"></script><script src="/v/phone.js?e69fad0e"></script><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>מספרים</title>
-<link rel="icon" href="/v/b/favicon.svg?263a5c45" type="image/svg+xml"><link rel="icon" href="/v/b/favicon-32.png?263a5c45" sizes="32x32" type="image/png"><link rel="apple-touch-icon" href="/v/b/apple-touch-icon.png?263a5c45"><link rel="manifest" href="/v/b/app.webmanifest?263a5c45"><meta name="apple-mobile-web-app-title" content="LomedPro"><link rel="stylesheet" href="/v/fonts.css?e69fad0e">
-<style>:root{color-scheme:light dark}body{font:17px/1.6 Assistant,Arial,sans-serif;max-width:760px;margin:auto;padding:28px 18px}input,button{font:inherit;min-height:46px;padding:6px 14px}table{border-collapse:collapse;width:100%;margin-top:18px}td,th{text-align:start;padding:8px;border-bottom:1px solid #8884}</style>
-<body><h1>כמה משתמשים</h1><p>רק ספירות, בלי שמות. "לומדים": כמה אנשים התקדמו באותו יום. "פתיחות": פעם אחת ביום לכל מכשיר.</p><form id="f"><input id="c" type="password" aria-label="הקוד שלך" placeholder="הקוד שלך" autocomplete="off"> <button>להציג</button></form><p id="m" role="status"></p><div id="t"></div>
+<!DOCTYPE html>
+<html lang="he" dir="rtl"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://lomedpro.aorizoro.workers.dev https://lomedprogithubio.vercel.app; manifest-src 'self'; worker-src 'self' blob:; base-uri 'none'; form-action 'none'"><script src="/v/api.js?69a343b0" data-api="https://lomedpro.aorizoro.workers.dev/api/x" data-api2="https://lomedprogithubio.vercel.app/api/x"></script><script src="/v/phone.js?69a343b0"></script><title>LomedPro במספרים</title>
+<link rel="icon" href="/v/b/favicon.svg?263a5c45" type="image/svg+xml"><link rel="icon" href="/v/b/favicon-32.png?263a5c45" sizes="32x32" type="image/png"><link rel="apple-touch-icon" href="/v/b/apple-touch-icon.png?263a5c45"><link rel="manifest" href="/v/b/app.webmanifest?263a5c45"><meta name="apple-mobile-web-app-title" content="LomedPro">
+<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<link rel="stylesheet" href="/v/fonts.css?69a343b0">
+<link rel="stylesheet" href="/v/katex/katex.min.css">
+<style>
+:root{color-scheme:light dark;--pro:light-dark(#3b5bdb,#7f97ff);--bg:light-dark(#fff,#14161f);--sf:light-dark(#f4f6fb,#1b1e2a);--ink:light-dark(#1b1f3b,#e6e9f5);--mute:light-dark(#555c78,#a5acc6);--line:light-dark(#d9dded,#343a52)}
+*{box-sizing:border-box;min-width:0}body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Assistant,Arial,sans-serif;overflow-x:clip}
+section,header{padding:30px max(18px,calc(50vw - 520px))}h1,h2,h3{font-family:"Secular One",Arial,sans-serif;font-weight:400;line-height:1.15;margin:0}h1{font-size:clamp(32px,7vw,44px)}h2{font-size:28px}h3{font-size:21px;margin:30px 0 4px}
+p{margin:6px 0 0;color:var(--mute);max-width:62ch}[hidden]{display:none!important}
+button,input{font:700 16px/1.2 Assistant,Arial,sans-serif;min-height:46px;border-radius:10px;padding:8px 16px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink)}button{cursor:pointer}form{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}form button,[aria-pressed=true]{background:light-dark(#3b5bdb,#3b5bdb);border-color:#3b5bdb;color:#fff}
+:focus-visible{outline:3px solid var(--pro);outline-offset:2px}
+.now{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:16px}.now b{display:block;font:400 46px/1 "Secular One",Arial,sans-serif}.now span{display:block;font-weight:700;margin-top:6px}.now small{font-size:15px;color:var(--mute)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:28px 48px}.two h3{margin-top:18px}
+.bars{direction:ltr;display:flex;align-items:flex-end;gap:3px;height:150px;margin-top:26px;border-bottom:1.5px solid var(--line)}.bars button{all:unset;position:relative;flex:1;height:100%;display:flex;align-items:flex-end;cursor:pointer}.bars i{display:block;width:100%;max-width:26px;margin:auto auto 0;border-radius:4px 4px 0 0;background:var(--pro)}.bars button:focus-visible{outline:3px solid var(--pro);border-radius:4px}
+.bars b,.bars em{position:absolute;inset-inline:-20px;text-align:center;font:700 14px/1 Assistant,Arial,sans-serif;bottom:calc(var(--h) + 6px)}.bars em{display:none;z-index:2;inset-inline:auto;left:50%;transform:translateX(-50%);direction:rtl;white-space:nowrap;background:var(--ink);color:var(--bg);padding:6px 9px;border-radius:7px}.bars button:is(:hover,:focus) em{display:block}.bars button:is(:hover,:focus) b{visibility:hidden}.bars button:first-child em{left:0;transform:none}.bars button:last-child em{left:auto;right:0;transform:none}
+.ax{direction:ltr;display:flex;justify-content:space-between;font-size:14px;color:var(--mute);margin-top:5px}
+#pick{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}.crs{background:var(--sf)}
+.key{display:flex;gap:18px;font-size:15px;margin:10px 0 4px}.key span::before{content:'';display:inline-block;width:14px;height:14px;border-radius:4px;background:var(--k);margin-inline-end:7px;vertical-align:-2px}
+.rows{list-style:none;margin:8px 0 0;padding:0}.rows li{display:grid;grid-template-columns:minmax(0,17em) minmax(0,1fr) 7em;gap:4px 16px;align-items:center;padding:8px 0;border-top:1px solid var(--line)}.rows .tr{position:relative;height:16px}.rows .tr i{position:absolute;inset-block:0;inset-inline-start:0;border-radius:4px 0 0 4px;background:var(--l)}.rows .tr i+i{background:var(--c)}.rows small{display:block;font-size:15px;color:var(--mute)}.rows .v{font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+.crs{--l:color-mix(in srgb,var(--c) 38%,var(--sf))}.st{list-style:none;padding:0;margin:8px 0 0}.st li{padding:9px 0;border-top:1px solid var(--line)}
+
+.katex{direction:ltr;unicode-bidi:isolate}table{border-collapse:collapse;margin-top:12px;font-size:15px}td,th{padding:5px 14px;border-bottom:1px solid var(--line);text-align:start}summary{cursor:pointer;font-weight:700;min-height:44px;padding:10px 0}.end{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center}
+@media(max-width:760px){.now{grid-template-columns:1fr 1fr}.two{grid-template-columns:1fr}.rows li{grid-template-columns:minmax(0,1fr) auto}.rows .tr{grid-column:1/-1;grid-row:2}}
+</style></head><body>
+<header><h1>LomedPro במספרים</h1><p>רק כמה, אף פעם לא מי. אין פה שמות, ואי אפשר לדעת מה עשה סטודנט מסוים.</p>
+<form id="f" hidden><input id="c" type="password" aria-label="הקוד שלך" placeholder="הקוד שלך" autocomplete="current-password"><button>להציג</button></form><p id="m" role="status"></p></header>
+<main id="main" hidden>
+<section style="padding-top:0"><h2>היום</h2><div class="now" id="now"></div><p id="dev" style="margin-top:18px"></p></section>
+<section style="padding-top:0"><h2>14 הימים האחרונים</h2><div class="two" id="days"></div></section>
+<section class="crs" id="crs"><h2>לפי קורס</h2><div id="pick" role="group" aria-label="בחירת קורס"></div><div id="one"></div></section>
+<section><details><summary>הכול בטבלה</summary><div id="tb" style="overflow-x:auto"></div></details><div class="end"><p>המכשיר הזה לא נספר, כדי שהכניסות שלך לא ישנו את המספרים.</p><button type="button" id="out">לשכוח את הקוד כאן</button></div></section>
+</main>
+<script src="/v/katex/katex.min.js"></script>
 <script>
-const W={open:'פתיחות',learn:'לומדים',new:'חדשים',join:'חיברו עוד מכשיר'};
-f.onsubmit=async e=>{e.preventDefault();const r=await lpApi('POST','numbers',{code:c.value}).catch(()=>0);if(!r||!r.ok){m.textContent='הקוד לא נכון.';return}
-const{rows}=await r.json(),tb=document.createElement('table');tb.innerHTML='<tr><th>יום<th>קורס<th>מה<th>כמה</tr>';for(const x of rows){const tr=tb.insertRow();for(const v of[x.d.split('-').reverse().slice(0,2).join('.'),x.c==='all'?'הכול':x.c,W[x.w]||x.w,x.n])tr.insertCell().textContent=v}m.textContent=rows.length?'':'עוד אין נתונים.';t.replaceChildren(tb)};
-</script>
+const $=i=>document.getElementById(i),L=localStorage,esc=s=>String(s).replace(/[&<>"]/g,c=>'&#'+c.charCodeAt()+';');
+const tx=s=>String(s).split(/\$([^$]+)\$/).map((p,i)=>i%2?katex.renderToString(p,{throwOnError:false,strict:false}):esc(p)).join('');
+const MIN=5; // below this many students a share says nothing, and could point at someone
+let D,NM,cur;
+async function load(code,typed){let r;try{r=await lpApi('POST','numbers',{code})}catch(e){}
+if(!r||!r.ok){$('f').hidden=false;$('m').textContent=r&&r.status===403?(typed?'הקוד לא נכון.':''):'השרת לא ענה. אפשר לנסות שוב עוד רגע.';return}
+D=await r.json();try{NM=await(await fetch('/v/names.json')).json()}catch(e){NM={}}
+try{L.setItem('lp-own',code);L.setItem('lp-mine',1)}catch(e){}$('f').hidden=true;$('m').textContent='';$('main').hidden=false;draw()}
+const at=(d,c,w)=>(D.rows.find(x=>x.d===d&&x.c===c&&x.w===w)||{}).n||0,back=n=>{const[y,m,d]=D.today.split('-').map(Number);return new Date(Date.UTC(y,m-1,d-n)).toISOString().slice(0,10)},sh=d=>d.split('-').slice(1).reverse().map(Number).join('.'),sum=(c,w,n)=>[...Array(n).keys()].reduce((a,i)=>a+at(back(i),c,w),0);
+const chart=(t,sub,c,w)=>{const v=[...Array(14).keys()].reverse().map(i=>[back(i),at(back(i),c,w)]),M=Math.max(1,...v.map(x=>x[1])),mi=v.findIndex(x=>x[1]===M);
+return`<div><h3>${t}</h3><p>${sub}</p><div class="bars">${v.map(([d,n],i)=>{const h=n?Math.max(2,100*n/M*.86):0;return`<button type="button" style="--h:${h}%" aria-label="${sh(d)}: ${n}"><i style="height:${h}%"></i>${n&&(i===mi||i===13)?`<b>${n}</b>`:''}<em>${n} ב־<bdi>${sh(d)}</bdi></em></button>`}).join('')}</div><div class="ax"><span>${sh(v[0][0])}</span><span>היום</span></div></div>`};
+function draw(){const y=back(1);
+$('now').innerHTML=[['dev','נכנסו'],['learn','למדו'],['new','לומדים חדשים'],['join','חיברו עוד מכשיר']].map(([w,t])=>`<div><b>${at(D.today,'all',w)}</b><span>${t}</span><small>אתמול ${at(y,'all',w)}</small></div>`).join('');
+const ph=sum('all','ph',7),pc=sum('all','pc',7),io=sum('all','ios',7),ia=sum('all','iosapp',7);
+$('dev').textContent=ph+pc?`בשבוע האחרון ${Math.round(100*ph/(ph+pc))}% מהכניסות היו מטלפון.${io?` באייפון, ${ia} מתוך ${io} כניסות היו ממסך הבית. מי שלא נכנס משם עלול לאבד את ההתקדמות.`:''}`:'';
+$('days').innerHTML=chart('נכנסו','מכשירים שפתחו דף כלשהו','all','dev')+chart('למדו','סטודנטים שהתקדמו באותו יום','all','learn');
+const ids=Object.keys(NM);cur=ids.includes(cur)?cur:ids.sort((a,b)=>sum(b,'open',14)-sum(a,'open',14))[0];
+$('pick').innerHTML=ids.map(i=>`<button type="button" data-i="${i}" aria-pressed="${i===cur}">${esc(NM[i].n)}</button>`).join('');$('pick').onclick=e=>{const b=e.target.closest('button');if(b){cur=b.dataset.i;draw();$('pick').querySelector(`[data-i="${cur}"]`).focus()}};one();
+$('tb').innerHTML='<table><tr><th>יום<th>איפה<th>מה<th>כמה</tr>'+D.rows.map(x=>`<tr><td>${sh(x.d)}<td>${esc(x.c==='all'?'כל האתר':x.c==='site'?'הדף הראשי':x.c==='build'?'איך בונים קורס':(NM[x.c]||{}).n||x.c)}<td>${esc({open:'פתיחות',dev:'מכשירים שנכנסו',learn:'למדו',new:'לומדים חדשים',join:'חיברו עוד מכשיר',did:'רעיונות ושאלות',ph:'מטלפון',pc:'ממחשב',ios:'מאייפון',iosapp:'מאייפון, ממסך הבית'}[x.w]||x.w)}<td>${x.n}</tr>`).join('')+'</table>'}
+function one(){const N=NM[cur],E=$('one');if(!N){E.innerHTML='';return}$('crs').style.setProperty('--c',N.c);
+const T=Object.fromEntries(D.marks.filter(x=>x.c===cur).map(x=>[x.w,x.n])),g=k=>T[k]||0,P=g('p:all');
+let h=`<h3>${esc(N.n)}</h3><p>${P===1?'סטודנט אחד התחיל':P+' סטודנטים התחילו'} ללמוד. היום ${at(D.today,cur,'open')} פתיחות ו־${at(D.today,cur,'learn')} לומדים. בשבוע האחרון ${sum(cur,'open',7)} פתיחות, ו־${sum(cur,'did',7)} רעיונות ושאלות.</p>`;
+if(!P){E.innerHTML=h+'<p>כשיתחילו ללמוד, יופיע כאן באיזה פרק נעצרים ובאילו שאלות טועים.</p>';return}
+const M=Math.max(1,...N.ch.map(([k])=>g('s:'+k)));
+h+=`<h3>איפה נעצרים</h3><div class="key"><span style="--k:var(--l)">התחילו את הפרק</span><span style="--k:var(--c)">הגיעו לשאלה שבסוף</span></div><ol class="rows">${N.ch.map(([k,t])=>{const s=g('s:'+k),e=Math.min(s,g('t:c'+k));return`<li><span>${tx(t)}${g('k:'+k)?`<small>${g('k:'+k)} סימנו שכבר יודעים</small>`:''}</span><span class="tr"><i style="width:${100*s/M}%"></i><i style="width:${100*e/M}%"></i></span><span class="v">${s?`${e} מתוך ${s}`:'0'}</span></li>`}).join('')}</ol>`;
+const dr=[];for(const[k,t,I]of N.ch)for(let i=1;i<I.length;i++){const a=g(`i:${k}.${I[i-1][0]}`),b=g(`i:${k}.${I[i][0]}`);if(a>=MIN&&b<a*.8)dr.push([1-b/a,t,I[i-1][1],I[i][1],a,b])}dr.sort((a,b)=>b[0]-a[0]);
+if(dr.length)h+=`<h3>רעיונות שהרבה עוצרים לפניהם</h3><p>אולי ההסבר שם ארוך או לא ברור.</p><ul class="st">${dr.slice(0,5).map(x=>`<li><b>${tx(x[3])}</b><br>${tx(x[1])}: ${x[4]} הבינו את "${tx(x[2])}", ורק ${x[5]} המשיכו לזה.</li>`).join('')}</ul>`;
+const q=Object.entries(N.q).map(([k,v])=>[g('t:'+k),g('w:'+k),...v]).concat(N.ch.map(([k,t])=>[g('t:c'+k),g('w:c'+k),'השאלה שבסוף הפרק',t,k])).filter(x=>x[0]>=MIN&&x[1]).sort((a,b)=>b[1]/b[0]-a[1]/a[0]||b[0]-a[0]),cn=k=>(N.ch.find(c=>c[0]===k)||[])[1]||'';
+h+=`<h3>השאלות שהכי טועים בהן</h3>${q.length?`<ol class="rows">${q.slice(0,12).map(x=>`<li><span>${tx(x[2])}<small>${esc(x[3])}${x[3]===cn(x[4])?'':` · ${tx(cn(x[4]))}`}</small></span><span class="tr"><i style="width:100%"></i><i style="width:${100*x[1]/x[0]}%"></i></span><span class="v">${x[1]} מתוך ${x[0]} טעו</span></li>`).join('')}</ol>`:`<p>עוד אין שאלה ש־${MIN} סטודנטים ניסו וטעו בה.</p>`}`;E.innerHTML=h}
+$('f').onsubmit=e=>{e.preventDefault();load($('c').value.trim(),1)};$('out').onclick=()=>{try{L.removeItem('lp-own');L.removeItem('lp-mine')}catch(e){}location.reload()};
+let had='';try{had=L.getItem('lp-own')||''}catch(e){}if(had)load(had);else $('f').hidden=false;
+</script></body></html>

@@ -4,9 +4,8 @@
 // how often to save: the first QUICK saves go out within seconds, so another device sees them right away. after that one more is allowed every GAP,
 // because the free daily limit is shared by everyone
 let left=QUICK,since=Date.now();const wait=()=>{const n=Date.now(),k=Math.floor((n-since)/GAP);if(k){left=Math.min(QUICK,left+k);since+=k*GAP}return left>0?Math.max(0,last+4000-n):since+GAP-n};
-const today=new Date().toLocaleDateString('sv-SE');
 const api=lpApi;
-try{if(localStorage.getItem('limud-hit-'+C)!==today){localStorage.setItem('limud-hit-'+C,today);api('POST','hit',{c:C,w:'open'}).catch(()=>{})}}catch(e){}
+lpHit(C);
 if(window.claude&&claude.use)return;
 let rev=0,cb=null,last=0,pend=null,timer=0,seen=false,sent='',bye='',pulled=0,dev='';
 const snap=d=>cb&&cb({metadata:{fromCache:false,hasPendingWrites:false},exists:!!d,data:()=>d});

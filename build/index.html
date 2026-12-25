@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="he" dir="rtl"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://lomedpro.aorizoro.workers.dev https://lomedprogithubio.vercel.app; manifest-src 'self'; worker-src 'self' blob:; base-uri 'none'; form-action 'none'"><script src="/v/api.js?e69fad0e" data-api="https://lomedpro.aorizoro.workers.dev/api/x" data-api2="https://lomedprogithubio.vercel.app/api/x"></script><script src="/v/phone.js?e69fad0e"></script><title>איך בונים קורס, LomedPro</title>
+<html lang="he" dir="rtl"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://lomedpro.aorizoro.workers.dev https://lomedprogithubio.vercel.app; manifest-src 'self'; worker-src 'self' blob:; base-uri 'none'; form-action 'none'"><script src="/v/api.js?69a343b0" data-api="https://lomedpro.aorizoro.workers.dev/api/x" data-api2="https://lomedprogithubio.vercel.app/api/x"></script><script src="/v/phone.js?69a343b0"></script><title>איך בונים קורס, LomedPro</title>
 <link rel="icon" href="/v/b/favicon.svg?263a5c45" type="image/svg+xml"><link rel="icon" href="/v/b/favicon-32.png?263a5c45" sizes="32x32" type="image/png"><link rel="apple-touch-icon" href="/v/b/apple-touch-icon.png?263a5c45"><link rel="manifest" href="/v/b/app.webmanifest?263a5c45"><meta name="apple-mobile-web-app-title" content="LomedPro">
 <meta property="og:type" content="website"><meta property="og:site_name" content="LomedPro"><meta property="og:title" content="איך בונים קורס, LomedPro"><meta property="og:description" content="בונים דף לימוד לקורס שלכם ביחד עם הקלוד שלכם. לא צריך לדעת לתכנת."><meta property="og:url" content="https://lomedpro.github.io/build/"><meta property="og:image" content="https://lomedpro.github.io/v/b/share.jpg?263a5c45"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="description" content="איך בונים דף לימוד לקורס שלכם ביחד עם הקלוד שלכם: מה מכינים, מה שולחים לו, ואיך מחברים ל־LomedPro.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<link rel="stylesheet" href="/v/fonts.css?e69fad0e">
+<link rel="stylesheet" href="/v/fonts.css?69a343b0">
 <style>
 :root{color-scheme:light dark;--pro:#3b5bdb;--bg:light-dark(#fff,#14161f);--sf:light-dark(#f4f6fb,#1b1e2a);--ink:light-dark(#1b1f3b,#e6e9f5);--mute:light-dark(#555c78,#a5acc6);--line:light-dark(#d9dded,#343a52);--link:light-dark(#2f4cc4,#a9b9ff);
 /* course colours, exactly as in MoodlePro */
@@ -28,7 +28,7 @@ label{display:grid;gap:5px;font-weight:700}input,select,textarea{font:16px/1.5 A
 #warn{padding:11px 14px;border-radius:10px;background:light-dark(#fff3cf,#3a3216);margin-top:16px}#warn[hidden]{display:none}
 #msg{margin-top:20px;padding:16px;border-radius:12px;border:1.5px solid var(--line);border-inline-start:6px solid var(--pro);background:var(--bg);white-space:pre-wrap;overflow-wrap:anywhere;max-width:760px}
 .cp{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;margin-top:14px}.go{border:0;font:700 17px/1.2 Assistant,Arial,sans-serif;cursor:pointer}#ok{font-weight:700;color:light-dark(#1b6a30,#9be0a8)}
-</style><script src="/v/keep.js?e69fad0e" defer></script></head><body>
+</style><script src="/v/keep.js?69a343b0" defer></script></head><body>
 <header class="band"><div class="by"><a href="/"><img src="/v/b/logo.svg?263a5c45" alt="">LomedPro</a></div><h1>איך בונים קורס</h1><p class="lead">הקלוד שלכם קורא, ממיין ובונה. אתם מביאים את החומר, יודעים מה המרצה אוהב לשאול, ואומרים מתי הסבר לא מובן. לא צריך לדעת לתכנת.</p></header>
 <main>
 <section class="band st"><h2>1. מכינים תיקייה בדרייב</h2><p>לפי סדר חשיבות:</p><ol><li><b>מבחנים משנים קודמות,</b> ופתרונות אם יש. מהם יוצא מה חשוב ומה לא.</li><li>דף הנוסחאות שמצורף למבחן, וסילבוס.</li><li>תרגילים עם פתרונות.</li><li>סיכומים והרצאות. סיכום של מישהו אחר? שואלים אותו קודם.</li></ol></section>
@@ -52,4 +52,4 @@ const v=k=>$(k).value.trim(),text=()=>`תקרא את https://github.com/aorizoro
 const draw=()=>{$('msg').textContent=text();$('ok').textContent='';const h=HAVE[v('c')];$('warn').hidden=!h;if(h)$('warn').textContent=h.open?`לקורס הזה כבר יש דף (${h.name}). יש לכם מה להוסיף? תכתבו לאורי לפני שמתחילים.`:`כבר אוספים חומר ל${h.name}. תכתבו לאורי לפני שמתחילים, שלא יעבדו שניים על אותו דבר.`};
 $('f').addEventListener('input',draw);$('f').addEventListener('submit',e=>e.preventDefault());draw();
 $('cp').onclick=async()=>{const m=['n','c','g'].filter(k=>!v(k)).length;try{await navigator.clipboard.writeText(text())}catch(e){const r=document.createRange();r.selectNodeContents($('msg'));const s=getSelection();s.removeAllRanges();s.addRange(r);try{document.execCommand('copy')}catch(x){}}$('ok').textContent=m?'הועתק. נשאר להשלים את הקווים הריקים.':'הועתק! מדביקים בשיחה חדשה בקלוד.'};
-</script></body></html>
+</script><script>lpHit('build')</script></body></html>
