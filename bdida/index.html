@@ -121,6 +121,8 @@ b.c-blue,b.c-teal,b.c-green,b.c-purple,b.c-pink,b.c-red,b.c-orange,b.c-yellow{co
 .stepper .ctl{display:grid;grid-template-columns:1fr 2fr 1fr;gap:6px;max-width:460px;margin-top:14px}
 .bg .no,.bg .yes{overflow-x:auto}.freq{font-weight:700;color:var(--h)}.ex .katex{white-space:nowrap}.ex .lng .katex{white-space:normal}.opts .katex-display{margin:0!important}
 .nt{justify-content:flex-start;text-align:start;gap:12px;padding:10px 20px;max-width:100%;line-height:1.35}.nt small{display:block;font-size:15px}
+.pf{margin:10px 0 14px}.pf>summary{display:inline-flex;align-items:center;gap:7px;cursor:pointer;list-style:none;border:1px solid var(--line);border-radius:999px;padding:8px 16px;font-weight:700;color:var(--h,inherit)}.pf>summary::-webkit-details-marker{display:none}.pf[open]>summary{background:var(--t)}.pf ol{margin:12px 0 0;padding-inline-start:26px}.pf li{padding:4px 0 6px;border-bottom:1px solid var(--line)}.pf li:last-child{border:0}.pf li p{margin-bottom:4px}
+@media print{nav,.noprint,.modes,.row,header .row,#kit-tip{display:none!important}body{background:#fff!important}details{break-inside:avoid}.ex{border:0!important;border-bottom:1px solid #999!important}.pf>summary{border:0;padding:0}}
 .hws{margin-bottom:38px}.hwg h2,.hwg h3{margin-bottom:6px}.nw{max-width:62ch}.nw b{color:var(--h)}.hwg .go{min-height:40px;padding:4px 12px;font-size:15px;border-radius:999px;display:inline-flex;align-items:center;gap:6px}.hwi:not(:empty){padding:12px 16px;margin:6px 0 14px;border-radius:12px;background:var(--t);max-width:68ch}.hwi>:last-child,.hwb>p:last-child{margin-bottom:0}
 .hwq{border:1.5px solid var(--line);border-radius:12px;background:var(--card);padding:12px 14px 6px;margin-bottom:10px;max-width:860px;scroll-margin-top:70px}.hwq.hit{border-color:var(--h);box-shadow:0 0 0 2px var(--h)}.hwq>p{margin:4px 0 8px}.hwq .hp{margin:8px 0}.hwb{margin:0 0 10px;max-width:none;overflow-x:auto}
 .hwh{display:flex;gap:10px;align-items:center;margin-bottom:4px}.hwh span{font-size:14px;color:var(--mute);border:1px solid var(--line);border-radius:999px;padding:0 10px;line-height:24px}.hwh .mu{color:var(--orange);background:var(--orange-t);border-color:var(--orange-l);font-weight:700}.hwh i{margin-inline-start:auto;font-style:normal;color:var(--green)}.hwh i.err{color:var(--red)}
@@ -174,6 +176,7 @@ Object.assign(COURSE,{
   {t:'אולי בבוחן, בטוח במבחן',hue:'pink',ch:['ie']},
   {t:'למבחן: קבוצות ויחסים',hue:'green',ch:['sets','rel','eq','ord']},
   {t:'למבחן: פונקציות ועוצמות',hue:'orange',ch:['fun','card','proofs']}],
+ links:[['when-thm','book','כל המשפטים, עם הוכחות מלאות']],
  first:['rec','solve','count','arr','bars','ie','card','proofs'],
  firstWhy:'קודם מה שבטוח נמצא במבחן של השנה: רקורסיה, קומבינטוריקה, עוצמות ושאלת ההוכחה. אחר כך מה שחוזר הכי הרבה.',
  hwNote:'שבעת דפי האימון שבמודל, כל הסעיפים. הם לא להגשה: מה שמגישים אלה התרגילים הממוחשבים במודל (על כל הנושאים), ואת השאלות שלהם אין לנו. מי שעובר על הדפים האלה מוכן גם אליהם.',
@@ -965,7 +968,7 @@ add({k:'eq',t:'יחסי שקילות',glyph:'$[a]$',
 **טרנזיטיבי:** אם אני כמוך ואתה כמו רן, אני כמו רן.
 "גרים פחות מקילומטר זה מזה" הוא **לא** יחס שקילות: אני קרוב אליך, אתה קרוב לרן, אבל אולי אני רחוק מרן.
 > **$5\mid n$** אומר "5 מחלק את $n$", כלומר יש שלם $k$ כך ש־$n=5k$. בכל הוכחה עם $\mid$ השורה הראשונה היא לכתוב את ה־$k$.
-**אם התנאי הוא "$f(a)=f(b)$"** אפשר להוכיח בשורה: שוויון הוא רפלקסיבי, סימטרי וטרנזיטיבי.`,
+**אם התנאי הוא "$f(a)=f(b)$"** אפשר להוכיח בשורה: שוויון הוא רפלקסיבי, סימטרי וטרנזיטיבי. והמחלקה של $a$ היא כל מי שקיבל אותו ערך: $f^{-1}(\{f(a)\})$.`,
   ask:{p:R`על $ℤ$: $aRb$ כאשר $a+b$ זוגי. האם זה יחס שקילות?`,o:['כן','לא, הוא לא רפלקסיבי','לא, הוא לא סימטרי','לא, הוא לא טרנזיטיבי'],i:0,keep:1,s:R`$a+b$ זוגי בדיוק כשלשניהם אותה זוגיות. "אותו משהו".`,why:{1:R`$a+a=2a$ זוגי.`,2:R`$a+b=b+a$`,3:R`$a+c=(a+b)+(b+c)-2b$, זוגי.`}},
   now:'אתה יודע לפתור את סעיף א׳ של כל שאלת שקילות.'},
  {id:'class',t:'מחלקות וקבוצת המנה',say:'המחלקה של a היא כל מי שביחס איתו. קבוצת המנה היא אוסף המחלקות.',fig:'mod',
@@ -1086,7 +1089,8 @@ add({k:'fun',t:'פונקציות',glyph:'$f:A→B$',
 עכשיו מתרגמים בעזרת הנתון: $g(2a+3)=g(2b+3)$.
 עכשיו משתמשים בזה ש־$g$ חח״ע: $2a+3=2b+3$. ומכאן $a=b$.
 > סדר קבוע: **כותבים מה רוצים, מתרגמים להגדרה, משתמשים בנתון, ומסיימים.**
-**להוכיח "על":** "יהי $m$". מחפשים מועמד. אם $f$ על ורוצים ש־$g$ על: יש $n$ עם $f(n)=m$, כלומר $g(2n+3)=m$. המועמד הוא $2n+3$.`,
+**להוכיח "על":** "יהי $m$". מחפשים מועמד. אם $f$ על ורוצים ש־$g$ על: יש $n$ עם $f(n)=m$, כלומר $g(2n+3)=m$. המועמד הוא $2n+3$.
+**להוכיח "לא חח״ע":** אם $f$ על, אז כבר בנקודות $5,7,9,…$ הפונקציה $g$ מקבלת את כל הערכים. לכן הערך $g(1)$ הופיע כבר בעוד נקודה, ו־$g$ לא חח״ע. מחפשים **נקודה שהנתון לא מדבר עליה**.`,
   ask:{p:R`$f:A→A$ ו־$f∘f$ חח״ע. מה בטוח? (תשפ״ב)`,o:[R`$f$ חח״ע`,R`$f$ על`,R`$f=I_A$`,R`$f$ הפיכה`],i:0,s:R`$f(a)=f(b) ⇒ f(f(a))=f(f(b)) ⇒ a=b$.`,why:{1:R`$f(n)=n+1$ על $ℕ$.`,2:R`$f(n)=n+1$.`,3:'צריך גם על.'}},
   now:'אתה יודע להוכיח טענות על פונקציות לא ידועות.'},
  {id:'comp',t:'הרכבה',say:'קודם הפנימית, אחר כך החיצונית.',
@@ -1096,7 +1100,9 @@ add({k:'fun',t:'פונקציות',glyph:'$f:A→B$',
 | $f,g$ על | $g∘f$ על |
 | $g∘f$ חח״ע | [b:הפנימית] $f$ חח״ע |
 | $g∘f$ על | [o:החיצונית] $g$ על |
-הדוגמה הנגדית לכל השאר: $\{1\}→\{1,2\}→\{1\}$.`,
+| $g∘f$ חח״ע ו־$f$ על | גם $g$ חח״ע |
+| $g∘f$ על ו־$g$ חח״ע | גם $f$ על |
+כל מה שלא בטבלה לא בטוח. הדוגמה הנגדית: $\{1\}→\{1,2\}→\{1\}$.`,
   write:[[R`$g∘f$ חח״ע, אז $f$ חח״ע`,R`$f(a)=f(b) ⇒ g(f(a))=g(f(b)) ⇒ a=b$`],[R`$g∘f$ על, אז $g$ על`,R`יהי $c$. יש $a$: $g(f(a))=c$. המקור: $f(a)$`]],
   zero:R`שני אוטובוסים: מהבית לתחנה המרכזית ($f$), ומשם לעיר ($g$).
 **אם בסוף כל אחד הגיע לעיר אחרת** (ההרכבה חח״ע), אז בתחנה המרכזית הם בטוח היו ברציפים שונים. אם שניים היו נפגשים ברציף, הם היו ממשיכים יחד. לכן **הראשונה** חח״ע.
@@ -1226,7 +1232,8 @@ add({k:'proofs',t:'שאלה 1: הגדרות והוכחות',glyph:'מ.ש.ל',
  {id:'how',t:'איך נראית שאלה 1',say:'סעיף א׳: לכתוב הגדרה, 3 נקודות. סעיף ב׳: להוכיח משפט מההרצאה, 12 נקודות.',
   body:R`זה המבנה של תשפ״ז. במבחן לדוגמה: הגדירו $|A|<|B|$, והוכיחו $|ℕ|<|(0,1)|$.
 [r:לא מצאנו רשימה רשמית] של המשפטים שצריך לדעת להוכיח. כאן נמצאים המשפטים שמוכחים בסיכומים הרשמיים שבמודל, וכאלה שכבר נשאלו. אם המרצה נתן רשימה, היא קובעת.
-בוחרים 5 מתוך 6 שאלות, אז אפשר גם לוותר על שאלה 1. אבל מי שלמד 8 הוכחות מקבל כאן 15 נקודות בלי הפתעות.`,
+בוחרים 5 מתוך 6 שאלות, אז אפשר גם לוותר על שאלה 1. אבל מי שלמד 8 הוכחות מקבל כאן 15 נקודות בלי הפתעות.
+<a href="#when-thm">כל המשפטים בדף אחד, עם הוכחות מלאות</a>`,
   write:[['הגדרה טובה','מתחילה ב"תהיינה..." ומסתיימת בתנאי מדויק'],['הוכחה טובה','נתון, מה צריך, צעדים עם סיבה, "מ.ש.ל."']],
   zero:R`**מה ההבדל בין הגדרה למשפט?** הגדרה היא החלטה איך קוראים למשהו. אין מה להוכיח, צריך לזכור. משפט הוא טענה שנובעת מההגדרות, ואותה מוכיחים.
 **איך לומדים הוכחה?** לא בעל פה. זוכרים את **הרעיון במשפט אחד**, ואת השלבים בונים ממנו:
@@ -1344,6 +1351,137 @@ COURSE.when=COURSE.$.fx([
 ['עוצמות','card','"הוכיחו $|A|=|B|$"','פונקציה חח״ע ועל, או שתי חח״ע (קנטור–ברנשטיין).','לתת פונקציה בלי להוכיח שהיא חח״ע ועל.'],
 ['עוצמות','proofs','"הוכיחו $|A|<|B|$"','שני חלקים: יש חח״ע, ו**אין** על. לרוב אלכסון.','להראות רק שהפונקציה שלכם לא על.']
 ].map(([g,ch,s,d,m])=>({g,ch,s,d,m})));
+}
+{ // 61-thm.js
+// all the theorems. g 0 = already asked in an exam, 1 = proved in the course's own summaries, 2 = given without a proof. pf: n = line-by-line proof n of the chapter
+const{i,m}=COURSE.$;
+COURSE.thmHead='שאלה 1 במבחן היא הגדרה והוכחת משפט, 15 נקודות. כאן כל המשפטים שמצאנו, עם הוכחה מלאה. מתחילים מאלה שכבר נשאלו.';
+COURSE.thmG=[
+ ['1. כבר נשאלו במבחנים','לומדים כל הוכחה לפי <b class="c-orange">הטריק</b>, ואז כותבים אותה לבד על דף.'],
+ ['2. מוכחים בסיכומים הרשמיים שבמודל','עוד לא ראינו אותם במבחן, אבל שאלה 1 השנה יכולה להיות כל אחד מהם. רשימה רשמית לא מצאנו, ומה שהמרצה אומר קובע.'],
+ ['3. בלי הוכחה: רק לנסח ולהשתמש','']];
+COURSE.thm=[
+ {g:0,t:'$|ℕ|<|(0,1)|$',ch:'proofs',y:'המבחן לדוגמה של תשפ״ז',c:'$ℕ$ הטבעיים, $(0,1)$ קטע פתוח.',r:'יש חח״ע מ־$ℕ$ ל־$(0,1)$, ואין אף פונקציה על.',k:'האלכסון: מספר ששונה מהמספר ה־$n$ בספרה ה־$n$.',pf:0},
+ {g:0,t:'$|ℚ|=|ℕ|$',ch:'card',y:'תשפ״ו',c:'$ℚ$ הרציונליים.',r:'$ℚ$ בת מנייה, ועוצמתה $ℵ_0$.',k:'שבר מצומצם הוא זוג: מונה ומכנה.',pf:[
+  ['כיוון קל.',R`$ℕ⊆ℚ$, ולכן $|ℕ|≤|ℚ|$.`],
+  ['כל רציונלי כותבים בדרך אחת כשבר מצומצם $\\frac{a}{b}$ עם $b>0$. מגדירים',R`$h:ℚ→ℤ×ℕ$ , $h(\frac{a}{b})=(a,b)$`],
+  ['$h$ חח״ע.',R`אם $(a,b)=(c,d)$ אז $\frac{a}{b}=\frac{c}{d}$.`],
+  ['$ℤ×ℕ$ בת מנייה, כמכפלה של שתי קבוצות בנות מנייה.',R`$|ℚ|≤|ℤ×ℕ|=ℵ_0$`],
+  ['קנטור–שרדר–ברנשטיין.',R`$|ℕ|≤|ℚ|≤|ℕ|$ , ולכן $\gn{|ℚ|=|ℕ|}$ . ∎`]]},
+ {g:0,t:'$|(0,1)|=|ℝ|$',ch:'card',y:'תשפ״ו',c:'',r:'לקטע הקטן ולכל הישר יש אותה עוצמה.',k:'טנגנס, אחרי שמותחים את $(0,1)$ לקטע $(-\\frac{π}{2},\\frac{π}{2})$.',pf:[
+  ['מגדירים.',R`$f:(0,1)→ℝ$ , $f(x)=\tan(πx-\frac{π}{2})$`],
+  ['חח״ע: כש־$x$ עובר על $(0,1)$, הזווית עוברת על $(-\\frac{π}{2},\\frac{π}{2})$, ושם טנגנס עולה ממש.',R`$x_1≠x_2 ⇒ f(x_1)≠f(x_2)$`],
+  ['על: יהי $y∈ℝ$. המקור שלו:',R`$x=\frac{\arctan y+\frac{π}{2}}{π}$`],
+  ['הוא באמת בקטע, כי $\\arctan y$ בין $-\\frac{π}{2}$ ל־$\\frac{π}{2}$.',R`$0<x<1$ , ו־$f(x)=\tan(\arctan y)=y$ . ∎`]]},
+ {g:0,t:'$f$ הפיכה מימין אם ורק אם היא על',ch:'fun',y:'תשפ״ה. ההגדרה בתש״פ',c:'$f:A→B$. הפיכה מימין: יש $g:B→A$ עם $f∘g=I_B$.',r:'יש הפוכה מימין ⇔ $f$ על.',b:'לא מתבלבלים: $I_B$, כי מתחילים ומסיימים ב־$B$.',k:'$g$ בוחרת לכל $b$ מקור אחד.',pf:[
+  ['כיוון אחד: נתונה $g$ עם $f∘g=I_B$. יהי $b∈B$.',R`$f(g(b))=b$ , ולכן $g(b)$ הוא מקור של $b$, ו־$f$ על.`],
+  ['הכיוון השני: $f$ על. לכל $b∈B$ יש לפחות מקור אחד. בוחרים אחד מהם, $a_b$.',R`$g(b)=a_b$`],
+  ['בודקים.',R`$f(g(b))=f(a_b)=b$ לכל $b$ , ולכן $f∘g=I_B$ . ∎`]]},
+ {g:0,t:'$f$ הפיכה משמאל אם ורק אם היא חח״ע',ch:'fun',y:'תשפ״ה',c:'$f:A→B$ ו־$A≠∅$. הפיכה משמאל: יש $g:B→A$ עם $g∘f=I_A$.',r:'יש הפוכה משמאל ⇔ $f$ חח״ע.',k:'$g$ מחזירה כל תמונה למקור שלה. מי שאין לו מקור הולך לאיבר קבוע.',pf:[
+  ['כיוון אחד: נתונה $g$ עם $g∘f=I_A$. נניח $f(a)=f(a\')$.',R`$a=g(f(a))=g(f(a'))=a'$ , ולכן $f$ חח״ע.`],
+  ['הכיוון השני: $f$ חח״ע. בוחרים איבר קבוע $a_0∈A$, ומגדירים $g(b)$:',R`אם ל־$b$ יש מקור $a$, אז $g(b)=a$. המקור יחיד, כי $f$ חח״ע.
+אם ל־$b$ אין מקור, אז $g(b)=a_0$.`],
+  ['בודקים.',R`$g(f(a))=a$ לכל $a$ , ולכן $g∘f=I_A$ . ∎`]]},
+ {g:0,t:'מה לומדים מהרכבה',ch:'fun',y:'תשפ״ד, ותרגיל 3',c:'$f:A→B$ ו־$g:B→C$.',r:'אם $g∘f$ חח״ע אז $f$ חח״ע. אם $g∘f$ על אז $g$ על.',b:'$\\{1\\}→\\{1,2\\}→\\{1\\}$: ההרכבה חח״ע ועל, $f$ לא על ו־$g$ לא חח״ע.',k:'חח״ע לפנימית, על לחיצונית.',pf:[
+  ['חח״ע: נניח $f(a)=f(a\')$. מפעילים $g$.',R`$g(f(a))=g(f(a'))$ , וההרכבה חח״ע, ולכן $a=a'$.`],
+  ['על: יהי $c∈C$. ההרכבה על, ולכן יש $a$ עם',R`$g(f(a))=c$`],
+  ['המקור של $c$ לפי $g$:',R`$f(a)∈B$ . ∎`]]},
+ {g:0,t:'אם $|A|=|B|$ אז $|P(A)|=|P(B)|$',ch:'card',y:'תשפ״ה',c:'יש $h:A→B$ חח״ע ועל.',r:'יש $H:P(A)→P(B)$ חח״ע ועל.',k:'מפעילים את $h$ על כל איבר בקבוצה.',pf:[
+  ['מגדירים.',R`$H(X)=\{h(x)\mid x∈X\}$`],
+  ['חח״ע: נניח $H(X)=H(Y)$, ויהי $x∈X$. אז $h(x)∈H(Y)$, כלומר יש $y∈Y$ עם $h(x)=h(y)$.',R`$h$ חח״ע, ולכן $x=y∈Y$. לכן $X⊆Y$, ובאותה דרך $Y⊆X$.`],
+  ['על: תהי $Y⊆B$. המקור:',R`$X=\{a∈A\mid h(a)∈Y\}$`],
+  ['$h$ על, ולכן לכל $y∈Y$ יש $a$ עם $h(a)=y$, והוא ב־$X$.',R`$H(X)=Y$ . ∎`]]},
+ {g:0,t:'$C⊆f^{-1}(f(C))$',ch:'fun',y:'תשפ״ה, ותרגיל 3',c:'$f:A→B$ ו־$C⊆A$.',r:'ההכלה תמיד נכונה. אם $f$ חח״ע יש שוויון.',b:'$f(x)=x^2$ ו־$C=\\{1\\}$: יוצא $\\{1,-1\\}$.',k:'$x∈f^{-1}(K)$ זה רק דרך אחרת לכתוב $f(x)∈K$.',pf:[
+  ['יהי $x∈C$. לפי ההגדרה של תמונה',R`$f(x)∈f(C)$`],
+  ['לפי ההגדרה של מקור',R`$x∈f^{-1}(f(C))$`],
+  ['עכשיו $f$ חח״ע, ויהי $x∈f^{-1}(f(C))$. אז $f(x)∈f(C)$, כלומר יש $c∈C$ עם',R`$f(x)=f(c)$ , ולכן $x=c∈C$ . ∎`]]},
+ {g:0,t:'פסקל: $C(n,k)=C(n-1,k)+C(n-1,k-1)$',ch:'binom',y:'תשפ״א, אלגברית וקומבינטורית',c:'$1≤k<n$.',r:'השוויון מתקיים.',k:'קומבינטורית: מסתכלים על ילד אחד. הוא בפנים או בחוץ.',pf:[
+  ['קומבינטורית. צד שמאל: לבחור $k$ ילדים מתוך $n$. מסתכלים על דנה.',R`דנה **לא** נבחרה: בוחרים $k$ מתוך $n-1$ האחרים. $C(n-1,k)$
+דנה נבחרה: נשאר לבחור $k-1$ מתוך $n-1$. $C(n-1,k-1)$`],
+  ['המקרים זרים ומכסים הכול, ולכן מחברים.',R`$\gn{C(n,k)=C(n-1,k)+C(n-1,k-1)}$`],
+  ['אלגברית. כותבים עצרות, ומוציאים גורם משותף $\\frac{(n-1)!}{k!(n-k)!}$.',R`$C(n-1,k)=\frac{(n-1)!}{k!(n-1-k)!}=\frac{(n-1)!}{k!(n-k)!}·(n-k)$
+$C(n-1,k-1)=\frac{(n-1)!}{(k-1)!(n-k)!}=\frac{(n-1)!}{k!(n-k)!}·k$`],
+  ['מחברים.',R`$\frac{(n-1)!}{k!(n-k)!}·(n-k+k)=\frac{n!}{k!(n-k)!}=C(n,k)$
+∎`]]},
+ {g:0,t:'$\\sum C(n,k)=2^n$ , ועם סימנים מתחלפים 0',ch:'binom',y:'תשפ״ג',c:'$n≥1$.',r:'$\\sum_{k=0}^nC(n,k)=2^n$ , $\\sum_{k=0}^n(-1)^kC(n,k)=0$.',b:'בשנייה $n≥1$. עבור $n=0$ יוצא 1.',k:'הבינום, עם $x=1$ ו־$y=±1$.',pf:[
+  ['הבינום.',R`$(x+y)^n=\sum_{k=0}^nC(n,k)x^{n-k}y^k$`],
+  ['מציבים $x=y=1$.',R`$2^n=\sum_{k=0}^nC(n,k)$`],
+  ['מציבים $x=1$ , $y=-1$. כאן צריך $n≥1$.',R`$0=(1-1)^n=\sum_{k=0}^n(-1)^kC(n,k)$
+∎`],
+  ['הראשונה, קומבינטורית.',R`שני הצדדים סופרים את תתי הקבוצות של $\{1,…,n\}$. מימין: כל איבר בפנים או בחוץ. משמאל: לפי הגודל $k$.`]]},
+ {g:0,t:'$\\sum C(n,i)^2=C(2n,n)$',ch:'binom',y:'תשפ״ג',c:'',r:'$\\sum_{i=0}^nC(n,i)^2=C(2n,n)$',k:'$n$ בנים ו־$n$ בנות. בוחרים $n$ ילדים.',pf:[
+  ['צד ימין.',R`בוחרים $n$ ילדים מתוך $2n$: $n$ בנים ו־$n$ בנות. $C(2n,n)$`],
+  ['סופרים שוב, לפי מספר הבנים $i$.',R`$i$ בנים מתוך $n$, ו־$n-i$ בנות מתוך $n$: $C(n,i)·C(n,n-i)$`],
+  ['$C(n,n-i)=C(n,i)$ , ומחברים על כל $i$.',R`$\sum_{i=0}^nC(n,i)^2$
+שני הצדדים סופרים אותו דבר. ∎`]]},
+
+ {g:1,t:'קנטור: $|A|<|P(A)|$',ch:'proofs',c:'$A$ קבוצה כלשהי.',r:'יש חח״ע מ־$A$ ל־$P(A)$, ואין על.',w:'יש אינסוף עוצמות אינסופיות שונות.',k:'הקבוצה של כל מי שלא נמצא בקבוצה שלו.',pf:1},
+ {g:1,t:'$[x]=[y]$ אם ורק אם $(x,y)∈R$',ch:'proofs',c:'$R$ יחס שקילות על $A$.',r:'שני איברים ביחס ⇔ אותה מחלקה.',k:'בשביל לעבור ממחלקה למחלקה משתמשים בטרנזיטיביות.',pf:2},
+ {g:1,t:'קבוצת המנה היא חלוקה',ch:'proofs',c:'$R$ יחס שקילות על $A$.',r:'המחלקות לא ריקות, זרות, ואיחודן $A$.',k:'אם יש איבר משותף, המחלקות שוות.',pf:3},
+ {g:1,t:'כל חלוקה יוצרת יחס שקילות',ch:'eq',c:'$\\{A_i\\}$ חלוקה של $A$. $(x,y)∈R$ אם יש $i$ עם $x,y∈A_i$.',r:'$R$ יחס שקילות.',k:'טרנזיטיביות: האיבר האמצעי נמצא בשתי קבוצות, ולכן הן אותה קבוצה.',pf:[
+  ['רפלקסיבי: האיחוד הוא $A$, ולכן כל $x$ נמצא באיזו $A_i$.',R`$(x,x)∈R$`],
+  ['סימטרי: "שניהם ב־$A_i$" לא תלוי בסדר.',R`$(x,y)∈R ⇒ (y,x)∈R$`],
+  ['טרנזיטיבי: נניח $x,y∈A_i$ וגם $y,z∈A_j$.',R`$y∈A_i∩A_j$`],
+  ['קבוצות שונות בחלוקה הן זרות, ולכן $A_i=A_j$.',R`$x,z∈A_i$ , כלומר $(x,z)∈R$ . ∎`]]},
+ {g:1,t:'$f$ הפיכה אם ורק אם היא חח״ע ועל',ch:'proofs',c:'$f:A→B$.',r:'יש הפוכה משני הצדדים ⇔ חח״ע ועל.',k:'חוזרים אחורה בחצים.',pf:4},
+ {g:1,t:'הפונקציה ההפוכה יחידה',ch:'fun',c:'$g$ ו־$h$ שתיהן הפוכות ל־$f:A→B$.',r:'$g=h$.',k:'שמים ביניהן את הזהות.',pf:[
+  ['כותבים את $I_B$ כ־$f∘h$, ומזיזים סוגריים.',R`$g=g∘I_B=g∘(f∘h)=(g∘f)∘h=I_A∘h=h$
+∎`]]},
+ {g:1,t:'$(g∘f)^{-1}=f^{-1}∘g^{-1}$',ch:'fun',c:'$f:A→B$ ו־$g:B→C$ הפיכות.',r:'גם $g∘f$ הפיכה, וזאת ההפוכה שלה.',k:'גרביים ונעליים: מורידים בסדר הפוך.',pf:[
+  ['צד אחד. באמצע יש $g^{-1}∘g=I_B$.',R`$(f^{-1}∘g^{-1})∘(g∘f)=f^{-1}∘I_B∘f=f^{-1}∘f=I_A$`],
+  ['צד שני. באמצע יש $f∘f^{-1}=I_B$.',R`$(g∘f)∘(f^{-1}∘g^{-1})=g∘I_B∘g^{-1}=I_C$
+∎`]]},
+ {g:1,t:'הרכבה של חח״ע היא חח״ע, ושל על היא על',ch:'fun',c:'$f:A→B$ ו־$g:B→C$.',r:'שתיהן חח״ע, אז $g∘f$ חח״ע. שתיהן על, אז $g∘f$ על.',w:'ההוכחה ששוויון עוצמות הוא טרנזיטיבי.',k:'מקלפים מבחוץ פנימה.',pf:[
+  ['חח״ע: נניח $g(f(a))=g(f(a\'))$.',R`$g$ חח״ע: $f(a)=f(a')$. $f$ חח״ע: $a=a'$.`],
+  ['על: יהי $c∈C$.',R`$g$ על: יש $b$ עם $g(b)=c$. $f$ על: יש $a$ עם $f(a)=b$. לכן $g(f(a))=c$ . ∎`]]},
+ {g:1,t:'מינימום הוא יחיד, והוא המינימלי היחיד',ch:'proofs',c:'$R$ יחס סדר על $A$, ו־$m$ מינימום.',r:'אין עוד מינימום, ואין מינימלי אחר.',b:'מינימלי יחיד הוא לא תמיד מינימום, כשהקבוצה אינסופית.',k:'אנטי סימטריות: שניים שכל אחד מתחת לשני הם שווים.',pf:5},
+ {g:1,t:'$(S∘R)^{-1}=R^{-1}∘S^{-1}$',ch:'proofs',c:'$R$ מ־$A$ ל־$B$, ו־$S$ מ־$B$ ל־$C$.',r:'הופכים את הסדר.',k:'הכול ב"אם ורק אם", דרך האיבר האמצעי $b$.',pf:6},
+ {g:1,t:'אם $R$ טרנזיטיבי, גם $R^{-1}$',ch:'rel',c:'$R$ יחס טרנזיטיבי על $A$.',r:'$R^{-1}$ טרנזיטיבי.',k:'עוברים ל־$R$, מסיימים שם, וחוזרים.',pf:[
+  ['נניח $(a,b),(b,c)∈R^{-1}$. לפי ההגדרה',R`$(b,a),(c,b)∈R$`],
+  ['בסדר הנכון: קודם $(c,b)$ ואז $(b,a)$. $R$ טרנזיטיבי.',R`$(c,a)∈R$ , ולכן $(a,c)∈R^{-1}$ . ∎`]]},
+ {g:1,t:'דה מורגן להרבה קבוצות',ch:'sets',c:'$A$ קבוצה ו־$B_1,B_2,…$ קבוצות.',r:'$A-⋃B_i=⋂(A-B_i)$',k:'"לא קיים $i$" זה "לכל $i$ לא".',pf:[
+  ['$x$ בצד שמאל, לפי ההגדרות:',R`$x∈A$ , ולא קיים $i$ עם $x∈B_i$`],
+  ['אותו דבר במילים אחרות.',R`$x∈A$ , ולכל $i$ מתקיים $x∉B_i$`],
+  ['וזה בדיוק',R`לכל $i$: $x∈A-B_i$ , כלומר $x∈⋂(A-B_i)$ . ∎`]]},
+ {g:1,t:'$|ℕ|=|ℤ|$',ch:'card',c:'$ℕ=\\{1,2,3,…\\}$.',r:'יש חח״ע ועל מ־$ℕ$ ל־$ℤ$.',k:'הזוגיים הולכים לחיוביים, והאי זוגיים לאפס ולשליליים.',pf:[
+  ['מגדירים.',R`$f(n)=\frac{n}{2}$ אם $n$ זוגי, ו־$f(n)=\frac{1-n}{2}$ אם $n$ אי זוגי`],
+  ['חח״ע: הזוגיים מקבלים ערכים חיוביים, והאי זוגיים ערכים $≤0$, ולכן אין התנגשות ביניהם.',R`ובתוך כל סוג: $\frac{n}{2}=\frac{k}{2} ⇒ n=k$ , $\frac{1-n}{2}=\frac{1-k}{2} ⇒ n=k$`],
+  ['על: יהי $z∈ℤ$.',R`אם $z>0$ המקור הוא $2z$. אם $z≤0$ המקור הוא $1-2z$, אי זוגי וחיובי. ∎`]]},
+ {g:1,t:'$|ℕ×ℕ|=|ℕ|$',ch:'card',c:'',r:'גם זוגות של טבעיים הם בני מנייה.',w:'רציונליים, ואיחוד בן מנייה.',k:'בכיתה: הנחש. בכתב יותר קל עם $2^m·3^n$.',pf:[
+  ['חח״ע לכיוון אחד.',R`$g(n)=(n,1)$`],
+  ['חח״ע לכיוון השני.',R`$f(m,n)=2^m·3^n$`],
+  ['למה $f$ חח״ע? הפירוק לראשוניים הוא יחיד.',R`$2^m3^n=2^k3^l ⇒ m=k$ וגם $n=l$`],
+  ['קנטור–שרדר–ברנשטיין.',R`$\gn{|ℕ×ℕ|=|ℕ|}$ . ∎`]]},
+ {g:1,t:'איחוד בן מנייה של קבוצות בנות מנייה',ch:'proofs',c:'$A_1,A_2,…$ בנות מנייה.',r:'$⋃A_n$ בת מנייה.',k:'לכל איבר כתובת: מספר הקבוצה, והמקום בה.',pf:7},
+ {g:1,t:'לכל הקטעים הפתוחים אותה עוצמה',ch:'card',c:'$a<b$ ו־$c<d$.',r:'$|(a,b)|=|(c,d)|$',k:'קו ישר מהפינה לפינה.',pf:[
+  ['מגדירים.',R`$f(x)=c+\frac{d-c}{b-a}(x-a)$`],
+  ['השיפוע חיובי, ולכן $f$ עולה ממש. ב־$a$ היא נותנת $c$, וב־$b$ נותנת $d$.',R`$f$ חח״ע, ומעבירה את $(a,b)$ לתוך $(c,d)$.`],
+  ['על: לכל $y∈(c,d)$ המקור הוא',R`$x=a+\frac{b-a}{d-c}(y-c)$
+∎`]]},
+ {g:1,t:'$|(0,1)×(0,1)|=|(0,1)|$',ch:'card',c:'',r:'לריבוע ולקטע אותה עוצמה. לכן $|ℝ×ℝ|=ℵ$.',k:'שוזרים את הספרות: אחת מכאן ואחת מכאן.',pf:[
+  ['חח״ע לכיוון אחד.',R`$g(x)=(x,\frac{1}{2})$`],
+  ['לכיוון השני, כותבים כל מספר בלי הצגה שנגמרת ב־999…',R`$f(0.a_1a_2a_3…,\ 0.b_1b_2b_3…)=0.a_1b_1a_2b_2a_3b_3…$`],
+  ['$f$ חח״ע: מהתוצאה קוראים בחזרה את הספרות. גם היא לא נגמרת ב־999…, ולכן הספרות שלה יחידות.',R`המקומות האי זוגיים נותנים את $a$, והזוגיים את $b$.`],
+  ['קנטור–שרדר–ברנשטיין.',R`$\gn{|(0,1)×(0,1)|=|(0,1)|}$ . ∎`]]},
+ {g:1,t:'$ℝ-ℚ$ לא בת מנייה',ch:'card',c:'',r:'המספרים האי רציונליים אינם בני מנייה.',k:'אם היא הייתה, גם $ℝ$ הייתה.',pf:[
+  ['נניח בשלילה ש־$ℝ-ℚ$ בת מנייה. גם $ℚ$ בת מנייה.',R`$ℝ=ℚ∪(ℝ-ℚ)$`],
+  ['איחוד של שתי קבוצות בנות מנייה הוא בן מנייה.',R`$ℝ$ בת מנייה`],
+  ['אבל $|ℕ|<|(0,1)|≤|ℝ|$.',R`סתירה. ∎`]]},
+ {g:1,t:'הכלה והדחה, למה זה נכון',ch:'ie',c:'$A_1,…,A_n$ קבוצות סופיות.',r:'$|A_1∪…∪A_n|=S_1-S_2+S_3-…$',k:'כל איבר נספר בסוף בדיוק פעם אחת.',pf:[
+  ['יהי $x$ איבר ששייך בדיוק ל־$m≥1$ מהקבוצות. בכמה חיתוכים של $k$ קבוצות הוא נמצא?',R`$C(m,k)$`],
+  ['לכן בנוסחה הוא נספר',R`$C(m,1)-C(m,2)+C(m,3)-…$`],
+  ['לפי הבינום, הסכום המתחלף **כולל** $C(m,0)=1$ הוא 0.',R`$C(m,0)-(C(m,1)-C(m,2)+…)=0$`],
+  ['לכן',R`הוא נספר בדיוק $\gn{1}$ פעם. ∎`]]},
+ {g:1,t:'אף אחד לא במקומו: $D_n$',ch:'ie',c:'תמורות של $1,…,n$ שבהן אף מספר לא במקומו.',r:'$D_n=\\sum_{k=0}^n(-1)^kC(n,k)(n-k)!$',k:'$A_i$ = התמורות שבהן $i$ במקומו.',pf:[
+  ['$U$ = כל התמורות. מחפשים את מי שלא באף $A_i$.',R`$|U|=n!$`],
+  ['בחיתוך של $k$ קבוצות, $k$ מספרים קבועים והשאר חופשיים.',R`$(n-k)!$`],
+  ['יש $C(n,k)$ חיתוכים כאלה, ומציבים בהכלה והדחה.',R`$D_n=\sum_{k=0}^n(-1)^kC(n,k)(n-k)!$
+בדיקה: $D_3=6-6+3-1=2$ . ∎`]]},
+
+ {g:2,t:'קנטור–שרדר–ברנשטיין',ch:'card',c:'$|A|≤|B|$ וגם $|B|≤|A|$.',r:'$|A|=|B|$.',w:'כשקל למצוא שתי חח״ע וקשה למצוא אחת שהיא גם על.',b:'שתי הפונקציות צריכות להיות **חח״ע**, אחת לכל כיוון.'},
+ {g:2,t:'תת קבוצה של בת מנייה',ch:'card',c:'$A⊆B$ ו־$B$ בת מנייה.',r:'$A$ בת מנייה: סופית, או $ℵ_0$.',w:'מספיק חח״ע מ־$A$ ל־$ℕ$.',b:'ההפך לא נכון: $ℕ⊆ℝ$.'},
+ {g:2,t:'חלוקות ויחסי שקילות הם אותו דבר',ch:'eq',c:'$A$ קבוצה.',r:'לכל יחס שקילות מתאימה חלוקה אחת, ולהפך.',w:'לספור יחסי שקילות: סופרים חלוקות.'}
+].map(x=>({...x,...Object.fromEntries(['t','c','r','w','b','k'].filter(q=>x[q]).map(q=>[q,i(x[q])])),...(Array.isArray(x.pf)?{pf:x.pf.map(([a,b])=>[i(a),m(b)])}:{})}));
 }
 { // 71-hw1.js
 // homework sheet 1, sets. the symmetric difference sign is missing in the original file, here it is written as a triangle
@@ -3501,7 +3639,7 @@ const d=$('#dt');d.onchange=()=>{if(d.value){S.$date=d.value;save();$('#lf').inn
 function home(){const L=last(),nx=nextCh(),T=total(),li=L?CX(L[0]):nx,cell=k=>{const i=CX(k),x=CH[i],p=pct(i),f=freq(k);return`<a href="#${k}" class="${p===100?'done':i===li?'now':''}"><b>${rich(x.glyph||'')}</b>${i+1}. ${x.t}<small>${i===li?(L?'עצרת כאן':'מתחילים כאן')+(p?`, ${p}%`:''):p===100?'סיימת':p?p+'%':x.opt?'רשות':EXN>2&&f?`ב־${f} מתוך ${EXN} מבחנים`:x.ideas.length+' רעיונות'}${p&&p<100?`<span class="br"><i style="width:${p}%"></i></span>`:''}</small></a>`};
 app.innerHTML=`<header class="band blue"><div><h1>${COURSE.title}</h1><p style="margin-top:10px">היום ${dstr()}. ${left(daysLeft())}</p><p style="margin:14px 0 0">${taskBtn()}</p>${backTo()}${T?`<div class="meter" role="img" aria-label="התקדמות ${T}%" style="margin-top:20px"><i style="width:${T}%"></i></div><p>עברת ${T}% מהחומר. <a href="#track">לכל המעקב</a></p>`:''}${todayLine()}</div></header>
 <section class="band"><div class="gs">${GR.map(g=>`<div class="gp ${g.ch.length<=3&&GR.length>2?'half':''}" data-h="${g.hue}" style="--n:${Math.max(2,Math.min(5,g.ch.length))}"><h2>${g.t}</h2><div class="map">${g.ch.map(cell).join('')}</div></div>`).join('')}</div></section>
-<section class="band demo"><div><p>${go('start',ic('eye')+'פעם ראשונה כאן? הסבר של דקה')}</p>${(COURSE.info||[]).map(x=>`<div data-h="${x.hue||'blue'}">${acc(x.t,rich(x.html))}</div>`).join('')}${COURSE.read?`<div data-h="green">${acc('הסיכומים הכי טובים, לפי פרק',CH.map((x,i)=>reading(x.k)?`<h3>${i+1}. ${x.t}</h3>${reading(x.k)}`:'').join(''))}</div>`:''}${COURSE.updated?`<p class="tag">${Q.filter(q=>q.e).length} שאלות מ־${EXQ} מבחנים${EXN>EXQ?`, מתוך ${EXN} שמיינו`:''}. התוכן עודכן ב־${COURSE.updated}.</p>`:''}</div></section>`}
+<section class="band demo"><div><p>${go('start',ic('eye')+'פעם ראשונה כאן? הסבר של דקה')}${(COURSE.links||[]).map(([h,n,t])=>go(h,ic(n)+t)).join('')}</p>${(COURSE.info||[]).map(x=>`<div data-h="${x.hue||'blue'}">${acc(x.t,rich(x.html))}</div>`).join('')}${COURSE.read?`<div data-h="green">${acc('הסיכומים הכי טובים, לפי פרק',CH.map((x,i)=>reading(x.k)?`<h3>${i+1}. ${x.t}</h3>${reading(x.k)}`:'').join(''))}</div>`:''}${COURSE.updated?`<p class="tag">${Q.filter(q=>q.e).length} שאלות מ־${EXQ} מבחנים${EXN>EXQ?`, מתוך ${EXN} שמיינו`:''}. התוכן עודכן ב־${COURSE.updated}.</p>`:''}</div></section>`}
 
 // ---- where an explanation comes from: codes of COURSE.files ----
 const FL=COURSE.files||{},fileA=c=>`<a href="https://drive.google.com/file/d/${FL[c][1]}/view" target="_blank" rel="noopener">${FL[c][0]}</a>`;
@@ -3573,14 +3711,17 @@ $('#uq').onclick=e=>{const b=e.currentTarget,on=b.getAttribute('aria-pressed')==
 const pic=$('.pic');if(pic)pic.onclick=()=>pic.classList.toggle('big');const f=id&&!no&&document.getElementById('f-'+id);if(f){f.classList.add('hit');setTimeout(()=>f.scrollIntoView({block:'center'}),30)}}
 
 // ---- "what do I do when I see this" ----
+const LB=(h,t,x)=>x?`<p><b class="lb c-${h}">${t}</b> ${rich(x)}</p>`:'',pfOf=x=>typeof x.pf==='number'?[].concat(CH[CX(x.ch)].demo)[x.pf].lines:typeof x.pf==='string'?CH.flatMap(c=>[].concat(c.demo||[])).find(d=>d.t===x.pf).lines:x.pf;
+const thmBox=x=>`<details class="ex"><summary><b>${rich(x.t)}</b><span>${x.y||''}</span><span></span></summary><div class="thm">${LB('blue','תנאים',x.c)}${LB('green','מסקנה',x.r)}${LB('purple','מתי',x.w)}${LB('red','איפה נשבר',x.b)}${LB('orange','הטריק',x.k)}${x.pf!==undefined?`<details class="pf"><summary>${ic('pen')}ההוכחה המלאה</summary><ol>${pfOf(x).map(([a,b])=>`<li><p>${rich(a)}</p>${b?para(b):''}</li>`).join('')}</ol></details>`:''}<p class="noprint"><a href="#${x.ch}">לפרק: ${kname(x.ch)}</a></p></div></details>`;
 function when(k){const T=[COURSE.when&&['when','רואים, עושים','bulb'],COURSE.thm&&['when-thm','משפטים','book'],COURSE.cex&&['when-cex','דוגמאות נגד','x']].filter(Boolean),W=COURSE.when,cur=k?'when-'+k:'when';if(!T.some(t=>t[0]===cur)){location.replace('#home');return}const ch=c=>`<a href="#${c}">לפרק: ${kname(c)}</a>`;
-const head={thm:'רק משפטים שהופיעו במבחנים או שצריך כדי לפתור. מכסים ומנסים להגיד את התנאים.',cex:'לשאלות "נכון או לא נכון" ולאמריקאיות. טענה שנשמעת נכונה, והדוגמה ששוברת אותה.'}[k]||'מה כתוב בשאלה, ומה הדבר הראשון שעושים. קודם מנסים לענות לבד, ואז לוחצים.';
-const list=()=>k==='thm'?`${(COURSE.chain||[]).map(c=>`<p class="chain">${c.map(x=>x==='>'?'<i aria-hidden="true">←</i>':x==='+'?'<i>+</i>':`<span>${x}</span>`).join('')}</p>`).join('')}<p class="tag">כל משפט מוכח בעזרת מה שלפניו. אסור להשתמש בהוכחה במשפט שבא אחריו.</p>${COURSE.thm.map(x=>`<details class="ex"><summary><b>${x.t}</b><span>${x.y||''}</span><span></span></summary><div class="thm"><p><b class="lb c-blue">תנאים</b> ${rich(x.c)}</p><p><b class="lb c-green">מסקנה</b> ${rich(x.r)}</p><p><b class="lb c-purple">מתי</b> ${rich(x.w)}</p><p><b class="lb c-red">איפה נשבר</b> ${rich(x.b)}</p><p>${ch(x.ch)}</p></div></details>`).join('')}`
+const head={thm:COURSE.thmHead||'רק משפטים שהופיעו במבחנים או שצריך כדי לפתור. מכסים ומנסים להגיד את התנאים.',cex:'לשאלות "נכון או לא נכון" ולאמריקאיות. טענה שנשמעת נכונה, והדוגמה ששוברת אותה.'}[k]||'מה כתוב בשאלה, ומה הדבר הראשון שעושים. קודם מנסים לענות לבד, ואז לוחצים.';
+const list=()=>k==='thm'?`${(COURSE.chain||[]).map(c=>`<p class="chain">${c.map(x=>x==='>'?'<i aria-hidden="true">←</i>':x==='+'?'<i>+</i>':`<span>${x}</span>`).join('')}</p>`).join('')}${COURSE.chain?'<p class="tag">כל משפט מוכח בעזרת מה שלפניו. אסור להשתמש בהוכחה במשפט שבא אחריו.</p>':''}${(COURSE.thmG||['']).map((g,gi)=>`${g?`<h2 class="wg">${g[0]}</h2><p class="tag">${rich(g[1])}</p>`:''}${COURSE.thm.filter(x=>(x.g||0)===gi).map(thmBox).join('')}`).join('')}${COURSE.thm.some(x=>x.pf!==undefined)?`<p class="row noprint"><button id="thp">${ic('paper')}להדפיס, עם כל ההוכחות</button></p>`:''}`
 :k==='cex'?COURSE.cex.map(x=>`<details class="ex"><summary><span>${rich(x.c)}</span><span></span></summary><div class="thm"><p><b class="lb c-red">לא נכון</b> ${rich(x.x)}</p><p>${x.y?`<span class="tag">נשאל: ${x.y}.</span> `:''}${ch(x.ch)}</p></div></details>`).join('')
 :[...new Set(W.map(x=>x.g))].map(g=>`<h2 class="wg">${g}</h2>${W.filter(x=>x.g===g).map(x=>`<details class="ex"><summary><span>${rich(x.s)}</span><span></span></summary><div class="thm">${para(x.d)}<p><b class="lb c-red">לא ליפול</b> ${rich(x.m)}</p><p>${ch(x.ch)}</p></div></details>`).join('')}`).join('');
-const cards=k==='cex'?COURSE.cex.map((x,i)=>({f:x.c,b:x.x,k:x.ch,id:'cex'+i})):k==='thm'?COURSE.thm.map((x,i)=>({f:`<b>${x.t}</b><br>מה התנאים ומה המסקנה?`,b:`<p>${x.c}</p><p><b class="c-green">${x.r}</b></p>`,k:x.ch,id:'thm'+i})):W.map((x,i)=>({f:x.s,b:x.d,k:x.ch,id:'when'+i}));
-app.innerHTML=`<header class="band blue" style="padding-block:18px 20px"><div><h1>מתי עושים מה</h1><p style="margin-top:8px">${head}</p></div></header><section class="band"><div><div class="modes m3">${T.map(([h,t,n])=>`<a class="go" href="#${h}" ${h===cur?'aria-pressed="true" aria-current="page"':''}>${ic(n)}${t}</a>`).join('')}</div><p class="row"><button id="wq" aria-pressed="false">${ic('redo')}לתרגל מעורבב</button></p><div id="wl">${list()}</div></div></section>`;
-$('#wq').onclick=e=>{const b=e.currentTarget,on=b.getAttribute('aria-pressed')==='true';b.setAttribute('aria-pressed',!on);b.innerHTML=on?ic('redo')+'לתרגל מעורבב':ic('grid')+'חזרה לרשימה';if(on){$('#wl').onclick=null;$('#wl').innerHTML=list()}else deck($('#wl'),cards,12)}}
+const cards=k==='cex'?COURSE.cex.map((x,i)=>({f:x.c,b:x.x,k:x.ch,id:'cex'+i})):k==='thm'?COURSE.thm.map((x,i)=>({f:`<b>${x.t}</b><br>מה התנאים ומה המסקנה?`,b:`<p>${x.c}</p><p><b class="c-green">${x.r}</b></p>`,k:x.ch,id:'thm'+(x.id===undefined?i:x.id)})):W.map((x,i)=>({f:x.s,b:x.d,k:x.ch,id:'when'+i}));
+app.innerHTML=`<header class="band blue" style="padding-block:18px 20px"><div><h1>${k==='thm'&&COURSE.thmG?'כל המשפטים וההוכחות':'מתי עושים מה'}</h1><p style="margin-top:8px">${head}</p></div></header><section class="band"><div><div class="modes m3">${T.map(([h,t,n])=>`<a class="go" href="#${h}" ${h===cur?'aria-pressed="true" aria-current="page"':''}>${ic(n)}${t}</a>`).join('')}</div><p class="row"><button id="wq" aria-pressed="false">${ic('redo')}לתרגל מעורבב</button></p><div id="wl">${list()}</div></div></section>`;
+const pr=()=>{const b=$('#thp');if(b)b.onclick=()=>{$$('#wl details').forEach(d=>d.open=true);setTimeout(()=>print(),60)}};pr();
+$('#wq').onclick=e=>{const b=e.currentTarget,on=b.getAttribute('aria-pressed')==='true';b.setAttribute('aria-pressed',!on);b.innerHTML=on?ic('redo')+'לתרגל מעורבב':ic('grid')+'חזרה לרשימה';if(on){$('#wl').onclick=null;$('#wl').innerHTML=list();pr()}else deck($('#wl'),cards,12)}}
 
 // ---- tracker ----
 const tabs=k=>`<div class="modes">${[['track','מה עשיתי','chart'],['plan','תוכנית','cal'],['fast','מקוצר','bolt']].map(([h,t,n])=>`<a class="go" href="#${h}" ${h===k?'aria-pressed="true" aria-current="page"':''}>${ic(n)}${t}</a>`).join('')}</div>`;

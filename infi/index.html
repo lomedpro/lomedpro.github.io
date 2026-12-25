@@ -121,6 +121,8 @@ b.c-blue,b.c-teal,b.c-green,b.c-purple,b.c-pink,b.c-red,b.c-orange,b.c-yellow{co
 .stepper .ctl{display:grid;grid-template-columns:1fr 2fr 1fr;gap:6px;max-width:460px;margin-top:14px}
 .bg .no,.bg .yes{overflow-x:auto}.freq{font-weight:700;color:var(--h)}.ex .katex{white-space:nowrap}.ex .lng .katex{white-space:normal}.opts .katex-display{margin:0!important}
 .nt{justify-content:flex-start;text-align:start;gap:12px;padding:10px 20px;max-width:100%;line-height:1.35}.nt small{display:block;font-size:15px}
+.pf{margin:10px 0 14px}.pf>summary{display:inline-flex;align-items:center;gap:7px;cursor:pointer;list-style:none;border:1px solid var(--line);border-radius:999px;padding:8px 16px;font-weight:700;color:var(--h,inherit)}.pf>summary::-webkit-details-marker{display:none}.pf[open]>summary{background:var(--t)}.pf ol{margin:12px 0 0;padding-inline-start:26px}.pf li{padding:4px 0 6px;border-bottom:1px solid var(--line)}.pf li:last-child{border:0}.pf li p{margin-bottom:4px}
+@media print{nav,.noprint,.modes,.row,header .row,#kit-tip{display:none!important}body{background:#fff!important}details{break-inside:avoid}.ex{border:0!important;border-bottom:1px solid #999!important}.pf>summary{border:0;padding:0}}
 .hws{margin-bottom:38px}.hwg h2,.hwg h3{margin-bottom:6px}.nw{max-width:62ch}.nw b{color:var(--h)}.hwg .go{min-height:40px;padding:4px 12px;font-size:15px;border-radius:999px;display:inline-flex;align-items:center;gap:6px}.hwi:not(:empty){padding:12px 16px;margin:6px 0 14px;border-radius:12px;background:var(--t);max-width:68ch}.hwi>:last-child,.hwb>p:last-child{margin-bottom:0}
 .hwq{border:1.5px solid var(--line);border-radius:12px;background:var(--card);padding:12px 14px 6px;margin-bottom:10px;max-width:860px;scroll-margin-top:70px}.hwq.hit{border-color:var(--h);box-shadow:0 0 0 2px var(--h)}.hwq>p{margin:4px 0 8px}.hwq .hp{margin:8px 0}.hwb{margin:0 0 10px;max-width:none;overflow-x:auto}
 .hwh{display:flex;gap:10px;align-items:center;margin-bottom:4px}.hwh span{font-size:14px;color:var(--mute);border:1px solid var(--line);border-radius:999px;padding:0 10px;line-height:24px}.hwh .mu{color:var(--orange);background:var(--orange-t);border-color:var(--orange-l);font-weight:700}.hwh i{margin-inline-start:auto;font-style:normal;color:var(--green)}.hwh i.err{color:var(--red)}
@@ -209,7 +211,7 @@ button.fs::after{content:'';position:absolute;inset:-10px -5px}.fs .ic{width:15p
 const R=String.raw,COURSE={},CH=[],Q=[],FIG={},EXAMS={},SRC={},MOCK=[],SHEET=[],HW=[],HWL={};
 { // course.js
 Object.assign(COURSE,{
- id:'infi1-lev-5787', title:'אינפי 1 למבחן', fonts:'Assistant:wght@400;600;700&family=Frank+Ruhl+Libre:wght@700', short:'אינפי 1', exam:'2027-01-27', updated:'24.12.2026',
+ id:'infi1-lev-5787', title:'אינפי 1 למבחן', fonts:'Assistant:wght@400;600;700&family=Frank+Ruhl+Libre:wght@700', short:'אינפי 1', exam:'2027-01-27', updated:'25.12.2026', links:[['when-thm','book','כל המשפטים, עם הוכחות מלאות']],
  search:'Hebrew exam-prep page for the Calculus 1 course at Machon Lev. One idea at a time, with graphs to move, how to write it in the exam, and real past exam questions with hints and full solutions. Includes a builder for limit definitions, line by line proofs, and full mock exams in the old and new format. Tracks progress. Looks like a squared maths notebook with an orange punched strip.',
  freqN:29,
  freq:{lim:20,def:27,seq:9,cont:19,deriv:28,tan:11,inv:26,asy:25,ext:8,eq:17,int:29,defint:14,area:16,proofs:19},
@@ -1100,7 +1102,7 @@ W('78b7','e78b','שאלה 7',20,'inv area',R`$xe^{-|x-2|}$`,R`<p>נתונה פו
 CH.push({k:'proofs',t:'משפטים והוכחות',glyph:R`$\square$`,
  ideas:[
  {id:'how',t:'איך זוכרים הוכחה',say:'לא משננים שורות. זוכרים שלושה דברים: <b class="c-blue">מה נתון</b>, <b class="c-green">מה רוצים</b>, ו<b class="c-purple">מה הטריק</b>.',
-  body:R`<p>ב־19 מתוך 29 המבחנים שמיינו הייתה הוכחה של משפט, בדרך כלל 10 עד 20 נקודות. בתשפ״ה היא הייתה בכל ארבעת המבחנים, ובתשפ״ו רק באחד מהם (סנדוויץ׳). ההוכחות קצרות: שורת הטריק היא הדבר היחיד שצריך לזכור.</p><p>בסוף הפרק יש את כולן, שורה אחרי שורה. תנסה לנחש את השורה הבאה לפני שאתה לוחץ.</p>`,
+  body:R`<p>ב־19 מתוך 29 המבחנים שמיינו הייתה הוכחה של משפט, בדרך כלל 10 עד 20 נקודות. בתשפ״ה היא הייתה בכל ארבעת המבחנים, ובתשפ״ו רק באחד מהם (סנדוויץ׳). ההוכחות קצרות: שורת הטריק היא הדבר היחיד שצריך לזכור.</p><p>בסוף הפרק יש את כולן, שורה אחרי שורה. תנסה לנחש את השורה הבאה לפני שאתה לוחץ.</p><p><a href="#when-thm">כל המשפטים של הקורס בדף אחד, עם הוכחות מלאות</a></p>`,
   write:[['לפני הכול','כותבים את המשפט המלא: תנאים ומסקנה. זה לבד שווה כ־4 נקודות.'],['<b class="c-blue">נתון</b>','מתרגמים כל נתון לשורה מתמטית.'],['<b class="c-green">רוצים</b>','כותבים מה צריך להגיע אליו.'],['<b class="c-purple">הטריק</b>','משפט אחד לכל הוכחה.']],
   again:'<p>כמו לזכור דרך: לא זוכרים כל צעד, אלא רק איפה פונים.</p>',
   ask:{p:'מה שווה נקודות גם אם נתקעת באמצע ההוכחה?',o:['ניסוח מלא של המשפט עם כל התנאים','הסבר במילים שהמשפט הגיוני','ציור בלבד','דוגמה מספרית'],i:0,s:'<p>במבחנים הניסוח קיבל ניקוד משלו. למשל בתשפ״ג: 4 נקודות על ניסוח ו־16 על הוכחה.</p>'},
@@ -1129,7 +1131,7 @@ CH.push({k:'proofs',t:'משפטים והוכחות',glyph:R`$\square$`,
  {t:'משפט הסנדוויץ׳',p:R`<p>אם $a_n\le c_n\le b_n$ החל ממקום מסוים, ו־$a_n\to L$, $b_n\to L$, אז $c_n\to L$. (תשפ״ו)</p>`,lines:[['יהי אפסילון, ומתרגמים את שני הגבולות.',R`<p>יהי $\varepsilon>0$. קיים $N_1$ שאחריו $L-\varepsilon<a_n$, וקיים $N_2$ שאחריו $b_n<L+\varepsilon$.</p>`],['ושהסנדוויץ׳ עצמו מתקיים.',R`<p>קיים $N_0$ שאחריו $a_n\le c_n\le b_n$. נבחר $N=\max\{N_0,N_1,N_2\}$.</p>`],['מחברים לשורה אחת.',R`$$L-\varepsilon<a_n\le c_n\le b_n<L+\varepsilon$$`],['כלומר:',R`$$|c_n-L|<\varepsilon\quad\square$$`]]},
  {t:'שמירת סימן',p:R`<p>אם $\lim_{x\to a}f(x)=k$ ו־$k>0$, אז קיימת סביבה נקובה של $a$ שבה $f(x)>0$. (תשע״ח, תש״פ)</p>`,lines:[['<b class="c-purple">הטריק:</b> אנחנו בוחרים אפסילון.',R`<p>ההגדרה נכונה לכל $\varepsilon$, אז ניקח $\varepsilon=\frac k2>0$.</p>`],['מהגדרת הגבול.',R`<p>קיים $\delta>0$ כך שלכל $0<|x-a|<\delta$ מתקיים $|f(x)-k|<\frac k2$.</p>`],['פותחים את הצד השמאלי.',R`$$f(x)>k-\frac k2=\frac k2>0\quad\square$$`],['אם $f$ רציפה ו־$f(x_0)>0$','<p>אותה הוכחה עם $k=f(x_0)$, והסביבה כוללת גם את $x_0$. אם $f(x_0)<0$, מפעילים על $-f$.</p>']]},
  {t:'גזירה גוררת רציפה',p:R`<p>אם $f$ גזירה ב־$x_0$ אז היא רציפה ב־$x_0$.</p>`,lines:[['<b class="c-purple">הטריק:</b> כופלים ומחלקים ב־$x-x_0$.',R`$$f(x)-f(x_0)=\frac{f(x)-f(x_0)}{x-x_0}\cdot(x-x_0)$$`],['גבול לכל גורם.',R`$$\to f'(x_0)\cdot0=0$$`],['מסקנה.',R`<p>$\lim_{x\to x_0}f(x)=f(x_0)$. $\square$</p>`]]},
- {t:'נגזרת של מכפלה',p:R`<p>אם $f,g$ גזירות ב־$x_0$ אז $(fg)'(x_0)=f'(x_0)g(x_0)+f(x_0)g'(x_0)$. (תשע״ט)</p>`,lines:[['ההגדרה.',R`$$\frac{f(x)g(x)-f(x_0)g(x_0)}{x-x_0}$$`],['<b class="c-purple">הטריק:</b> מוסיפים ומחסרים $f(x_0)g(x)$.',R`$$\frac{f(x)g(x)\pu{-f(x_0)g(x)+f(x_0)g(x)}-f(x_0)g(x_0)}{x-x_0}$$`],['מפרקים לשניים.',R`$$\bl{\frac{f(x)-f(x_0)}{x-x_0}\cdot g(x)}+\og{f(x_0)\cdot\frac{g(x)-g(x_0)}{x-x_0}}$$`],['$g$ גזירה ולכן רציפה, אז $g(x)\\to g(x_0)$.',R`$$\to\bl{f'(x_0)g(x_0)}+\og{f(x_0)g'(x_0)}\quad\square$$`]]},
+ {t:'נגזרת של מכפלה',p:R`<p>אם $f,g$ גזירות ב־$x_0$ אז $(fg)'(x_0)=f'(x_0)g(x_0)+f(x_0)g'(x_0)$. (תשע״ט)</p>`,lines:[['ההגדרה.',R`$$\frac{f(x)g(x)-f(x_0)g(x_0)}{x-x_0}$$`],['<b class="c-purple">הטריק:</b> מוסיפים ומחסרים $f(x_0)g(x)$.',R`<p>המונה הופך ל:</p>$$f(x)g(x)\pu{-f(x_0)g(x)}$$$$\pu{+f(x_0)g(x)}-f(x_0)g(x_0)$$`],['מפרקים לשניים.',R`$$\bl{\frac{f(x)-f(x_0)}{x-x_0}\cdot g(x)}+\og{f(x_0)\cdot\frac{g(x)-g(x_0)}{x-x_0}}$$`],['$g$ גזירה ולכן רציפה, אז $g(x)\\to g(x_0)$.',R`$$\to\bl{f'(x_0)g(x_0)}+\og{f(x_0)g'(x_0)}\quad\square$$`]]},
  {t:'משפט פרמה',p:R`<p>$f$ מוגדרת ב־$(a,b)$, גזירה ב־$x_0\in(a,b)$, ומקבלת שם ערך מקסימלי או מינימלי בקטע. אז $f'(x_0)=0$. (תשע״ט, תשפ״ב)</p>`,lines:[['נניח מקסימום. (מינימום באותה דרך.)',R`<p>לכל $x$ בקטע: $f(x)-f(x_0)\le0$.</p>`],['מימין: המכנה חיובי.',R`$$x>x_0:\ \frac{f(x)-f(x_0)}{\gn{x-x_0}}\le0\Rightarrow\og{f'(x_0)\le0}$$`],['משמאל: המכנה שלילי.',R`$$x<x_0:\ \frac{f(x)-f(x_0)}{\rd{x-x_0}}\ge0\Rightarrow\bl{f'(x_0)\ge0}$$`],['$f$ גזירה, ולכן שני הגבולות שווים ל־$f\'(x_0)$.',R`$$0\le f'(x_0)\le0\Rightarrow f'(x_0)=0\quad\square$$`]]},
  {t:'משפט רול',fig:'rolle',p:R`<p>$f$ רציפה ב־$[a,b]$, גזירה ב־$(a,b)$, ו־$f(a)=f(b)$. אז קיים $c\in(a,b)$ כך ש־$f'(c)=0$. (תשפ״ג)</p>`,lines:[['מקרה קל: $f$ קבועה.',R`<p>אז $f'(x)=0$ לכל $x$, וכל $c$ מתאים.</p>`],['$f$ לא קבועה. ויירשטראס.',R`<p>רציפה בקטע סגור, ולכן מקבלת בו מקסימום ומינימום. הם שונים, כי היא לא קבועה.</p>`],['<b class="c-purple">הטריק:</b> אחד מהם בפנים.',R`<p>$f(a)=f(b)$, ולכן המקסימום והמינימום לא יכולים להיות שניהם בקצוות. לפחות אחד מהם מתקבל ב־$c\in(a,b)$.</p>`],['פרמה.',R`<p>$f$ גזירה ב־$c$ ויש בה קיצון, ולכן $f'(c)=0$. $\square$</p>`]]},
  {t:'משפט לגרנז׳',p:R`<p>$f$ רציפה ב־$[a,b]$ וגזירה ב־$(a,b)$. אז קיים $c\in(a,b)$ כך ש־$f'(c)=\frac{f(b)-f(a)}{b-a}$. (תשע״ח, תשפ״ג, תשפ״ה)</p>`,lines:[['הישר שמחבר את הקצוות.',R`$$g(x)=f(a)+\frac{f(b)-f(a)}{b-a}(x-a)$$`],['<b class="c-purple">הטריק:</b> מחסרים אותו.',R`$$h(x)=f(x)-g(x)$$`],['בודקים את תנאי רול.',R`<p>$h$ רציפה ב־$[a,b]$ וגזירה ב־$(a,b)$, כהפרש של כאלה. $h(a)=f(a)-f(a)=0$, $h(b)=f(b)-f(b)=0$.</p>`],['רול.',R`<p>קיים $c\in(a,b)$ עם $h'(c)=0$.</p>`],['מתרגמים חזרה.',R`$$0=h'(c)=f'(c)-\frac{f(b)-f(a)}{b-a}\quad\square$$`]]},
@@ -1198,21 +1200,6 @@ COURSE.when=[
 
  {g:'הוכחות',ch:'proofs',s:'"נסחו והוכיחו את משפט..."',d:R`<p>קודם <b class="c-blue">כל התנאים</b> והמסקנה. זה כבר שווה נקודות. אחר כך הטריק.</p>`,m:'להשתמש במשפט שמוכח בעזרת מה שאתה מוכיח עכשיו. ראה את השרשרת ב"משפטים".'}];
 
-// theorems that were asked or are needed in the exams
-COURSE.thm=[
- {t:'ערך הביניים',ch:'eq',c:R`$f$ רציפה ב־$[a,b]$, ו־$z$ בין $f(a)$ ל־$f(b)$.`,r:R`קיים $c\in[a,b]$ עם $f(c)=z$.`,w:'להראות שיש פתרון למשוואה.',b:R`פונקציה שקופצת מ־$-1$ ל־$1$ ולא עוברת ב־0.`},
- {t:'ויירשטראס',ch:'ext',c:R`$f$ רציפה בקטע סגור $[a,b]$.`,r:'חסומה, ומקבלת מקסימום ומינימום.',w:'מקסימום ומינימום בקטע, וההוכחה של רול.',b:R`$\frac1x$ ב־$(0,1]$: הקטע לא סגור, ואין מקסימום.`},
- {t:'פרמה',ch:'proofs',y:'הוכחה: תשע״ט, תשפ״ב',c:R`$x_0$ <b>בתוך</b> הקטע, $f$ גזירה ב־$x_0$, ויש שם מקסימום או מינימום.`,r:R`$f'(x_0)=0$.`,w:'ההוכחה של רול.',b:R`ההפך לא נכון: ב־$x^3$ הנגזרת ב־0 היא 0, ואין קיצון.`},
- {t:'רול',ch:'proofs',y:'הוכחה: תשפ״ג',c:R`רציפה ב־$[a,b]$, גזירה ב־$(a,b)$, ו־$f(a)=f(b)$.`,r:R`קיים $c\in(a,b)$ עם $f'(c)=0$.`,w:'להראות שלנגזרת יש אפס, או שאין יותר מדי פתרונות.',b:R`$|x|$ ב־$[-1,1]$: אותם ערכים בקצוות, אבל לא גזירה ב־0, והנגזרת אף פעם לא 0.`},
- {t:'לגרנז׳',ch:'proofs',y:'ניסוח או הוכחה: תשע״ח, תשפ״ב, תשפ״ג, תשפ״ה',c:R`רציפה ב־$[a,b]$, גזירה ב־$(a,b)$.`,r:R`קיים $c\in(a,b)$ עם $f'(c)=\frac{f(b)-f(a)}{b-a}$.`,w:R`קשר בין הפרש ערכים לנגזרת, אי שוויונות.`,b:R`$f(x)=x$ ב־$[0,1)$ ו־$f(1)=0$: לא רציפה בקצה, והנגזרת 1 ולא 0.`},
- {t:'שלוש המסקנות מלגרנז׳',ch:'proofs',y:'הוכחה: תשע״ח, תשפ״ב, תשפ״ג, תשפ״ה (פעמיים)',c:R`על <b>קטע</b>: $f'=0$, או $f'=g'$, או $f'>0$.`,r:R`$f$ קבועה. $f=g+C$. $f$ עולה ממש.`,w:'חקירה, ולהוכיח זהויות.',b:R`ההפך לא נכון: $x^3$ עולה ממש, אבל $f'(0)=0$.`},
- {t:'סנדוויץ׳',ch:'proofs',y:'הוכחה: תשפ״ו. ניסוח: תשפ״ב',c:R`$a_n\le c_n\le b_n$ החל ממקום מסוים, ו־$a_n,b_n\to L$.`,r:R`$c_n\to L$.`,w:R`$\sin$ ו־$\cos$ באינסוף, ושורש $n$ של סכום.`,b:R`$-1\le\sin n\le1$: שני הקצוות לא הולכים לאותו גבול, ולכן אין מסקנה.`},
- {t:'מונוטונית וחסומה',ch:'seq',c:'עולה וחסומה מלמעלה, או יורדת וחסומה מלמטה.',r:'מתכנסת.',w:'סדרה לפי כלל נסיגה.',b:R`$a_n=n$ עולה ולא חסומה. $(-1)^n$ חסומה ולא מונוטונית.`},
- {t:'לופיטל',ch:'lim',c:R`$\frac00$ או $\frac\infty\infty$, $f$ ו־$g$ גזירות ליד הנקודה, ויש גבול ל־$\frac{f'}{g'}$.`,r:R`$\lim\frac fg=\lim\frac{f'}{g'}$.`,w:'מקרה לא ברור שלא מצטמצם.',b:R`$\frac{x+\sin x}x$ באינסוף: ל־$\frac{f'}{g'}$ אין גבול, אבל הגבול קיים והוא 1.`},
- {t:'ערך ממוצע אינטגרלי',ch:'proofs',c:R`$f$ רציפה ב־$[a,b]$.`,r:R`קיים $c\in[a,b]$ עם $\int_a^bf=f(c)(b-a)$.`,w:'ההוכחה של המשפט היסודי.',b:R`$[x]$ ב־$[0,2]$: הממוצע $\frac12$, והיא אף פעם לא $\frac12$.`},
- {t:'המשפט היסודי, וניוטון־לייבניץ',ch:'proofs',y:'הוכחה: תשפ״ג',c:R`$f$ רציפה. $F(x)=\int_a^xf(t)dt$.`,r:R`$F'(x)=f(x)$. ולכל קדומה $\phi$: $\int_a^bf=\phi(b)-\phi(a)$.`,w:'כל אינטגרל מסוים.',b:R`בנקודה שבה $f$ קופצת, $F$ רציפה אבל לא גזירה.`}];
-COURSE.chain=[['פרמה','+','ויירשטראס','>','רול','>','לגרנז׳','>','שלוש המסקנות'],['ערך הביניים','+','ויירשטראס','>','ערך ממוצע אינטגרלי','>','המשפט היסודי','>','ניוטון־לייבניץ']];
-
 // false claims and the example that breaks them. n:1 = also added to the chapter's cards
 COURSE.cex=[
  {ch:'seq',c:'כל סדרה חסומה מתכנסת.',x:R`$(-1)^n$`},
@@ -1239,6 +1226,107 @@ COURSE.cex=[
  {ch:'defint',c:'לפונקציה עם קפיצות אין אינטגרל.',x:R`$\int_0^3[x]^2dx=5$`,y:'תשפ״ו'},
  {ch:'inv',n:1,c:R`$\arcsin(\sin x)=x$ לכל $x$.`,x:R`$x=\pi$: יוצא 0. נכון רק בין $-\frac\pi2$ ל־$\frac\pi2$.`,y:'תשע״ט'}];
 for(const z of COURSE.cex)if(z.n)CH.find(c=>c.k===z.ch).cards.push({f:z.c,v:0,b:z.x+(z.y?` (${z.y})`:'')});
+}
+{ // 61-thm.js
+// every theorem of the course booklet. g 0 = on the lecturers' list or already asked, 1 = the booklet proves it, 2 = the booklet says "no proof"
+const L0='ברשימה';
+COURSE.thmHead='כל המשפטים של הקורס, ולכל אחד שצריך לדעת להוכיח: ההוכחה המלאה. מתחילים מהקבוצה הראשונה. שם נמצאות כל ההוכחות שכבר נשאלו.';
+COURSE.thmG=[
+ ['1. קודם אלה: כבר נשאלו, או ברשימה של המרצים',R`הרשימה היא "משפטים להוכחה" של תשפ״ה. רשימה של השנה עוד לא ראינו, ומה שהמרצה אומר קובע. לומדים כל הוכחה לפי <b class="c-orange">הטריק</b>, ואז מנסים לכתוב אותה לבד.`],
+ ['2. מוכחים בחוברת הקורס, ועוד לא נשאלו','במבחנים שמיינו לא ביקשו אותם. רק אחרי שהקבוצה הראשונה יושבת.'],
+ ['3. בלי הוכחה: רק לנסח ולהשתמש','בחוברת הקורס כתוב לידם "ללא הוכחה". צריך לדעת את התנאים, כי בלי תנאים אסור להשתמש במשפט.']];
+COURSE.thm=[
+ {g:0,t:'גבול של סכום',ch:'proofs',y:'תשע״ט. '+L0,c:R`$a_n\to a$ ו־$b_n\to b$.`,r:R`$a_n+b_n\to a+b$.`,k:R`אפסילון חלקי 2: כל סדרה מקבלת חצי מהטעות.`,pf:'גבול של סכום'},
+ {g:0,t:'חסומה כפול ששואפת ל־0',ch:'proofs',y:'תשפ״ה. '+L0,c:R`$(a_n)$ חסומה, ו־$b_n\to0$.`,r:R`$a_nb_n\to0$.`,w:R`$\frac{\sin n}n$ וכל $\sin,\cos$ כפול משהו קטן.`,b:R`$n\cdot\frac1n=1$: $a_n=n$ לא חסומה.`,k:R`אפסילון חלקי $M$, כש־$M$ הוא החסם.`,pf:'חסומה כפול ששואפת לאפס'},
+ {g:0,id:6,t:'סנדוויץ׳',ch:'proofs',y:'תשפ״ו, ניסוח בתשפ״ב. '+L0,c:R`$a_n\le c_n\le b_n$ החל ממקום מסוים, ו־$a_n,b_n\to L$.`,r:R`$c_n\to L$.`,w:R`$\sin$ ו־$\cos$ באינסוף, ושורש $n$ של סכום.`,b:R`$-1\le\sin n\le1$: שני הקצוות לא הולכים לאותו גבול, ולכן אין מסקנה.`,k:R`כותבים הכול בשורה אחת: $L-\varepsilon<a_n\le c_n\le b_n<L+\varepsilon$.`,pf:'משפט הסנדוויץ׳'},
+ {g:0,t:'נגזרת של סכום',ch:'proofs',y:L0,c:R`$f$ ו־$g$ גזירות ב־$x_0$.`,r:R`$(f+g)'(x_0)=f'(x_0)+g'(x_0)$.`,k:'רק ההגדרה, וסידור מחדש של המונה.',pf:[
+  ['ההגדרה, על הפונקציה $f+g$.',R`$$\frac{\left(f(x)+g(x)\right)-\left(f(x_0)+g(x_0)\right)}{x-x_0}$$`],
+  ['<b class="c-purple">הטריק:</b> מסדרים את המונה, $f$ עם $f$ ו־$g$ עם $g$.',R`$$\bl{\frac{f(x)-f(x_0)}{x-x_0}}+\og{\frac{g(x)-g(x_0)}{x-x_0}}$$`],
+  [R`שני הגבולות קיימים, כי $f$ ו־$g$ גזירות. לכן מותר להשתמש בגבול של סכום.`,R`$$\to\bl{f'(x_0)}+\og{g'(x_0)}\quad\square$$`]]},
+ {g:0,t:'נגזרת של מכפלה',ch:'proofs',y:'תשע״ט. '+L0,c:R`$f$ ו־$g$ גזירות ב־$x_0$.`,r:R`$(fg)'(x_0)=f'(x_0)g(x_0)+f(x_0)g'(x_0)$.`,b:R`ההפך לא נכון: $x\cdot|x|$ גזירה ב־0, ו־$|x|$ לא.`,k:R`מוסיפים ומחסרים $f(x_0)g(x)$.`,pf:'נגזרת של מכפלה'},
+ {g:0,id:2,t:'פרמה',ch:'proofs',y:'תשע״ט, תשפ״ב. '+L0,c:R`$x_0$ <b>בתוך</b> הקטע, $f$ גזירה ב־$x_0$, ויש שם מקסימום או מינימום.`,r:R`$f'(x_0)=0$.`,w:'ההוכחה של רול.',b:R`ההפך לא נכון: ב־$x^3$ הנגזרת ב־0 היא 0, ואין קיצון.`,k:'המונה באותו סימן משני הצדדים, והמכנה מחליף סימן.',pf:'משפט פרמה'},
+ {g:0,id:3,t:'רול',ch:'proofs',y:'תשפ״ג. '+L0,c:R`רציפה ב־$[a,b]$, גזירה ב־$(a,b)$, ו־$f(a)=f(b)$.`,r:R`קיים $c\in(a,b)$ עם $f'(c)=0$.`,w:'להראות שלנגזרת יש אפס, או שאין יותר מדי פתרונות.',b:R`$|x|$ ב־$[-1,1]$: אותם ערכים בקצוות, אבל לא גזירה ב־0, והנגזרת אף פעם לא 0.`,k:'ויירשטראס נותן מקסימום ומינימום. אחד מהם בפנים. שם פרמה.',pf:'משפט רול'},
+ {g:0,id:4,t:'לגרנז׳',ch:'proofs',y:'תשע״ח, תשפ״ב, תשפ״ג, תשפ״ה. '+L0,c:R`רציפה ב־$[a,b]$, גזירה ב־$(a,b)$.`,r:R`קיים $c\in(a,b)$ עם $f'(c)=\frac{f(b)-f(a)}{b-a}$.`,w:R`קשר בין הפרש ערכים לנגזרת, אי שוויונות.`,b:R`$f(x)=x$ ב־$[0,1)$ ו־$f(1)=0$: לא רציפה בקצה, והנגזרת 1 ולא 0.`,k:'מחסרים את הישר שמחבר את הקצוות, ומשתמשים ברול.',pf:'משפט לגרנז׳'},
+ {g:0,id:5,t:'מסקנה א: נגזרת 0, ולכן קבועה',ch:'proofs',y:'תשע״ח, תשפ״ה פעמיים. '+L0,c:R`$f'(x)=0$ לכל $x$ ב<b>קטע</b> $(a,b)$.`,r:R`$f$ קבועה בקטע.`,w:'להוכיח זהויות: מראים שההפרש קבוע, ומציבים נקודה אחת.',b:R`שני קטעים נפרדים: $f=1$ ב־$(0,1)$ ו־$f=2$ ב־$(2,3)$. הנגזרת 0, והיא לא קבועה.`,k:R`לגרנז׳ על שתי נקודות כלשהן $x_1<x_2$.`,pf:'מסקנה 1: נגזרת 0 אומרת קבועה'},
+ {g:0,t:'מסקנה ב: אותה נגזרת, הפרש קבוע',ch:'proofs',y:'תשפ״ה. '+L0,c:R`$f'(x)=g'(x)$ לכל $x$ בקטע.`,r:R`קיים $C$ עם $f(x)=g(x)+C$.`,w:'ההוכחה של ניוטון־לייבניץ.',k:R`מסקנה א על $h=f-g$.`,pf:'מסקנה 2: אותה נגזרת, הפרש קבוע'},
+ {g:0,t:'מסקנה ג: נגזרת חיובית, ולכן עולה ממש',ch:'proofs',y:'תשפ״ב, תשפ״ג. '+L0,c:R`רציפה ב־$[a,b]$, ו־$f'>0$ ב־$(a,b)$.`,r:R`$f$ עולה ממש ב־$[a,b]$. (ואם $f'<0$, יורדת ממש.)`,w:'חקירה, אי שוויונות, ופתרון יחיד למשוואה.',b:R`ההפך לא נכון: $x^3$ עולה ממש, אבל $f'(0)=0$.`,k:R`לגרנז׳ על $[x_1,x_2]$, והמכנה חיובי.`,pf:'מסקנה 3: נגזרת חיובית, עולה ממש'},
+ {g:0,id:9,t:'ערך הביניים האינטגרלי',ch:'proofs',y:L0,c:R`$f$ רציפה ב־$[a,b]$.`,r:R`קיים $c\in[a,b]$ עם $\int_a^bf=f(c)(b-a)$.`,w:'ההוכחה של המשפט היסודי.',b:R`$[x]$ ב־$[0,2]$: הממוצע $\frac12$, והיא אף פעם לא $\frac12$.`,k:R`הממוצע נמצא בין המינימום למקסימום, ואז ערך הביניים.`,pf:'ערך ממוצע אינטגרלי'},
+ {g:0,id:10,t:'המשפט היסודי, חלק הגזירה',ch:'proofs',y:'תשפ״ג, 20 נקודות. '+L0,c:R`$f$ אינטגרבילית ב־$[a,b]$ ורציפה ב־$x_0$. $F(x)=\int_a^xf(t)dt$.`,r:R`$F'(x_0)=f(x_0)$.`,w:'לגזור אינטגרל עם $x$ בגבול.',b:R`בנקודה שבה $f$ קופצת, $F$ רציפה אבל לא גזירה.`,k:R`גם $f(x_0)$ הוא ממוצע של קבוע, אז מחסרים ממוצעים.`,pf:'המשפט היסודי, חלק הגזירה'},
+ {g:0,t:'שמירת סימן',ch:'proofs',y:'תשע״ח, תש״פ',c:R`$f$ רציפה ב־$x_0$ ו־$f(x_0)>0$. (או: הגבול ב־$x_0$ חיובי.)`,r:R`יש סביבה של $x_0$ שבה $f$ חיובית.`,w:'ההוכחה של מבחן הנגזרת השנייה.',b:R`$f(x_0)=0$: $f(x)=x$ ב־0. בכל סביבה יש גם ערכים שליליים.`,k:R`אנחנו בוחרים את האפסילון: $\varepsilon=\frac{f(x_0)}2$.`,pf:'שמירת סימן'},
+ {g:0,t:R`הנגזרת של $\cos x$ לפי ההגדרה`,ch:'deriv',y:'תשפ״ב, תשפ״ו',c:R`$f(x)=\cos x$.`,r:R`$f'(x)=-\sin x$.`,k:R`פותחים את $\cos(x+h)$, ומשתמשים ב־$\frac{\sin h}h\to1$.`,pf:[
+  ['ההגדרה.',R`$$\frac{\cos(x+h)-\cos x}h$$`],
+  ['<b class="c-purple">הטריק:</b> קוסינוס של סכום.',R`$$\frac{\cos x\cos h-\sin x\sin h-\cos x}h=\bl{\cos x\cdot\frac{\cos h-1}h}-\og{\sin x\cdot\frac{\sin h}h}$$`],
+  [R`השבר הראשון. כופלים ומחלקים ב־$\cos h+1$.`,R`$$\frac{\cos h-1}h=\frac{\cos^2h-1}{h(\cos h+1)}=-\frac{\sin h}h\cdot\frac{\sin h}{\cos h+1}\to-1\cdot\frac02=0$$`],
+  ['מחברים.',R`$$\to\bl{\cos x\cdot0}-\og{\sin x\cdot1}=-\sin x\quad\square$$`],
+  [R`אותה דרך ל־$\sin x$.`,R`<p>$\sin(x+h)=\sin x\cos h+\cos x\sin h$, ויוצא $\sin x\cdot0+\cos x\cdot1=\cos x$. ב־$\cos3x$ (תשפ״ו) יש $3h$ במקום $h$, ולכן יוצא עוד כפל ב־3.</p>`]]},
+
+ {g:1,t:'הגבול של סדרה הוא יחיד',ch:'seq',c:R`$a_n\to L$ וגם $a_n\to M$.`,r:R`$L=M$.`,k:R`המרחק בין $L$ ל־$M$ קטן מכל מספר חיובי.`,pf:[
+  [R`יהי $\varepsilon>0$. מתרגמים את שני הנתונים.`,R`<p>קיים $N_1$ שאחריו $|a_n-L|\lt\varepsilon$, וקיים $N_2$ שאחריו $|a_n-M|\lt\varepsilon$. נבחר $n>\max\{N_1,N_2\}$.</p>`],
+  ['<b class="c-purple">הטריק:</b> עוברים דרך $a_n$, עם אי שוויון המשולש.',R`$$0\le|L-M|\le|L-a_n|+|a_n-M|<2\varepsilon$$`],
+  ['זה נכון לכל אפסילון.',R`<p>המספר $|L-M|$ קטן מכל מספר חיובי, ולכן הוא 0. כלומר $L=M$. $\square$</p>`]]},
+ {g:1,t:'סדרה מתכנסת היא חסומה',ch:'seq',c:R`$a_n\to a$.`,r:R`קיים $M$ כך ש־$|a_n|\le M$ לכל $n$.`,b:R`ההפך לא נכון: $(-1)^n$ חסומה ולא מתכנסת.`,k:R`$\varepsilon=1$. אחרי $N$ הכול קרוב ל־$a$, ולפניו יש רק מספר סופי של איברים.`,pf:[
+  [R`<b class="c-purple">הטריק:</b> בוחרים $\varepsilon=1$.`,R`<p>קיים $N$ טבעי כך שלכל $n>N$: $|a_n-a|\lt1$, ולכן $|a_n|\lt|a|+1$.</p>`],
+  ['מטפלים בהתחלה.',R`$$M=\max\{|a_1|,|a_2|,\dots,|a_N|,|a|+1\}$$`],
+  ['מסקנה.',R`<p>לכל $n$ מתקיים $|a_n|\le M$. $\square$</p>`]]},
+ {g:1,t:R`$\lim_{x\to0}\sin x=0$ ו־$\lim_{x\to0}\cos x=1$`,ch:'lim',c:R`$x\to0$.`,r:R`$\sin x\to0$, $\cos x\to1$.`,k:R`סנדוויץ׳: $0\le\sin x\le x$. ואז $\cos x=1-2\sin^2\frac x2$.`,pf:[
+  [R`מימין. במעגל היחידה רואים שלכל $0\lt x\lt\frac\pi2$:`,R`$$0\le\sin x\le x$$`],
+  ['סנדוויץ׳.',R`<p>שני הקצוות שואפים ל־0, ולכן $\lim_{x\to0^+}\sin x=0$.</p>`],
+  [R`משמאל. מציבים $x=-t$, ו־$\sin(-t)=-\sin t$.`,R`$$\lim_{x\to0^-}\sin x=\lim_{t\to0^+}(-\sin t)=0$$`],
+  ['קוסינוס, עם זהות של זווית כפולה.',R`$$\cos x=1-2\sin^2\frac x2\to1-2\cdot0=1\quad\square$$`]]},
+ {g:1,t:R`$\lim_{x\to0}\frac{\sin x}x=1$`,ch:'lim',c:R`$x\to0$, ברדיאנים.`,r:R`$\frac{\sin x}x\to1$.`,w:R`כל גבול עם $\sin$ של משהו ששואף ל־0.`,k:'שלושה שטחים במעגל היחידה: משולש קטן, גזרה, משולש גדול.',pf:[
+  [R`$0\lt x\lt\frac\pi2$. <b class="c-purple">הטריק:</b> משווים שטחים.`,R`$$\bl{\frac12\sin x\cos x}<\og{\frac12x}<\pu{\frac12\tan x}$$`],
+  [R`מחלקים ב־$\frac12\sin x>0$.`,R`$$\cos x<\frac x{\sin x}<\frac1{\cos x}$$`],
+  [R`$\cos x\to1$, ולכן שני הקצוות שואפים ל־1. סנדוויץ׳.`,R`<p>$\frac x{\sin x}\to1$, ולכן גם ההופכי $\frac{\sin x}x\to1$.</p>`],
+  ['משמאל.',R`<p>$\frac{\sin(-t)}{-t}=\frac{\sin t}t$, ולכן אותו גבול. $\square$</p>`]]},
+ {g:1,t:'פונקציה חסומה כפול ששואפת ל־0',ch:'lim',c:R`$\lim_{x\to a}f(x)=0$, ו־$g$ חסומה בסביבה נקובה של $a$.`,r:R`$\lim_{x\to a}f(x)g(x)=0$.`,w:R`$x\sin\frac1x$ ב־0.`,k:R`סנדוויץ׳ בין $-M|f|$ ל־$M|f|$.`,pf:[
+  ['מתרגמים "חסומה".',R`<p>קיים $M>0$ כך ש־$|g(x)|\le M$ בסביבה נקובה של $a$.</p>`],
+  ['בונים סנדוויץ׳.',R`$$-M|f(x)|\le f(x)g(x)\le M|f(x)|$$`],
+  ['שני הקצוות שואפים ל־0.',R`<p>לכן $f(x)g(x)\to0$. $\square$</p>`]]},
+ {g:1,t:'גזירה, ולכן רציפה',ch:'proofs',c:R`$f$ גזירה ב־$x_0$.`,r:R`$f$ רציפה ב־$x_0$.`,b:R`ההפך לא נכון: $|x|$ ב־0.`,k:R`כופלים ומחלקים ב־$x-x_0$.`,pf:'גזירה גוררת רציפה'},
+ {g:1,t:'נגזרת של מנה',ch:'deriv',c:R`$f,g$ גזירות ב־$x_0$, ו־$g(x_0)\ne0$.`,r:R`$\left(\frac fg\right)'(x_0)=\frac{f'(x_0)g(x_0)-f(x_0)g'(x_0)}{g(x_0)^2}$.`,k:R`מכנה משותף, ואז מוסיפים ומחסרים $f(x_0)g(x_0)$.`,pf:[
+  [R`$g$ רציפה ו־$g(x_0)\ne0$, ולכן $g(x)\ne0$ ליד $x_0$. מכנה משותף:`,R`$$\frac{\frac{f(x)}{g(x)}-\frac{f(x_0)}{g(x_0)}}{x-x_0}=\frac{f(x)g(x_0)-f(x_0)g(x)}{g(x)g(x_0)(x-x_0)}$$`],
+  [R`<b class="c-purple">הטריק:</b> מוסיפים ומחסרים $f(x_0)g(x_0)$ במונה.`,R`$$\bl{\frac{f(x)-f(x_0)}{x-x_0}\cdot g(x_0)}-\og{f(x_0)\cdot\frac{g(x)-g(x_0)}{x-x_0}}$$<p>וכל זה כפול $\frac1{g(x)g(x_0)}$.</p>`],
+  [R`$g(x)\to g(x_0)$, כי $g$ רציפה.`,R`$$\to\frac{\bl{f'(x_0)g(x_0)}-\og{f(x_0)g'(x_0)}}{g(x_0)^2}\quad\square$$`]]},
+ {g:1,t:R`הנגזרת של $x^n$`,ch:'deriv',c:R`$n$ טבעי.`,r:R`$(x^n)'=nx^{n-1}$.`,k:R`הבינום. רק האיבר עם $h$ אחד נשאר.`,pf:[
+  ['ההגדרה.',R`$$\frac{(x+h)^n-x^n}h$$`],
+  ['פותחים לפי הבינום.',R`$$(x+h)^n=x^n+nx^{n-1}h$$$$+\binom n2x^{n-2}h^2+\dots+h^n$$`],
+  [R`$x^n$ מתבטל. מחלקים ב־$h$.`,R`$$nx^{n-1}+\binom n2x^{n-2}h+\dots+h^{n-1}$$`],
+  [R`בכל איבר חוץ מהראשון נשאר $h$, והוא שואף ל־0.`,R`$$\to nx^{n-1}\quad\square$$`]]},
+ {g:1,id:0,t:'ערך הביניים',ch:'eq',c:R`$f$ רציפה ב־$[a,b]$, ו־$z$ בין $f(a)$ ל־$f(b)$.`,r:R`קיים $c\in[a,b]$ עם $f(c)=z$.`,w:'להראות שיש פתרון למשוואה.',b:R`פונקציה שקופצת מ־$-1$ ל־$1$ ולא עוברת ב־0.`,k:R`מזיזים את הגרף: $g=f-z$, ומחפשים ל־$g$ אפס.`,pf:[
+  ['טענת עזר, שהחוברת מקבלת בלי הוכחה.',R`<p>אם $g$ רציפה ב־$[a,b]$ ו־$g(a)\cdot g(b)\lt0$, אז קיים $c\in(a,b)$ עם $g(c)=0$.</p>`],
+  ['מקרה קל.',R`<p>אם $z=f(a)$ או $z=f(b)$, הקצה עצמו מתאים.</p>`],
+  [R`נניח $f(a)\lt z\lt f(b)$. <b class="c-purple">הטריק:</b> מזיזים.`,R`<p>$g(x)=f(x)-z$ רציפה, $g(a)\lt0$ ו־$g(b)>0$.</p>`],
+  ['טענת העזר.',R`<p>קיים $c$ עם $g(c)=0$, כלומר $f(c)=z$. המקרה $f(b)\lt z\lt f(a)$ זהה. $\square$</p>`]]},
+ {g:1,id:8,t:'לופיטל',ch:'lim',c:R`$\frac00$ או $\frac\infty\infty$, $f$ ו־$g$ גזירות ליד הנקודה, ויש גבול ל־$\frac{f'}{g'}$.`,r:R`$\lim\frac fg=\lim\frac{f'}{g'}$.`,w:'מקרה לא ברור שלא מצטמצם.',b:R`$\frac{x+\sin x}x$ באינסוף: ל־$\frac{f'}{g'}$ אין גבול, אבל הגבול קיים והוא 1.`,k:R`מחלקים מונה ומכנה ב־$x-x_0$, ומקבלים שתי נגזרות.`,pf:[
+  ['החוברת מוכיחה רק את המקרה הקל.',R`<p>$f$ ו־$g$ גזירות גם ב־$x_0$ עצמה, $f(x_0)=g(x_0)=0$, ו־$g'(x_0)\ne0$.</p>`],
+  [R`מחסרים אפסים, ומחלקים ב־$x-x_0$.`,R`$$\frac{f(x)}{g(x)}=\frac{f(x)-f(x_0)}{g(x)-g(x_0)}=\frac{\bl{\frac{f(x)-f(x_0)}{x-x_0}}}{\og{\frac{g(x)-g(x_0)}{x-x_0}}}$$`],
+  ['גבול של מנה.',R`$$\to\frac{\bl{f'(x_0)}}{\og{g'(x_0)}}\quad\square$$`]]},
+ {g:1,t:'מבחן הנגזרת הראשונה',ch:'inv',c:R`$f$ רציפה ב־$x_0$, $f'\lt0$ משמאל ל־$x_0$ ו־$f'>0$ מימין.`,r:R`מינימום מקומי ב־$x_0$. (סימנים הפוכים: מקסימום.)`,b:R`$x^3$ ב־0: הנגזרת חיובית משני הצדדים, ואין קיצון.`,k:'מסקנה ג מלגרנז׳, פעם בכל צד.',pf:[
+  ['משמאל.',R`<p>$f'\lt0$, ולכן $f$ יורדת ממש עד $x_0$: לכל $x\lt x_0$ בסביבה, $f(x)>f(x_0)$.</p>`],
+  ['מימין.',R`<p>$f'>0$, ולכן $f$ עולה ממש מ־$x_0$: לכל $x>x_0$ בסביבה, $f(x)>f(x_0)$.</p>`],
+  ['מסקנה.',R`<p>$f(x_0)$ הוא הערך הקטן ביותר בסביבה. $\square$</p>`]]},
+ {g:1,t:'מבחן הנגזרת השנייה',ch:'inv',c:R`$f$ גזירה פעמיים ב־$x_0$, $f'(x_0)=0$, ו־$f''(x_0)>0$.`,r:R`מינימום מקומי ב־$x_0$. (אם $f''(x_0)\lt0$: מקסימום.)`,b:R`$f''(x_0)=0$: אין מסקנה. ל־$x^4$ יש מינימום ב־0, ול־$x^3$ אין קיצון.`,k:R`כותבים את $f''(x_0)$ לפי ההגדרה, ואז שמירת סימן.`,pf:[
+  [R`ההגדרה של $f''$, ו־$f'(x_0)=0$.`,R`$$f''(x_0)=\lim_{x\to x_0}\frac{f'(x)-f'(x_0)}{x-x_0}=\lim_{x\to x_0}\frac{f'(x)}{x-x_0}>0$$`],
+  ['<b class="c-purple">הטריק:</b> שמירת סימן.',R`<p>יש סביבה נקובה של $x_0$ שבה $\frac{f'(x)}{x-x_0}>0$.</p>`],
+  ['מונה ומכנה באותו סימן.',R`<p>מימין $x-x_0>0$ ולכן $f'>0$. משמאל $x-x_0\lt0$ ולכן $f'\lt0$.</p>`],
+  ['מבחן הנגזרת הראשונה.',R`<p>יורדת ואז עולה, ולכן מינימום מקומי. $\square$</p>`]]},
+ {g:1,t:R`המשפט היסודי, חלק הרציפות`,ch:'defint',c:R`$f$ אינטגרבילית ב־$[a,b]$. $F(x)=\int_a^xf(t)dt$.`,r:R`$F$ רציפה.`,k:R`$f$ חסומה, והקטע מתכווץ ל־0.`,pf:[
+  ['אינטגרבילית, ולכן חסומה.',R`<p>קיים $M$ עם $|f(t)|\le M$ בקטע.</p>`],
+  ['ההפרש הוא שטח של פס דק.',R`$$|F(x+h)-F(x)|=\left|\int_x^{x+h}f(t)dt\right|\le M|h|$$`],
+  [R`$h\to0$.`,R`<p>הצד הימני שואף ל־0, ולכן $F(x+h)\to F(x)$. $\square$</p>`]]},
+ {g:1,t:'ניוטון־לייבניץ',ch:'defint',c:R`$f$ רציפה ב־$[a,b]$, ו־$\phi$ פונקציה קדומה שלה.`,r:R`$\int_a^bf(x)dx=\phi(b)-\phi(a)$.`,w:'כל אינטגרל מסוים.',b:R`$\int_{-1}^1\frac{dx}{x^2}$: לא רציפה ב־0, ואסור להציב $-\frac1x$.`,k:R`גם $F(x)=\int_a^xf$ וגם $\phi$ הן קדומות, אז ההפרש קבוע. מוצאים אותו ב־$x=a$.`,pf:[
+  ['המשפט היסודי.',R`<p>$F(x)=\int_a^xf(t)dt$ היא פונקציה קדומה של $f$. גם $\phi$ קדומה, ולכן $F'=\phi'$.</p>`],
+  ['מסקנה ב מלגרנז׳.',R`$$F(x)=\phi(x)+C$$`],
+  [R`<b class="c-purple">הטריק:</b> מציבים $x=a$. $F(a)=0$.`,R`$$0=\phi(a)+C\ \Rightarrow\ C=-\phi(a)$$`],
+  [R`מציבים $x=b$.`,R`$$\int_a^bf(t)dt=F(b)=\phi(b)-\phi(a)\quad\square$$`]]},
+
+ {g:2,id:7,t:'מונוטונית וחסומה',ch:'seq',c:'עולה וחסומה מלמעלה, או יורדת וחסומה מלמטה.',r:'מתכנסת.',w:'סדרה לפי כלל נסיגה.',b:R`$a_n=n$ עולה ולא חסומה. $(-1)^n$ חסומה ולא מונוטונית.`},
+ {g:2,t:'גבול של מכפלה ושל מנה',ch:'seq',c:R`$a_n\to a$ ו־$b_n\to b$. במנה גם $b\ne0$.`,r:R`$a_nb_n\to ab$, ו־$\frac{a_n}{b_n}\to\frac ab$.`,w:'כל חישוב של גבול.',b:R`$\frac{1/n}{1/n^2}=n$: שני הגבולות 0, ואין מסקנה. לכן $\frac00$ הוא מקרה לא ברור.`},
+ {g:2,t:R`$\left(1+\frac1n\right)^n\to e$`,ch:'lim',c:R`$n\to\infty$. וגם $(1+x)^{\frac1x}\to e$ כש־$x\to0$.`,r:R`הגבול הוא $e\approx2.718$.`,w:R`מקרה $1^\infty$.`,b:R`לא אומרים "1 בחזקת משהו זה 1": הבסיס רק שואף ל־1.`},
+ {g:2,id:1,t:'ויירשטראס',ch:'ext',c:R`$f$ רציפה בקטע סגור $[a,b]$.`,r:'חסומה, ומקבלת מקסימום ומינימום.',w:'מקסימום ומינימום בקטע, וההוכחה של רול.',b:R`$\frac1x$ ב־$(0,1]$: הקטע לא סגור, ואין מקסימום.`},
+ {g:2,t:'נגזרת של הרכבה',ch:'deriv',c:R`$f$ גזירה ב־$x_0$, ו־$g$ גזירה ב־$f(x_0)$.`,r:R`$(g\circ f)'(x_0)=g'\left(f(x_0)\right)\cdot f'(x_0)$.`,w:'כלל השרשרת.',b:R`שוכחים את $f'$: $(\sin3x)'=3\cos3x$.`},
+ {g:2,t:'נגזרת של פונקציה הפוכה',ch:'deriv',c:R`$f$ הפיכה ליד $x_0$, גזירה שם, $f'(x_0)\ne0$, ו־$y_0=f(x_0)$.`,r:R`$(f^{-1})'(y_0)=\frac1{f'(x_0)}$.`,w:R`הנגזרת של $\arcsin$, $\arctan$ ו־$\ln$.`,b:R`$x^3$ ב־0: $f'(0)=0$, ו־$\sqrt[3]y$ לא גזירה ב־0.`},
+ {g:2,t:'קמורה וקעורה',ch:'inv',c:R`$f$ רציפה ב־$[a,b]$ וגזירה פעמיים ב־$(a,b)$.`,r:R`$f''>0$: קמורה. $f''\lt0$: קעורה.`,w:'פיתול ותחומי קמירות.',b:R`$f''(x_0)=0$ לא מספיק לפיתול: $x^4$ ב־0.`}];
 }
 { // 69-files.js
 // written by up/files_js.py: summaries in the shared Drive folder, code:[name, Drive id]
@@ -3318,7 +3406,7 @@ const d=$('#dt');d.onchange=()=>{if(d.value){S.$date=d.value;save();$('#lf').inn
 function home(){const L=last(),nx=nextCh(),T=total(),li=L?CX(L[0]):nx,cell=k=>{const i=CX(k),x=CH[i],p=pct(i),f=freq(k);return`<a href="#${k}" class="${p===100?'done':i===li?'now':''}"><b>${rich(x.glyph||'')}</b>${i+1}. ${x.t}<small>${i===li?(L?'עצרת כאן':'מתחילים כאן')+(p?`, ${p}%`:''):p===100?'סיימת':p?p+'%':x.opt?'רשות':EXN>2&&f?`ב־${f} מתוך ${EXN} מבחנים`:x.ideas.length+' רעיונות'}${p&&p<100?`<span class="br"><i style="width:${p}%"></i></span>`:''}</small></a>`};
 app.innerHTML=`<header class="band blue"><div><h1>${COURSE.title}</h1><p style="margin-top:10px">היום ${dstr()}. ${left(daysLeft())}</p><p style="margin:14px 0 0">${taskBtn()}</p>${backTo()}${T?`<div class="meter" role="img" aria-label="התקדמות ${T}%" style="margin-top:20px"><i style="width:${T}%"></i></div><p>עברת ${T}% מהחומר. <a href="#track">לכל המעקב</a></p>`:''}${todayLine()}</div></header>
 <section class="band"><div class="gs">${GR.map(g=>`<div class="gp ${g.ch.length<=3&&GR.length>2?'half':''}" data-h="${g.hue}" style="--n:${Math.max(2,Math.min(5,g.ch.length))}"><h2>${g.t}</h2><div class="map">${g.ch.map(cell).join('')}</div></div>`).join('')}</div></section>
-<section class="band demo"><div><p>${go('start',ic('eye')+'פעם ראשונה כאן? הסבר של דקה')}</p>${(COURSE.info||[]).map(x=>`<div data-h="${x.hue||'blue'}">${acc(x.t,rich(x.html))}</div>`).join('')}${COURSE.read?`<div data-h="green">${acc('הסיכומים הכי טובים, לפי פרק',CH.map((x,i)=>reading(x.k)?`<h3>${i+1}. ${x.t}</h3>${reading(x.k)}`:'').join(''))}</div>`:''}${COURSE.updated?`<p class="tag">${Q.filter(q=>q.e).length} שאלות מ־${EXQ} מבחנים${EXN>EXQ?`, מתוך ${EXN} שמיינו`:''}. התוכן עודכן ב־${COURSE.updated}.</p>`:''}</div></section>`}
+<section class="band demo"><div><p>${go('start',ic('eye')+'פעם ראשונה כאן? הסבר של דקה')}${(COURSE.links||[]).map(([h,n,t])=>go(h,ic(n)+t)).join('')}</p>${(COURSE.info||[]).map(x=>`<div data-h="${x.hue||'blue'}">${acc(x.t,rich(x.html))}</div>`).join('')}${COURSE.read?`<div data-h="green">${acc('הסיכומים הכי טובים, לפי פרק',CH.map((x,i)=>reading(x.k)?`<h3>${i+1}. ${x.t}</h3>${reading(x.k)}`:'').join(''))}</div>`:''}${COURSE.updated?`<p class="tag">${Q.filter(q=>q.e).length} שאלות מ־${EXQ} מבחנים${EXN>EXQ?`, מתוך ${EXN} שמיינו`:''}. התוכן עודכן ב־${COURSE.updated}.</p>`:''}</div></section>`}
 
 // ---- where an explanation comes from: codes of COURSE.files ----
 const FL=COURSE.files||{},fileA=c=>`<a href="https://drive.google.com/file/d/${FL[c][1]}/view" target="_blank" rel="noopener">${FL[c][0]}</a>`;
@@ -3390,14 +3478,17 @@ $('#uq').onclick=e=>{const b=e.currentTarget,on=b.getAttribute('aria-pressed')==
 const pic=$('.pic');if(pic)pic.onclick=()=>pic.classList.toggle('big');const f=id&&!no&&document.getElementById('f-'+id);if(f){f.classList.add('hit');setTimeout(()=>f.scrollIntoView({block:'center'}),30)}}
 
 // ---- "what do I do when I see this" ----
+const LB=(h,t,x)=>x?`<p><b class="lb c-${h}">${t}</b> ${rich(x)}</p>`:'',pfOf=x=>typeof x.pf==='number'?[].concat(CH[CX(x.ch)].demo)[x.pf].lines:typeof x.pf==='string'?CH.flatMap(c=>[].concat(c.demo||[])).find(d=>d.t===x.pf).lines:x.pf;
+const thmBox=x=>`<details class="ex"><summary><b>${rich(x.t)}</b><span>${x.y||''}</span><span></span></summary><div class="thm">${LB('blue','תנאים',x.c)}${LB('green','מסקנה',x.r)}${LB('purple','מתי',x.w)}${LB('red','איפה נשבר',x.b)}${LB('orange','הטריק',x.k)}${x.pf!==undefined?`<details class="pf"><summary>${ic('pen')}ההוכחה המלאה</summary><ol>${pfOf(x).map(([a,b])=>`<li><p>${rich(a)}</p>${b?para(b):''}</li>`).join('')}</ol></details>`:''}<p class="noprint"><a href="#${x.ch}">לפרק: ${kname(x.ch)}</a></p></div></details>`;
 function when(k){const T=[COURSE.when&&['when','רואים, עושים','bulb'],COURSE.thm&&['when-thm','משפטים','book'],COURSE.cex&&['when-cex','דוגמאות נגד','x']].filter(Boolean),W=COURSE.when,cur=k?'when-'+k:'when';if(!T.some(t=>t[0]===cur)){location.replace('#home');return}const ch=c=>`<a href="#${c}">לפרק: ${kname(c)}</a>`;
-const head={thm:'רק משפטים שהופיעו במבחנים או שצריך כדי לפתור. מכסים ומנסים להגיד את התנאים.',cex:'לשאלות "נכון או לא נכון" ולאמריקאיות. טענה שנשמעת נכונה, והדוגמה ששוברת אותה.'}[k]||'מה כתוב בשאלה, ומה הדבר הראשון שעושים. קודם מנסים לענות לבד, ואז לוחצים.';
-const list=()=>k==='thm'?`${(COURSE.chain||[]).map(c=>`<p class="chain">${c.map(x=>x==='>'?'<i aria-hidden="true">←</i>':x==='+'?'<i>+</i>':`<span>${x}</span>`).join('')}</p>`).join('')}<p class="tag">כל משפט מוכח בעזרת מה שלפניו. אסור להשתמש בהוכחה במשפט שבא אחריו.</p>${COURSE.thm.map(x=>`<details class="ex"><summary><b>${x.t}</b><span>${x.y||''}</span><span></span></summary><div class="thm"><p><b class="lb c-blue">תנאים</b> ${rich(x.c)}</p><p><b class="lb c-green">מסקנה</b> ${rich(x.r)}</p><p><b class="lb c-purple">מתי</b> ${rich(x.w)}</p><p><b class="lb c-red">איפה נשבר</b> ${rich(x.b)}</p><p>${ch(x.ch)}</p></div></details>`).join('')}`
+const head={thm:COURSE.thmHead||'רק משפטים שהופיעו במבחנים או שצריך כדי לפתור. מכסים ומנסים להגיד את התנאים.',cex:'לשאלות "נכון או לא נכון" ולאמריקאיות. טענה שנשמעת נכונה, והדוגמה ששוברת אותה.'}[k]||'מה כתוב בשאלה, ומה הדבר הראשון שעושים. קודם מנסים לענות לבד, ואז לוחצים.';
+const list=()=>k==='thm'?`${(COURSE.chain||[]).map(c=>`<p class="chain">${c.map(x=>x==='>'?'<i aria-hidden="true">←</i>':x==='+'?'<i>+</i>':`<span>${x}</span>`).join('')}</p>`).join('')}${COURSE.chain?'<p class="tag">כל משפט מוכח בעזרת מה שלפניו. אסור להשתמש בהוכחה במשפט שבא אחריו.</p>':''}${(COURSE.thmG||['']).map((g,gi)=>`${g?`<h2 class="wg">${g[0]}</h2><p class="tag">${rich(g[1])}</p>`:''}${COURSE.thm.filter(x=>(x.g||0)===gi).map(thmBox).join('')}`).join('')}${COURSE.thm.some(x=>x.pf!==undefined)?`<p class="row noprint"><button id="thp">${ic('paper')}להדפיס, עם כל ההוכחות</button></p>`:''}`
 :k==='cex'?COURSE.cex.map(x=>`<details class="ex"><summary><span>${rich(x.c)}</span><span></span></summary><div class="thm"><p><b class="lb c-red">לא נכון</b> ${rich(x.x)}</p><p>${x.y?`<span class="tag">נשאל: ${x.y}.</span> `:''}${ch(x.ch)}</p></div></details>`).join('')
 :[...new Set(W.map(x=>x.g))].map(g=>`<h2 class="wg">${g}</h2>${W.filter(x=>x.g===g).map(x=>`<details class="ex"><summary><span>${rich(x.s)}</span><span></span></summary><div class="thm">${para(x.d)}<p><b class="lb c-red">לא ליפול</b> ${rich(x.m)}</p><p>${ch(x.ch)}</p></div></details>`).join('')}`).join('');
-const cards=k==='cex'?COURSE.cex.map((x,i)=>({f:x.c,b:x.x,k:x.ch,id:'cex'+i})):k==='thm'?COURSE.thm.map((x,i)=>({f:`<b>${x.t}</b><br>מה התנאים ומה המסקנה?`,b:`<p>${x.c}</p><p><b class="c-green">${x.r}</b></p>`,k:x.ch,id:'thm'+i})):W.map((x,i)=>({f:x.s,b:x.d,k:x.ch,id:'when'+i}));
-app.innerHTML=`<header class="band blue" style="padding-block:18px 20px"><div><h1>מתי עושים מה</h1><p style="margin-top:8px">${head}</p></div></header><section class="band"><div><div class="modes m3">${T.map(([h,t,n])=>`<a class="go" href="#${h}" ${h===cur?'aria-pressed="true" aria-current="page"':''}>${ic(n)}${t}</a>`).join('')}</div><p class="row"><button id="wq" aria-pressed="false">${ic('redo')}לתרגל מעורבב</button></p><div id="wl">${list()}</div></div></section>`;
-$('#wq').onclick=e=>{const b=e.currentTarget,on=b.getAttribute('aria-pressed')==='true';b.setAttribute('aria-pressed',!on);b.innerHTML=on?ic('redo')+'לתרגל מעורבב':ic('grid')+'חזרה לרשימה';if(on){$('#wl').onclick=null;$('#wl').innerHTML=list()}else deck($('#wl'),cards,12)}}
+const cards=k==='cex'?COURSE.cex.map((x,i)=>({f:x.c,b:x.x,k:x.ch,id:'cex'+i})):k==='thm'?COURSE.thm.map((x,i)=>({f:`<b>${x.t}</b><br>מה התנאים ומה המסקנה?`,b:`<p>${x.c}</p><p><b class="c-green">${x.r}</b></p>`,k:x.ch,id:'thm'+(x.id===undefined?i:x.id)})):W.map((x,i)=>({f:x.s,b:x.d,k:x.ch,id:'when'+i}));
+app.innerHTML=`<header class="band blue" style="padding-block:18px 20px"><div><h1>${k==='thm'&&COURSE.thmG?'כל המשפטים וההוכחות':'מתי עושים מה'}</h1><p style="margin-top:8px">${head}</p></div></header><section class="band"><div><div class="modes m3">${T.map(([h,t,n])=>`<a class="go" href="#${h}" ${h===cur?'aria-pressed="true" aria-current="page"':''}>${ic(n)}${t}</a>`).join('')}</div><p class="row"><button id="wq" aria-pressed="false">${ic('redo')}לתרגל מעורבב</button></p><div id="wl">${list()}</div></div></section>`;
+const pr=()=>{const b=$('#thp');if(b)b.onclick=()=>{$$('#wl details').forEach(d=>d.open=true);setTimeout(()=>print(),60)}};pr();
+$('#wq').onclick=e=>{const b=e.currentTarget,on=b.getAttribute('aria-pressed')==='true';b.setAttribute('aria-pressed',!on);b.innerHTML=on?ic('redo')+'לתרגל מעורבב':ic('grid')+'חזרה לרשימה';if(on){$('#wl').onclick=null;$('#wl').innerHTML=list();pr()}else deck($('#wl'),cards,12)}}
 
 // ---- tracker ----
 const tabs=k=>`<div class="modes">${[['track','מה עשיתי','chart'],['plan','תוכנית','cal'],['fast','מקוצר','bolt']].map(([h,t,n])=>`<a class="go" href="#${h}" ${h===k?'aria-pressed="true" aria-current="page"':''}>${ic(n)}${t}</a>`).join('')}</div>`;
