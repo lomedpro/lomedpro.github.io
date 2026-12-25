@@ -176,9 +176,9 @@ Object.assign(COURSE,{
  hwNote:'הדפים הידניים מהמודל, וגם "שאלה רבת סעיפים" על זריקה אנכית. התרגילים הממוחשבים לא כאן, אין לנו את השאלות שלהם. ליד כל תשובה שמופיעה בדף בדקנו שיצא לנו אותו דבר.',
  info:[
   {t:'איך נראה המבחן',hue:'orange',html:'<p>יש לנו רק <b>מבחן לדוגמה אחד</b> מהמודל, בלי פתרון: 5 שאלות פתוחות, כל אחת בערך 33 נקודות.</p><ol><li>זריקה אופקית</li><li>מישור משופע עם גלגלת</li><li>קפיצים ומסלול</li><li>קליע, בול עץ וסיבוב שלם</li><li>תנועה הרמונית</li></ol><p>לפי הניקוד כנראה עונים על 3 מתוך 5, אבל זה לא כתוב. כדאי לשאול את המרצה. במבחן יש דף נוסחאות.</p><p><b>הציון:</b> מבחן 80 (צריך לפחות 55), ובוחן אמצע 20 שהוא מגן. כדי לגשת למבחן צריך להגיש 80% מהתרגילים.</p><p><b>מועד א׳:</b> 4.2.2027. לבדוק בלב־נט.</p>'},
-  {t:'אם יש לך רק כמה שעות',hue:'blue',html:'<ul><li><a href="#proj">זריקה אופקית</a>: מתכון אחד קצר, ושאלה שלמה.</li><li><a href="#nwt">מישור משופע וגלגלת</a>: אותה שיטה בכל שאלה.</li><li><a href="#work">אנרגיה</a> ו<a href="#spring">קפיצים</a>: נכנסות לשתיים מחמש השאלות.</li><li>אחרי זה לפתור את <a href="#exam-m87">המבחן לדוגמה</a>.</li></ul>'},
+  {t:'אם יש לך רק כמה שעות',hue:'blue',html:'<ul><li><a href="#proj">זריקה אופקית</a>: מתכון אחד קצר, ושאלה שלמה.</li><li><a href="#nwt">מישור משופע וגלגלת</a>: אותה שיטה בכל שאלה.</li><li><a href="#work">אנרגיה</a> ו<a href="#spring">קפיצים</a>: נכנסות לשתיים מחמש השאלות.</li><li>אחרי זה לפתור את <a href="#exam-m87">המבחן לדוגמה</a>.</li><li>נשאר זמן? יש <a href="#tests">15 שאלות אמיתיות עם פתרון רשמי</a>, מהבגרות במכניקה.</li></ul>'},
   {t:'לשים לב: איזו פיזיקה זאת',hue:'red',html:'<p>הדף הוא לקורס <b>141001</b>, שנקרא במודל "פיזיקה להנדסת מחשבים". בקורסים אחרים של פיזיקה א׳ החומר רחב וקשה יותר (זריקה בזווית, קואורדינטות פולריות, גוף מסתובב). סיכום מחבר בחוג אחר? לבדוק קודם שהנושא נמצא כאן.</p><p>בכל הדף $g=10$, כמו בדפים של הקורס.</p>'},
-  {t:'מאיפה החומר',hue:'green',html:'<p>הסילבוס, דף הנוסחאות, המבחן לדוגמה, דפי התרגיל והמצגות של חיים ברנר מהמודל. את ההסברים כתבנו מחדש, וכל מספר חושב כאן שוב.</p><p><b>מה חסר:</b> מבחנים אמיתיים משנים קודמות, סיכום של תנועה הרמונית, ופתרון של המרצה למבחן לדוגמה. יש לך? <a href="https://drive.google.com/drive/folders/1RR7fOjC1NmW_aj3G93UlIsEgoVheYU-P">תעלה לכאן</a>.</p>'}],
+  {t:'מאיפה החומר',hue:'green',html:'<p>הסילבוס, דף הנוסחאות, המבחן לדוגמה, דפי התרגיל והמצגות של חיים ברנר מהמודל. את ההסברים כתבנו מחדש, וכל מספר חושב כאן שוב.</p><p>יש גם קישורים ל־15 שאלות מהבגרות במכניקה ולפתרונות של משרד החינוך. חלק מהמלכודות מבוססות על הטעויות הנפוצות שהם פרסמו.</p><p><b>מה חסר:</b> מבחנים אמיתיים משנים קודמות, סיכום של תנועה הרמונית, ופתרון של המרצה למבחן לדוגמה. יש לך? <a href="https://drive.google.com/drive/folders/1RR7fOjC1NmW_aj3G93UlIsEgoVheYU-P">תעלה לכאן</a>.</p>'}],
  sheetNote:'אלה הנוסחאות שבדף הנוסחאות של הקורס (2025), לפי נושא. מה שלא נמצא בו מופיע למטה, תחת "לא בדף, לזכור".'
 });
 // ---- small writing helpers for this course. used by the other files as COURSE.$ ----
@@ -796,7 +796,7 @@ add({k:'shm',t:'תנועה הרמונית',glyph:'$\\sim$',
   now:'אתה יודע איפה הגוף הכי מהיר ואיפה הוא הכי מאיץ.'},
  {id:'T',t:'זמן המחזור',say:'זמן המחזור תלוי במסה ובקפיץ. הוא לא תלוי בכמה מתחנו.',
   body:R`מסה גדולה: איטי יותר. קפיץ חזק: מהיר יותר.
-במטוטלת קטנה: רק אורך החוט. המסה לא משנה.
+במטוטלת קטנה: רק אורך החוט ו־$g$. המסה לא משנה.
 **מבקשים מסה?** מעלים את הנוסחה בריבוע ומבודדים.`,
   write:[['קפיץ',R`$T=2π\sqrt{\frac{m}{k}}$ , $ω=\sqrt{\frac{k}{m}}$`],['מטוטלת',R`$T=2π\sqrt{\frac{ℓ}{g}}$`],['מסה מתוך זמן מחזור',R`$m=\frac{kT^2}{4π^2}$`]],
   zero:R`מסה 1 ק״ג על קפיץ $k=100$: $ω=\sqrt{100}=10$, ולכן $T=0.63$ שנייה.
@@ -1844,6 +1844,48 @@ ${tr}
 **ג.** $v_x=4$ , $v_y=3·3=9$. הגודל $\sqrt{97}≈9.8‹m/s›$.
 **ד.** באותם גבהים, אבל במרחקים כפולים: $x=8,16,24$. התנועה האנכית לא תלויה במהירות האופקית.`});}
 }
+{ // 86-bagrut.js
+// official questions with an official full solution: the Ministry of Education mechanics exam (036361), linked and not copied.
+// every question page and solution page was opened and checked. question 6 is always gravitation, which this course does not teach
+{const G='https://files.geva.co.il/geva_website/uploads/',M='https://meyda.education.gov.il/',S=M+'files/Mazkirut_Pedagogit/phizika/2019/';
+const P={6:G+'2026/06/%D7%A9%D7%90%D7%9C%D7%95%D7%9F-36361-%D7%A7%D7%99%D7%A5-26-2.pdf',5:G+'2025/07/%D7%A9%D7%90%D7%9C%D7%95%D7%9F-36361-%D7%A7%D7%99%D7%A5-25.pdf',3:M+'sheeloney_bagrut/2023/6/HEB/36361.pdf'},
+A={6:S+'Solutions_Bagrut_2026.pdf',5:S+'Bagrut_2025_Ans.pdf',3:S+'Bagrut_Physics_2023_Answers.pdf'},Y={6:'תשפ״ו',5:'תשפ״ה',3:'תשפ״ג'};
+// year, question, page of the question, page of the solution, chapters, what it is about
+const L=[
+[5,1,2,3,'proj','כידון שנזרק אופקית. מהירות הפגיעה והגובה'],
+[3,3,6,7,'proj','רחפן שמשחרר כדורים תוך כדי תנועה'],
+[6,2,4,7,'nwt','שתי מסות על גלגלת: תאוצה ויחס המסות'],
+[5,2,3,6,'fric','גוף על מישור משופע עם חיכוך, במנוחה ובתנועה'],
+[3,2,4,5,'nwt','שני גופים קשורים בחוט, וגרף של המתיחות'],
+[6,3,5,10,'loop','מסלול עם לולאה: מאיזה גובה משחררים'],
+[6,4,6,13,'work','עלייה במישור משופע, עם חיכוך ועם כוח שמושך'],
+[3,4,7,10,'loop','כדור במעגל אנכי, והכוח בנקודה הגבוהה'],
+[6,5,8,16,'coll','קליע שנתקע בגוף, ואז מתיחות החוט בסיבוב'],
+[5,4,5,12,'coll mom','קפיץ שדוחף שני גופים, והתנגשות אלסטית'],
+[3,5,8,12,'coll fric','מישור, משטח עם חיכוך והתנגשות'],
+[5,5,6,14,'shm','גוף על קפיץ: גרף של הכוח, תדירות ומהירות'],
+[5,3,4,10,'circ','כדור על שני חוטים שמסתובב סביב מוט'],
+[6,1,2,3,'line fall','כדור שקופץ מהשולחן, מתוך טבלת מדידות'],
+[3,1,2,3,'line nwt','גרף מהירות של גוף על מישור משופע']];
+const a=(u,p,t)=>`<a href="${u}#page=${p}" target="_blank" rel="noopener">${t}</a>`,row=(y,q)=>L.find(x=>x[0]===y&&x[1]===q);
+COURSE.by.B='בגרות במכניקה, משרד החינוך';
+for(const[y,q,p,s,ks,t]of L){const c='B'+y+q;COURSE.files[c]=[`בגרות ${Y[y]}, שאלה ${q}`,P[y]+'#page='+p];
+ for(const k of ks.split(' '))(COURSE.read[k]=COURSE.read[k]||[]).push([c,`${t}. ${a(A[y],s,'הפתרון הרשמי')}`])}
+COURSE.files.BA6=['הפתרון הרשמי, תשפ״ו',A[6]];COURSE.files.BA5=['הפתרון הרשמי, תשפ״ה',A[5]];COURSE.files.BA4=['הפתרון הרשמי, תשפ״ד',S+'Bagrut_2024_Ans.pdf'];COURSE.files.BT=['דוח הטעויות הנפוצות, תשפ״ג',S+'TovanotBagrutP3.pdf'];
+const tb=x=>`<ul>${x.map(([y,q])=>{const[,,p,s,,t]=row(y,q);return`<li>${t}<br>${a(P[y],p,`השאלה (${Y[y]}, מס׳ ${q})`)} · ${a(A[y],s,'הפתרון')}</li>`}).join('')}</ul>`;
+COURSE.testsMore=`<h2>15 שאלות אמיתיות, עם פתרון רשמי מלא</h2><p>אין לנו מבחנים משנים קודמות של הקורס. הכי קרוב שמצאנו זאת <b>הבגרות במכניקה</b>: אותם נושאים, שאלות פתוחות של 33 נקודות, וגם שם $g=10$. את הפתרונות כתב משרד החינוך.</p><p>פותרים על דף, ורק אז פותחים את הפתרון. הסדר כאן הוא לפי השאלות במבחן לדוגמה.</p>
+<h3>1. זריקה אופקית</h3>${tb([[5,1],[3,3]])}<h3>2. מישור משופע, גלגלת וחוט</h3>${tb([[6,2],[5,2],[3,2]])}<h3>3. אנרגיה ומסלול</h3>${tb([[6,3],[6,4],[3,4]])}<h3>4. התנגשות וסיבוב</h3>${tb([[6,5],[5,4],[3,5]])}<h3>5. תנועה הרמונית</h3>${tb([[5,5]])}<h3>עוד נושאים מהקורס</h3>${tb([[5,3],[6,1],[3,1]])}
+<p class="tag">על מה לדלג: שאלה 6 בכל בגרות היא על כבידה ולוויינים, וזה לא בחומר שלנו. בשאלת הלולאה, בסעיף ג׳, הגוף יוצא בזווית, וגם זה לא בחומר.</p>`;
+// what students get wrong, from the ministry's own notes. the wording and the numbers are ours
+const T=(k,...t)=>CH.find(c=>c.k===k).traps.push(...t.map(x=>COURSE.$.fx(x)));
+T('line',{h:'מהירות ברגע אחד, מתוך טבלה',src:'BA6',bad:R`ב־$t=0.5$ הגוף ב־$x=2.25$, אז $v=\frac{2.25}{0.5}=4.5$`,good:R`לוקחים את השורה שלפני ואת השורה שאחרי. ב־$t=0.4$ הוא ב־$1.6$, ב־$t=0.6$ הוא ב־$3$, אז $v=\frac{3-1.6}{0.2}=7$`,why:'מקום חלקי זמן נותן ממוצע מתחילת התנועה, לא את המהירות עכשיו.'});
+T('nwt',{h:'ציור כוחות בלי צירים',src:'BA5 BT',bad:R`מציירים חצים, וישר כותבים $ΣF_x$ ו־$ΣF_y$`,good:'קודם מציירים ציר x וציר y ליד הגוף. ליד כל חץ כותבים איזה כוח זה ומי מפעיל אותו',why:'במישור משופע אפשר לבחור צירים בשתי דרכים, והבודק צריך לדעת במה בחרת.'});
+T('fric',{h:'במישור עם חיכוך, אותה תאוצה בעלייה ובירידה',src:'BA5',bad:'"אותו מישור ואותו גוף, אז אותה תאוצה"',good:R`בעלייה $a=g(\sinθ+μ_k\cosθ)$, בירידה $a=g(\sinθ-μ_k\cosθ)$`,why:'החיכוך תמיד נגד התנועה, אז הוא מתהפך כשהגוף מתחיל לרדת.'});
+T('circ',{h:'מתיחות ומשקל בחוט אלכסוני',src:'BA4',bad:R`$T=mg$`,good:R`$T\cosθ=mg$, כש־$θ$ היא הזווית מהאנך. לכן $T$ גדולה מהמשקל`,why:R`רק החלק שלמעלה מחזיק את הגוף. החלק לצד, $T\sinθ$, נותן את התאוצה למרכז.`});
+T('mom',{h:'אנרגיה נשמרת, אז גם התנע נשמר',src:'BT BA5',bad:'"גוף מחליק במורד בלי חיכוך, אז התנע נשמר"',good:'האנרגיה נשמרת, אבל התנע לא: המהירות גדלה, אז גם התנע גדל',why:'אלה שתי בדיקות שונות. תנע: האם סכום הכוחות מבחוץ הוא 0. אנרגיה: האם יש חיכוך או כוח אחר שמוסיף או לוקח אנרגיה.'});
+T('shm',{h:'קבוע הקפיץ מתוך נקודה אחת',src:'BA5',bad:R`לוקחים נקודה אחת מהטבלה: $k=\frac{F}{x}$`,good:R`מעבירים קו ישר ליד כל הנקודות, ולוקחים את השיפוע שלו: $k=\frac{ΔF}{Δx}$`,why:'בכל מדידה יש טעות קטנה. הקו משתמש בכולן יחד.'});
+}
+}
 { // 95-sheet.js
 const{m,tt,i}=COURSE.$,S=(t,hue,x)=>SHEET.push({t,hue,html:m(x)});
 S('תנועה בקו ישר','blue',R`- $v=v_0+at$
@@ -2019,7 +2061,7 @@ const same=(x,a)=>[].concat(a).some(t=>norm(x)===norm(t)||Math.abs(num(x)-num(t)
 function quiz(el,id,q,after){let s=QS(id);const ord=q.ord||(q.o||[]).map((_,i)=>i);
 function draw(){const f=over(id);el.innerHTML=`${para(q.p)}${q.fig?`<div data-fig="${q.fig}"></div>`:''}${q.o?`<div class="opts">${ord.map(i=>`<button data-o="${i}" ${f||(s.x||[]).includes(i)?'disabled':''} class="${f&&i===q.i?'main':(s.x||[]).includes(i)?'x':''}"><span>${rich(q.o[i])}</span></button>`).join('')}</div>`:`<form class="row"><input id="${id}-ans" aria-label="התשובה שלך" placeholder="..." value="${esc(s.d)}" ${f?'disabled':''} autocomplete="off" autocapitalize="off" spellcheck="false"><button class="main" ${f?'hidden':''}>בדיקה</button></form>`}
 <div aria-live="polite">${s.ok?`<p class="good">${ic('check')} נכון</p>`:f?'':s.n?`<p class="err">${ic('x')} עוד לא. ${s.x&&q.why&&q.why[s.x[s.x.length-1]]?rich(q.why[s.x[s.x.length-1]]):'נסה שוב.'}</p>`:''}${s.h&&!f?`<p class="hintb">${ic('bulb')} ${rich(q.hint)}</p>`:''}</div>
-${f?`<div class="sol">${s.ok||!q.o&&!q.a?'':`<p><b>התשובה: </b>${rich(q.o?q.o[q.i]:[].concat(q.show||q.a)[0])}</p>`}${q.s?para(q.s):''}${shl(q)}<button class="again">${ic('redo')}שוב</button></div>`:`<div class="row"><button class="hint" ${s.h||!q.hint?'hidden':''}>${ic('bulb')}רמז</button><button class="solve" ${(q.hint?s.h&&s.n>=s.h:s.n)?'':'hidden'}>${ic('eye')}פתרון</button></div>`}`;figs(el)}
+${f?`<div class="sol">${s.ok||!q.o&&!q.a?'':`<p><b>התשובה: </b>${q.o?rich(q.o[q.i]):(v=>/[א-ת]/.test(v)?rich(v):`<bdi dir="ltr">${rich(v)}</bdi>`)(String([].concat(q.show||q.a)[0]))}</p>`}${q.s?para(q.s):''}${shl(q)}<button class="again">${ic('redo')}שוב</button></div>`:`<div class="row"><button class="hint" ${s.h||!q.hint?'hidden':''}>${ic('bulb')}רמז</button><button class="solve" ${(q.hint?s.h&&s.n>=s.h:s.n)?'':'hidden'}>${ic('eye')}פתרון</button></div>`}`;figs(el)}
 const judge=ok=>{if(ok){s.ok=1;did();if(!s.n)delete s.w}else s.n++;save();draw();after&&after()};
 el.onsubmit=e=>{e.preventDefault();s.d=$('input',el).value;if(s.d.trim())judge(same(s.d,q.a))};el.oninput=e=>{if(e.target.id===id+'-ans'){s.d=e.target.value;save()}};
 el.onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.o){const i=+b.dataset.o;if(i!==q.i)(s.x=s.x||[]).push(i);judge(i===q.i)}else if(b.matches('.hint')){s.h=s.n+1;save();draw()}else if(b.matches('.solve')){s.end=1;save();draw();after&&after()}else if(b.matches('.again')){const w=isWrong(s);s=S[id]={d:'',n:0};if(w)s.w=1;save();draw();after&&after()}};draw()}
@@ -2084,7 +2126,7 @@ app.innerHTML=`<header class="band blue"><div><h1>${COURSE.title}</h1><p style="
 <section class="band demo"><div><p>${go('start',ic('eye')+'פעם ראשונה כאן? הסבר של דקה')}${(COURSE.links||[]).map(([h,n,t])=>go(h,ic(n)+t)).join('')}</p>${(COURSE.info||[]).map(x=>`<div data-h="${x.hue||'blue'}">${acc(x.t,rich(x.html))}</div>`).join('')}${COURSE.read?`<div data-h="green">${acc('הסיכומים הכי טובים, לפי פרק',CH.map((x,i)=>reading(x.k)?`<h3>${i+1}. ${x.t}</h3>${reading(x.k)}`:'').join(''))}</div>`:''}${COURSE.updated?`<p class="tag">${Q.filter(q=>q.e).length} שאלות ${EXQ>1?`מ־${EXQ} מבחנים`:'ממבחן אחד'}${EXN>EXQ?`, מתוך ${EXN} שמיינו`:''}. התוכן עודכן ב־${COURSE.updated}.</p>`:''}</div></section>`}
 
 // ---- where an explanation comes from: codes of COURSE.files ----
-const FL=COURSE.files||{},fileA=c=>`<a href="https://drive.google.com/file/d/${FL[c][1]}/view" target="_blank" rel="noopener">${FL[c][0]}</a>`;
+const FL=COURSE.files||{},fileA=c=>`<a href="${/^https:/.test(FL[c][1])?FL[c][1]:`https://drive.google.com/file/d/${FL[c][1]}/view`}" target="_blank" rel="noopener">${FL[c][0]}</a>`;
 const srcs=(z,w='לפי')=>{if(!z)return'';const g={};z.split(' ').forEach(c=>(g[COURSE.by[c[0]]]=g[COURSE.by[c[0]]]||[]).push(fileA(c)));return`<p class="sr">${w} ${Object.entries(g).map(([b,a])=>a.join(', ')+` (${b})`).join('; ')}</p>`};
 const reading=k=>{const a=(COURSE.read||{})[k]||[],ex=(CH[CX(k)].src||[]);return a.length||ex.length?`<ul>${a.map(([c,t])=>`<li><b>${fileA(c)}</b>: ${t}. <span class="tag">${COURSE.by[c[0]]}</span></li>`).join('')}${ex.map(([c,t])=>`<li>${SRC[c][1]?`<a href="${SRC[c][1]}">${SRC[c][0]}</a>`:SRC[c][0]}${t?', '+t:''}</li>`).join('')}</ul>`:''};
 
@@ -2129,7 +2171,7 @@ const bk=`<p style="margin:0"><a href="#tests">${ic('back')} מבחנים ותר
 function sub(t,p,html){app.innerHTML=`<header class="band blue" style="padding-block:18px 20px"><div>${bk}<h1>${t}</h1>${p?`<p style="margin-top:8px">${p}</p>`:''}</div></header><section class="band"><div id="sb">${html||''}</div></section>`}
 function tests(){const w=wrongs().length,E=G('exam');
 app.innerHTML=`<header class="band blue"><div><h1>מבחנים ותרגול</h1></div></header><section class="band"><div class="duo">${MOCK.length?`<div><h2>מבחני דמה</h2><ul class="list">${MOCK.map(x=>{const r=E[x.id];return`<li><a href="#exam-${x.id}"><b>${ic('timer')}${x.t}</b><em>${r&&r.end?'ציון: '+(r.score??'–'):r&&r.start?'באמצע':''}</em><span>${x.mins} דקות, ${x.about||(x.pick?`${x.pick} מתוך ${x.q.length} שאלות`:x.q.length+' שאלות')}</span></a></li>`}).join('')}</ul></div>`:''}
-<div><h2>תרגול מעורב</h2><ul class="list">${HX?`<li><a href="#hw"><b>${ic('pen')}שיעורי בית</b><em>${HX.count().join('/')}</em><span>דפי התרגיל, בסדר שקל ללמוד</span></a></li>`:''}<li><a href="#drill"><b>${ic('mix')}שאלות אקראיות</b><span>מכל הנושאים, אחת אחרי השנייה</span></a></li><li><a href="#wrong"><b>${ic('redo')}הטעויות שלי</b><em>${w||''}</em>${w?'':'<span>עדיין אין</span>'}</a></li><li><a href="#cards"><b>${ic('cards')}כרטיסיות</b><span>סבב של 15</span></a></li><li><a href="#traps"><b>${ic('warn')}כל המלכודות</b><span>לערב שלפני המבחן</span></a></li></ul></div></div></section>`}
+<div><h2>תרגול מעורב</h2><ul class="list">${HX?`<li><a href="#hw"><b>${ic('pen')}שיעורי בית</b><em>${HX.count().join('/')}</em><span>דפי התרגיל, בסדר שקל ללמוד</span></a></li>`:''}<li><a href="#drill"><b>${ic('mix')}שאלות אקראיות</b><span>מכל הנושאים, אחת אחרי השנייה</span></a></li><li><a href="#wrong"><b>${ic('redo')}הטעויות שלי</b><em>${w||''}</em>${w?'':'<span>עדיין אין</span>'}</a></li><li><a href="#cards"><b>${ic('cards')}כרטיסיות</b><span>סבב של 15</span></a></li><li><a href="#traps"><b>${ic('warn')}כל המלכודות</b><span>לערב שלפני המבחן</span></a></li></ul></div></div></section>${COURSE.testsMore?`<section class="band demo"><div>${rich(COURSE.testsMore)}</div></section>`:''}`}
 function drill(){const pool=Q.filter(q=>!over('x'+q.id)&&!q.T.every(k=>CH[CX(k)].opt)).sort(()=>Math.random()-.5).slice(0,10);let i=0;sub('שאלות אקראיות','');const b=$('#sb');
 const step=()=>{if(i>=pool.length){b.innerHTML=`<p><b>${pool.length?'סיימת את הסבב.':'פתרת כבר את כל השאלות.'}</b></p><p class="row"><button class="main ag">עוד סבב</button>${go('wrong','הטעויות שלי')}</p>`;$('.ag',b).onclick=drill;return}
 const q=pool[i];b.innerHTML=`<div class="pg"><i style="width:${100*i/pool.length}%"></i></div><p class="tag">שאלה ${i+1} מתוך ${pool.length}. ${from(q)}.</p><div class="qq"></div><p style="margin-top:14px"><button class="nq">הבא${ic('next')}</button></p>`;ask($('.qq',b),'x'+q.id,q);$('.nq',b).onclick=()=>{i++;step();scrollTo(0,0)}};step()}
