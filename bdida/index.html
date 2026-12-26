@@ -123,6 +123,8 @@ b.c-blue,b.c-teal,b.c-green,b.c-purple,b.c-pink,b.c-red,b.c-orange,b.c-yellow{co
 .nt{justify-content:flex-start;text-align:start;gap:12px;padding:10px 20px;max-width:100%;line-height:1.35}.nt small{display:block;font-size:15px}
 .pf{margin:10px 0 14px}.pf>summary{display:inline-flex;align-items:center;gap:7px;cursor:pointer;list-style:none;border:1px solid var(--line);border-radius:999px;padding:8px 16px;font-weight:700;color:var(--h,inherit)}.pf>summary::-webkit-details-marker{display:none}.pf[open]>summary{background:var(--t)}.pf ol{margin:12px 0 0;padding-inline-start:26px}.pf li{padding:4px 0 6px;border-bottom:1px solid var(--line)}.pf li:last-child{border:0}.pf li p{margin-bottom:4px}
 @media print{nav,.noprint,.modes,.row,header .row,#kit-tip{display:none!important}body{background:#fff!important}details{break-inside:avoid}.ex{border:0!important;border-bottom:1px solid #999!important}.pf>summary{border:0;padding:0}}
+
+.map a .mk{align-self:flex-start;margin-top:6px;padding:1px 8px;border:1.5px solid currentColor;border-radius:99px;font-style:normal;font-size:13px;font-weight:700;line-height:1.5}
 .hws{margin-bottom:38px}.hwg h2,.hwg h3{margin-bottom:6px}.nw{max-width:62ch}.nw b{color:var(--h)}.hwg .go{min-height:40px;padding:4px 12px;font-size:15px;border-radius:999px;display:inline-flex;align-items:center;gap:6px}.hwi:not(:empty){padding:12px 16px;margin:6px 0 14px;border-radius:12px;background:var(--t);max-width:68ch}.hwi>:last-child,.hwb>p:last-child{margin-bottom:0}
 .hwq{border:1.5px solid var(--line);border-radius:12px;background:var(--card);padding:12px 14px 6px;margin-bottom:10px;max-width:860px;scroll-margin-top:70px}.hwq.hit{border-color:var(--h);box-shadow:0 0 0 2px var(--h)}.hwq>p{margin:4px 0 8px}.hwq .hp{margin:8px 0}.hwb{margin:0 0 10px;max-width:none;overflow-x:auto}
 .hwh{display:flex;gap:10px;align-items:center;margin-bottom:4px}.hwh span{font-size:14px;color:var(--mute);border:1px solid var(--line);border-radius:999px;padding:0 10px;line-height:24px}.hwh .mu{color:var(--orange);background:var(--orange-t);border-color:var(--orange-l);font-weight:700}.hwh i{margin-inline-start:auto;font-style:normal;color:var(--green)}.hwh i.err{color:var(--red)}
@@ -177,14 +179,16 @@ button,.go,input,textarea,select{border-radius:12px}.map a{background:var(--card
 const R=String.raw,COURSE={},CH=[],Q=[],FIG={},EXAMS={},SRC={},MOCK=[],SHEET=[],HW=[],HWL={};
 { // course.js
 Object.assign(COURSE,{
- id:'bdida-lev-5787', title:'בדידה למבחן', short:'בדידה', exam:'2027-02-10', updated:'25.12.2026',
+ id:'bdida-lev-5787', title:'בדידה למבחן', short:'בדידה', exam:'2027-02-10', updated:'27.12.2026',
  search:'Hebrew exam-prep page for the Discrete Mathematics course at Machon Lev (120302). From zero: counting, permutations, stars and bars, binomial identities, inclusion-exclusion, recurrences, sets, relations, equivalence and order, functions, cardinalities, and the proofs asked in the exam. Real past exam questions and all the exercise sheets, each with a hint and a full checked solution.',
+ // the order of the syllabus (120302), topics 1 to 7. question 1 of the exam comes last. quizzes never change the order, only the marks below
  groups:[
-  {t:'לבוחן: לספור',hue:'blue',ch:['count','arr','bars','binom']},
-  {t:'לבוחן: נוסחאות נסיגה',hue:'purple',ch:['rec','solve']},
-  {t:'אולי בבוחן, בטוח במבחן',hue:'pink',ch:['ie']},
-  {t:'למבחן: קבוצות ויחסים',hue:'green',ch:['sets','rel','eq','ord']},
-  {t:'למבחן: פונקציות ועוצמות',hue:'orange',ch:['fun','card','proofs']}],
+  {t:'קבוצות ויחסים',hue:'green',ch:['sets','rel','eq','ord']},
+  {t:'פונקציות ועוצמות',hue:'orange',ch:['fun','card']},
+  {t:'קומבינטוריקה',hue:'blue',ch:['count','arr','bars','binom']},
+  {t:'רקורסיה, הכלה והדחה',hue:'purple',ch:['rec','solve','ie']},
+  {t:'שאלה 1 במבחן',hue:'pink',ch:['proofs']}],
+ marks:{until:'2027-01-05',count:'לבוחן 5.1',arr:'לבוחן 5.1',bars:'לבוחן 5.1',binom:'לבוחן 5.1',rec:'אולי לבוחן 5.1',solve:'אולי לבוחן 5.1',ie:'אולי לבוחן 5.1'},
  // counted over 24 exams, with the questions of 5775 to 5777 that were read and not taken
  freqN:24,freq:{count:14,arr:20,bars:23,binom:13,rec:15,solve:10,ie:23,sets:23,rel:20,eq:22,ord:19,fun:23,card:22,proofs:6},
  links:[['when-thm','book','כל המשפטים, עם הוכחות מלאות']],
@@ -192,9 +196,9 @@ Object.assign(COURSE,{
  firstWhy:'קודם מה שבטוח נמצא במבחן של השנה: רקורסיה, קומבינטוריקה, עוצמות ושאלת ההוכחה. אחר כך מה שחוזר הכי הרבה.',
  hwNote:'שבעת דפי האימון שבמודל, כל הסעיפים. הם לא להגשה: מה שמגישים אלה התרגילים הממוחשבים במודל (על כל הנושאים), ואת השאלות שלהם אין לנו. מי שעובר על הדפים האלה מוכן גם אליהם.<br><b>חדש: ארבעה דפי הוכחות.</b> 61 הוכחות שתמר, רכזת הקורס, נתנה במודל, משלוש רמות: קבוצות, שקילות, סדר ופונקציות. בכל אחת אפשר לבנות את ההוכחה לבד, שורה אחרי שורה.',
  info:[
-  {t:'איך נראה המבחן השנה',hue:'orange',html:'<p>לפי מסמך המבנה שבמודל:</p><ul><li><b>שאלה 1:</b> הגדרה (3) והוכחת משפט (12)</li><li><b>שאלה 2:</b> רקורסיה (15)</li><li><b>שאלות 3 עד 6:</b> פתוחות, מכל נושאי הקורס (15 כל אחת)</li><li><b>שאלה 7, חובה:</b> חמישה סעיפים קצרים בקומבינטוריקה (3 כל אחד)</li><li><b>שאלה 8, חובה:</b> שלושה סעיפים קצרים בעוצמות (5 כל אחד)</li></ul><p>מתוך שאלות 1 עד 6 בוחרים 5. שלוש שעות, בלי חומר עזר.</p><p><b>מה זה אומר:</b> רקורסיה, קומבינטוריקה ועוצמות הן 45 נקודות שיודעים מראש. מתחילים מהן.</p>'},
-  {t:'הבוחן',hue:'blue',html:'<p>הבוחן הקרוב הוא ב־5.1 (התאריך לא אותו דבר בכל הקבוצות, לבדוק במודל). לפי מה ששמענו הוא על קומבינטוריקה, ואולי גם רקורסיה: תרגילים 5 ו־6. אלה ששת הפרקים הראשונים כאן. הכלה והדחה היא תרגיל נפרד (7), אז כדאי לשאול את המרצה אם היא נכנסת.</p><p>יש כאן שלושה תרגולים עם שעון, רק על החומר הזה: <a href="#exam-mq1">ראשון</a>, <a href="#exam-mq2">שני</a> ו<a href="#exam-mq3">שלישי</a>.</p><p>לקבוצות שונות יש תאריכים ונושאים שונים. מה שהמרצה אמר קובע.</p>'},
-  {t:'מאיפה החומר',hue:'green',html:'<p>24 מבחנים: מתשע״ה עד תשפ״ו, והמבחן לדוגמה של תשפ״ז. מתשעת הישנים (תשע״ה עד תשע״ח) לקחנו רק שאלות שמוסיפות משהו. שבעת דפי האימון שבמודל. הסיכומים הרשמיים, וסיכומים של סטודנטים שמופיעים בכל פרק תחת "רוצה לקרוא עוד".</p><p>את סדר הלימוד לבוחן, הדרך לזהות סוג שאלה, וחלק מהרעיונות לציורים לקחנו מהדף של רועי. כל תשובה חושבה מחדש.</p>'}],
+  {t:'איך נראה המבחן השנה',hue:'orange',html:'<p>לפי מסמך המבנה שבמודל:</p><ul><li><b>שאלה 1:</b> הגדרה (3) והוכחת משפט (12)</li><li><b>שאלה 2:</b> רקורסיה (15)</li><li><b>שאלות 3 עד 6:</b> פתוחות, מכל נושאי הקורס (15 כל אחת)</li><li><b>שאלה 7, חובה:</b> חמישה סעיפים קצרים בקומבינטוריקה (3 כל אחד)</li><li><b>שאלה 8, חובה:</b> שלושה סעיפים קצרים בעוצמות (5 כל אחד)</li></ul><p>מתוך שאלות 1 עד 6 בוחרים 5. שלוש שעות, בלי חומר עזר.</p><p><b>מה זה אומר:</b> רקורסיה, קומבינטוריקה ועוצמות הן 45 נקודות שיודעים מראש. עליהן חוזרים הכי הרבה.</p>'},
+  {t:'הבוחן',hue:'blue',html:'<p>הבוחן הקרוב הוא ב־5.1 (התאריך לא אותו דבר בכל הקבוצות, לבדוק במודל). לפי מה ששמענו הוא על קומבינטוריקה, ואולי גם רקורסיה: תרגילים 5 ו־6. הפרקים האלה מסומנים ברשימה למעלה ב"לבוחן 5.1" או ב"אולי לבוחן 5.1". הכלה והדחה היא תרגיל נפרד (7), אז כדאי לשאול את המרצה אם היא נכנסת.</p><p>הבוחן על פונקציות כבר היה. סדר הפרקים הוא לפי הסילבוס, ולא לפי הבחנים.</p><p>יש כאן שלושה תרגולים עם שעון, רק על החומר הזה: <a href="#exam-mq1">ראשון</a>, <a href="#exam-mq2">שני</a> ו<a href="#exam-mq3">שלישי</a>.</p><p>לקבוצות שונות יש תאריכים ונושאים שונים. מה שהמרצה אמר קובע.</p>'},
+  {t:'מאיפה החומר',hue:'green',html:'<p>24 מבחנים: מתשע״ה עד תשפ״ו, והמבחן לדוגמה של תשפ״ז. מתשעת הישנים (תשע״ה עד תשע״ח) לקחנו רק שאלות שמוסיפות משהו. שבעת דפי האימון שבמודל. הסיכומים הרשמיים, וסיכומים של סטודנטים שמופיעים בכל פרק תחת "רוצה לקרוא עוד".</p><p>סדר הפרקים הוא הסדר של הסילבוס. את הדרך לזהות סוג שאלה וחלק מהרעיונות לציורים לקחנו מהדף של רועי. כל תשובה חושבה מחדש.</p>'}],
  sheetNote:'במבחן אין דף נוסחאות ואין חומר עזר. את כל מה שכתוב כאן צריך לזכור.'
 });
 // ---- small writing helpers for this course. used by the other files as COURSE.$ ----
@@ -4595,7 +4599,9 @@ $f(X)=\{b\}$ וגם $f(Y)=\{b\}$, ולכן $f(X)\cap f(Y)=\{b\}$.
 $\{a_1\}\cap\{a_2\}\ne\varnothing$, ולכן $a_1=a_2$.
 האיברים היו כלשהם, ולכן $f$ חח״ע. מ.ש.ל.
 **איפה נופלים:** בוחרים $X=Y=A$. אז השוויון נכון תמיד, ולא לומדים ממנו כלום.
-`)}
+`)
+// each sheet of proofs stands next to the exercise sheet of the same topic
+const O=['t1','m1','t2','m2','m3','t3','m4'];HW.sort((a,b)=>(O.indexOf(a.id)+1||99)-(O.indexOf(b.id)+1||99))}
 }
 { // 80-exam87.js
 // the sample exam of 5787 and the exams of 5786. the solutions of the sample were compared with the official ones
@@ -8116,7 +8122,8 @@ app.innerHTML=`<header class="band blue"><div><h1>איך זה עובד</h1><p st
 <li><h2>4. לפני המבחן</h2><p>מתאמנים על שאלות אמיתיות ועל מה שטעית בו.</p><div class="pc t"><a data-h="purple" href="#tests">${ic('timer')}מבחנים</a><a data-h="orange" href="#wrong">${ic('redo')}הטעויות שלי</a><a data-h="red" href="#traps">${ic('warn')}מלכודות</a></div></li></ol>
 <div class="next" style="margin-top:32px;padding-bottom:10px">${cont('main')}${go('level',ic('check')+'כבר למדתי חלק')}</div></div></section>`;
 const d=$('#dt');d.onchange=()=>{if(d.value){S.$date=d.value;save();$('#lf').innerHTML=left(daysLeft())}}}
-function home(){const L=last(),nx=nextCh(),T=total(),li=L?CX(L[0]):nx,cell=k=>{const i=CX(k),x=CH[i],p=pct(i),f=freq(k);return`<a href="#${k}" class="${p===100?'done':i===li?'now':''}"><b>${rich(x.glyph||'')}</b>${i+1}. ${x.t}<small>${i===li?(L?'עצרת כאן':'מתחילים כאן')+(p?`, ${p}%`:''):p===100?'סיימת':p?p+'%':x.opt?'רשות':EXN>2&&f?`ב־${f} מתוך ${EXN} מבחנים`:x.ideas.length+' רעיונות'}${p&&p<100?`<span class="br"><i style="width:${p}%"></i></span>`:''}</small></a>`};
+// COURSE.marks = {until:'2027-01-05', chapter:'text'}: a small mark on a chapter (what is in the next quiz). gone after that day
+function home(){const M0=COURSE.marks||{},mk=M0.until&&new Date>new Date(M0.until+'T23:59')?{}:M0,L=last(),nx=nextCh(),T=total(),li=L?CX(L[0]):nx,cell=k=>{const i=CX(k),x=CH[i],p=pct(i),f=freq(k);return`<a href="#${k}" class="${p===100?'done':i===li?'now':''}"><b>${rich(x.glyph||'')}</b>${i+1}. ${x.t}<small>${i===li?(L?'עצרת כאן':'מתחילים כאן')+(p?`, ${p}%`:''):p===100?'סיימת':p?p+'%':x.opt?'רשות':EXN>2&&f?`ב־${f} מתוך ${EXN} מבחנים`:x.ideas.length+' רעיונות'}${p&&p<100?`<span class="br"><i style="width:${p}%"></i></span>`:''}</small>${mk[k]?`<em class="mk">${mk[k]}</em>`:''}</a>`};
 app.innerHTML=`<header class="band blue"><div><h1>${COURSE.title}</h1><p style="margin-top:10px">היום ${dstr()}. ${left(daysLeft())}</p><p style="margin:14px 0 0">${taskBtn()}</p>${backTo()}${T?`<div class="meter" role="img" aria-label="התקדמות ${T}%" style="margin-top:20px"><i style="width:${T}%"></i></div><p>עברת ${T}% מהחומר. <a href="#track">לכל המעקב</a></p>`:''}${todayLine()}</div></header>
 <section class="band"><div class="gs">${GR.map(g=>`<div class="gp ${g.ch.length<=3&&GR.length>2?'half':''}" data-h="${g.hue}" style="--n:${Math.max(2,Math.min(5,g.ch.length))}"><h2>${g.t}</h2><div class="map">${g.ch.map(cell).join('')}</div></div>`).join('')}</div></section>
 <section class="band demo"><div><p>${go('start',ic('eye')+'פעם ראשונה כאן? הסבר של דקה')}${go('level',ic('check')+'מה אני כבר יודע?')}${(COURSE.links||[]).map(([h,n,t])=>go(h,ic(n)+t)).join('')}</p>${(COURSE.info||[]).map(x=>`<div data-h="${x.hue||'blue'}">${acc(x.t,rich(x.html))}</div>`).join('')}${COURSE.read?`<div data-h="green">${acc('הסיכומים הכי טובים, לפי פרק',CH.map((x,i)=>reading(x.k)?`<h3>${i+1}. ${x.t}</h3>${reading(x.k)}`:'').join(''))}</div>`:''}${COURSE.updated?`<p class="tag">${Q.filter(q=>q.e).length} שאלות ${EXQ>1?`מ־${EXQ} מבחנים`:'ממבחן אחד'}${EXN>EXQ?`, מתוך ${EXN} שמיינו`:''}. התוכן עודכן ב־${COURSE.updated}.</p>`:''}</div></section>`}
