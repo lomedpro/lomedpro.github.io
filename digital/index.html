@@ -181,8 +181,8 @@ const R=String.raw,COURSE={},CH=[],Q=[],FIG={},EXAMS={},SRC={},MOCK=[],SHEET=[],
 Object.assign(COURSE,{
  id:'digital-lev-5787', title:'מערכות ספרתיות למבחן', short:'מערכות ספרתיות', exam:'2027-02-01', updated:'25.12.2026',
  search:'Hebrew exam-prep page for the Digital Systems (digital logic) course at Machon Lev. From zero: number bases, two\'s complement, codes and Hamming, Boolean algebra, Karnaugh maps, Quine-McCluskey, multiplexers and decoders, adders, flip-flops, state machines, counters. Interactive Karnaugh map, state machine and flip-flop tools, and real past exam questions with checked answers.',
- freqN:19,
- freq:{base:18,sign:14,codes:11,dist:18,bool:12,full:14,canon:9,kmap:18,qm:11,comb:19,mux:17,adder:14,ff:6,fsm:17,design:13,analysis:16,count:8},
+ freqN:20,
+ freq:{base:19,sign:15,codes:12,dist:19,bool:13,full:15,canon:9,kmap:19,qm:11,comb:20,mux:18,adder:14,ff:6,fsm:18,design:14,analysis:16,count:8},
  groups:[
   {t:'עד הבוחן: מספרים וקודים',hue:'teal',ch:['base','sign','codes','dist']},
   {t:'עד הבוחן: לוגיקה ופישוט',hue:'blue',ch:['bool','full','canon','kmap','qm']},
@@ -927,7 +927,7 @@ add({k:'count',t:'מונים ואוגרים',glyph:'0,1,2,3',
  cards:[{f:'כמה מצבים: בינארי, טבעתי, ג׳ונסון',b:'$2^n$ , $n$ , $2n$'},{f:'למה מונה גלי איטי?',b:'כל דלגלג מחכה לקודם. בסך הכול $n$ זמנים.'},{f:'במונה סינכרוני, מתי $Q_2$ מתהפך?',b:'כש-$Q_1=Q_0=1$.'},{f:'מונה הוא מכונת מור',v:1,b:'אין קלט, והפלט הוא המצב עצמו.'}]});
 }
 { // 60-when.js
-// "what do I do when I see this": from the questions of the 19 exams
+// "what do I do when I see this": from the questions of the 20 exams
 COURSE.when=COURSE.$.fx([
 {g:'מספרים וקודים',ch:'base',s:'"באיזה בסיס נכונה המשוואה"',d:'כותבים כל מספר עם $r$, פותרים, ובודקים שהבסיס גדול מכל ספרה.',m:'לשכוח לבדוק את הספרות.'},
 {g:'מספרים וקודים',ch:'base',s:'מספר ארוך עם נקודה, ובסיסים 2, 4, 8, 16',d:'מחלקים לקבוצות **מהנקודה החוצה**. בלי חישוב.',m:'משלימים אפסים מימין לשבר, לא משמאל.'},
@@ -1969,7 +1969,7 @@ HWL.t10='eyIxIjoiPHA+15DXqNeR16LXlCDXntem15HXmdedOiBcItei15vXqdeZ15Ug157XkteZ16I
 HWL.t11='eyIxIjoiPGRpdiBjbGFzcz1cInR3XCI+PHRhYmxlIGNsYXNzPVwidHQgXCI+PHRoZWFkPjx0cj48dGg+JFFfMlFfMSQ8L3RoPjx0aD4keD0wJDog15TXkdeQL3o8L3RoPjx0aD4keD0xJDog15TXkdeQL3o8L3RoPjwvdHI+PC90aGVhZD48dGJvZHk+PHRyPjx0ZD4wMDwvdGQ+PHRkPjExLzA8L3RkPjx0ZD4xMC8wPC90ZD48L3RyPjx0cj48dGQ+MDE8L3RkPjx0ZD4xMS8wPC90ZD48dGQ+MTAvMTwvdGQ+PC90cj48dHI+PHRkPjEwPC90ZD48dGQ+MDAvMTwvdGQ+PHRkPjExLzA8L3RkPjwvdHI+PHRyPjx0ZD4xMTwvdGQ+PHRkPjEwLzA8L3RkPjx0ZD4wMC8xPC90ZD48L3RyPjwvdGJvZHk+PC90YWJsZT48L2Rpdj48c3ZnIGNsYXNzPVwiZGcgc2RcIiB2aWV3Qm94PVwiMCAwIDMzMCAyNzVcIiBzdHlsZT1cIm1heC13aWR0aDo0MTNweFwiIHJvbGU9XCJpbWdcIiBhcmlhLWxhYmVsPVwi15PXmdeQ15LXqNee16og157XpteR15nXnVwiPjxkZWZzPjxtYXJrZXIgaWQ9XCJhMlwiIHZpZXdCb3g9XCIwIDAgMTAgMTBcIiByZWZYPVwiOFwiIHJlZlk9XCI1XCIgbWFya2VyVW5pdHM9XCJ1c2VyU3BhY2VPblVzZVwiIG1hcmtlcldpZHRoPVwiMTFcIiBtYXJrZXJIZWlnaHQ9XCIxMVwiIG9yaWVudD1cImF1dG9cIj48cGF0aCBkPVwiTTAgMEwxMCA1TDAgMTB6XCIgY2xhc3M9XCJhaCBcIi8+PC9tYXJrZXI+PG1hcmtlciBpZD1cImEyYlwiIHZpZXdCb3g9XCIwIDAgMTAgMTBcIiByZWZYPVwiOFwiIHJlZlk9XCI1XCIgbWFya2VyVW5pdHM9XCJ1c2VyU3BhY2VPblVzZVwiIG1hcmtlcldpZHRoPVwiMTFcIiBtYXJrZXJIZWlnaHQ9XCIxMVwiIG9yaWVudD1cImF1dG9cIj48cGF0aCBkPVwiTTAgMEwxMCA1TDAgMTB6XCIgY2xhc3M9XCJhaCBvblwiLz48L21hcmtlcj48L2RlZnM+PHBhdGggZD1cIk0xNDguNSA0Ny45UTEwNy41IDgwLjAgNjguOSAxMTAuMlwiIGNsYXNzPVwiZWQgXCIgbWFya2VyLWVuZD1cInVybCgjYTIpXCIvPjx0ZXh0IHg9XCIxMDAuN1wiIHk9XCI3NS4zXCIgdGV4dC1hbmNob3I9XCJtaWRkbGVcIiBjbGFzcz1cImVsIFwiPjAvMDwvdGV4dD48cGF0aCBkPVwiTTE4MS41IDQ3LjlRMjIyLjUgODAuMCAyNjEuMSAxMTAuMlwiIGNsYXNzPVwiZWQgXCIgbWFya2VyLWVuZD1cInVybCgjYTIpXCIvPjx0ZXh0IHg9XCIyMTUuN1wiIHk9XCI5Mi43XCIgdGV4dC1hbmNob3I9XCJtaWRkbGVcIiBjbGFzcz1cImVsIFwiPjEvMTwvdGV4dD48cGF0aCBkPVwiTTcwLjUgMTI5LjZRMTY1LjAgMTUxLjAgMjU2LjYgMTMwLjNcIiBjbGFzcz1cImVkIFwiIG1hcmtlci1lbmQ9XCJ1cmwoI2EyKVwiLz48dGV4dCB4PVwiMTY1LjBcIiB5PVwiMTUzLjBcIiB0ZXh0LWFuY2hvcj1cIm1pZGRsZVwiIGNsYXNzPVwiZWwgXCI+MC8wPC90ZXh0PjxwYXRoIGQ9XCJNMjU5LjUgMTIwLjRRMTY1LjAgOTkuMCA3My40IDExOS43XCIgY2xhc3M9XCJlZCBcIiBtYXJrZXItZW5kPVwidXJsKCNhMilcIi8+PHRleHQgeD1cIjE2NS4wXCIgeT1cIjEwNS4wXCIgdGV4dC1hbmNob3I9XCJtaWRkbGVcIiBjbGFzcz1cImVsIFwiPjEvMDwvdGV4dD48cGF0aCBkPVwiTTU5LjYgMTQzLjdRODkuMSAyMDAuOSAxNDMuNyAyMjkuMFwiIGNsYXNzPVwiZWQgXCIgbWFya2VyLWVuZD1cInVybCgjYTIpXCIvPjx0ZXh0IHg9XCI5MC41XCIgeT1cIjIwMy41XCIgdGV4dC1hbmNob3I9XCJtaWRkbGVcIiBjbGFzcz1cImVsIFwiPjEvMTwvdGV4dD48cGF0aCBkPVwiTTE1NS40IDIyMS4zUTEyNS45IDE2NC4xIDcxLjMgMTM2LjBcIiBjbGFzcz1cImVkIFwiIG1hcmtlci1lbmQ9XCJ1cmwoI2EyKVwiLz48dGV4dCB4PVwiMTI0LjVcIiB5PVwiMTY5LjVcIiB0ZXh0LWFuY2hvcj1cIm1pZGRsZVwiIGNsYXNzPVwiZWwgXCI+MC8wPC90ZXh0PjxwYXRoIGQ9XCJNMjYxLjMgMTM0LjZRMjA0LjEgMTY0LjEgMTc2LjAgMjE4LjdcIiBjbGFzcz1cImVkIFwiIG1hcmtlci1lbmQ9XCJ1cmwoI2EyKVwiLz48dGV4dCB4PVwiMjA1LjVcIiB5PVwiMTY5LjVcIiB0ZXh0LWFuY2hvcj1cIm1pZGRsZVwiIGNsYXNzPVwiZWwgXCI+MC8xPC90ZXh0PjxwYXRoIGQ9XCJNMTgzLjcgMjMwLjRRMjQwLjkgMjAwLjkgMjY5LjAgMTQ2LjNcIiBjbGFzcz1cImVkIFwiIG1hcmtlci1lbmQ9XCJ1cmwoI2EyKVwiLz48dGV4dCB4PVwiMjM5LjVcIiB5PVwiMjAzLjVcIiB0ZXh0LWFuY2hvcj1cIm1pZGRsZVwiIGNsYXNzPVwiZWwgXCI+MS8wPC90ZXh0PjxjaXJjbGUgY3g9XCIxNjVcIiBjeT1cIjM1XCIgcj1cIjIxXCIgY2xhc3M9XCJuZCBcIi8+PHRleHQgeD1cIjE2NVwiIHk9XCI0MFwiIHRleHQtYW5jaG9yPVwibWlkZGxlXCIgY2xhc3M9XCJudFwiPjAxPC90ZXh0PjxjaXJjbGUgY3g9XCI1MFwiIGN5PVwiMTI1XCIgcj1cIjIxXCIgY2xhc3M9XCJuZCBcIi8+PHRleHQgeD1cIjUwXCIgeT1cIjEzMFwiIHRleHQtYW5jaG9yPVwibWlkZGxlXCIgY2xhc3M9XCJudFwiPjExPC90ZXh0PjxjaXJjbGUgY3g9XCIyODBcIiBjeT1cIjEyNVwiIHI9XCIyMVwiIGNsYXNzPVwibmQgXCIvPjx0ZXh0IHg9XCIyODBcIiB5PVwiMTMwXCIgdGV4dC1hbmNob3I9XCJtaWRkbGVcIiBjbGFzcz1cIm50XCI+MTA8L3RleHQ+PGNpcmNsZSBjeD1cIjE2NVwiIGN5PVwiMjQwXCIgcj1cIjIxXCIgY2xhc3M9XCJuZCBcIi8+PHRleHQgeD1cIjE2NVwiIHk9XCIyNDVcIiB0ZXh0LWFuY2hvcj1cIm1pZGRsZVwiIGNsYXNzPVwibnRcIj4wMDwvdGV4dD48L3N2Zz48cD7XqdeZ150g15zXkSDXqdeQ16Mg15fXpSDXnNeQINeg15vXoNehINec1r4wMS4g157XkteZ16LXmdedINeQ15zXmdeVINeo16cg15DXnSDXnteq15fXmdec15nXnSDXkdeVLjwvcD4iLCIyIjoiPHA+JFFeeyp9PUpRJytLJ1E9eHknK3h5PXgkLiDXlNeT15zXktec15Ig157Xqteg15TXkiDXm9ee15UgRDogJHkkINeU15XXkCA8Yj7XlNen15zXmCDXlNen15XXk9edPC9iPi48L3A+PHA+JHo9eFxcY2RvdCB5JCDXlNeV15AgMSDXm9ep15TXp9ec15gg15TXoNeV15vXl9eZIDEg15XXktedINeU16fXldeT150gMS48L3A+PHA+PGI+15TXntei16jXm9eqINee15bXlNeUIDExLCDXotedINeX16TXmdek15QuPC9iPiDXm9eZ15XXldefINep157XqteX15nXnNeZ150g15HWviR5PTEkLCDXlNeZ15Ag157Xqteg15TXkteqINeb15DXmdec15Ug15zXpNeg15kg15TXlNeq15fXnNeUINeg15vXoNehIDEsINeV15zXm9efINeb15HXqCDXlNa+MSDXlNeo15DXqdeV158g16DXldeq158gJHo9MSQuPC9wPiIsIjIgKNei157XldeTIDIpIjoiPHA+15DXqNeR16LXlCDXntem15HXmdedOiAwLCAxLCAyLCAzLiDXotecINeU15fXpTogQ291bnQsIFVEIC8g15TXnteh16TXqCDXlNeX15PXqS48L3A+PHN2ZyBjbGFzcz1cImRnIHNkXCIgdmlld0JveD1cIi03IDAgMzQ3IDI0NVwiIHN0eWxlPVwibWF4LXdpZHRoOjQzNHB4XCIgcm9sZT1cImltZ1wiIGFyaWEtbGFiZWw9XCLXk9eZ15DXkteo157XqiDXntem15HXmdedXCI+PGRlZnM+PG1hcmtlciBpZD1cImEzXCIgdmlld0JveD1cIjAgMCAxMCAxMFwiIHJlZlg9XCI4XCIgcmVmWT1cIjVcIiBtYXJrZXJVbml0cz1cInVzZXJTcGFjZU9uVXNlXCIgbWFya2VyV2lkdGg9XCIxMVwiIG1hcmtlckhlaWdodD1cIjExXCIgb3JpZW50PVwiYXV0b1wiPjxwYXRoIGQ9XCJNMCAwTDEwIDVMMCAxMHpcIiBjbGFzcz1cImFoIFwiLz48L21hcmtlcj48bWFya2VyIGlkPVwiYTNiXCIgdmlld0JveD1cIjAgMCAxMCAxMFwiIHJlZlg9XCI4XCIgcmVmWT1cIjVcIiBtYXJrZXJVbml0cz1cInVzZXJTcGFjZU9uVXNlXCIgbWFya2VyV2lkdGg9XCIxMVwiIG1hcmtlckhlaWdodD1cIjExXCIgb3JpZW50PVwiYXV0b1wiPjxwYXRoIGQ9XCJNMCAwTDEwIDVMMCAxMHpcIiBjbGFzcz1cImFoIG9uXCIvPjwvbWFya2VyPjwvZGVmcz48cGF0aCBkPVwiTTkwLjMgNjAuNVExNjUuMCA4MS4wIDIzNi45IDYxLjNcIiBjbGFzcz1cImVkIFwiIG1hcmtlci1lbmQ9XCJ1cmwoI2EzKVwiLz48dGV4dCB4PVwiMTY1LjBcIiB5PVwiODMuMFwiIHRleHQtYW5jaG9yPVwibWlkZGxlXCIgY2xhc3M9XCJlbCBcIj4xMC8xPC90ZXh0PjxwYXRoIGQ9XCJNMjUyLjIgNzQuNVEyMzQuMCAxMjAuMCAyNTEuMSAxNjIuN1wiIGNsYXNzPVwiZWQgXCIgbWFya2VyLWVuZD1cInVybCgjYTMpXCIvPjx0ZXh0IHg9XCIyMzYuMFwiIHk9XCIxMjQuMFwiIHRleHQtYW5jaG9yPVwibWlkZGxlXCIgY2xhc3M9XCJlbCBcIj4xMC8yPC90ZXh0PjxwYXRoIGQ9XCJNMjM5LjcgMTc5LjVRMTY1LjAgMTU5LjAgOTMuMSAxNzguN1wiIGNsYXNzPVwiZWQgXCIgbWFya2VyLWVuZD1cInVybCgjYTMpXCIvPjx0ZXh0IHg9XCIxNjUuMFwiIHk9XCIxNjUuMFwiIHRleHQtYW5jaG9yPVwibWlkZGxlXCIgY2xhc3M9XCJlbCBcIj4xMC8zPC90ZXh0PjxwYXRoIGQ9XCJNNzcuOCAxNjUuNVE5Ni4wIDEyMC4wIDc4LjkgNzcuM1wiIGNsYXNzPVwiZWQgXCIgbWFya2VyLWVuZD1cInVybCgjYTMpXCIvPjx0ZXh0IHg9XCI5NC4wXCIgeT1cIjEyNC4wXCIgdGV4dC1hbmNob3I9XCJtaWRkbGVcIiBjbGFzcz1cImVsIFwiPjEwLzA8L3RleHQ+PHBhdGggZD1cIk0yMzkuNyA0OS41UTE2NS4wIDI5LjAgOTMuMSA0OC43XCIgY2xhc3M9XCJlZCBcIiBtYXJrZXItZW5kPVwidXJsKCNhMylcIi8+PHRleHQgeD1cIjE2NS4wXCIgeT1cIjM1LjBcIiB0ZXh0LWFuY2hvcj1cIm1pZGRsZVwiIGNsYXNzPVwiZWwgXCI+MTEvMDwvdGV4dD48cGF0aCBkPVwiTTI2Ny44IDE2NS41UTI4Ni4wIDEyMC4wIDI2OC45IDc3LjNcIiBjbGFzcz1cImVkIFwiIG1hcmtlci1lbmQ9XCJ1cmwoI2EzKVwiLz48dGV4dCB4PVwiMjg0LjBcIiB5PVwiMTI0LjBcIiB0ZXh0LWFuY2hvcj1cIm1pZGRsZVwiIGNsYXNzPVwiZWwgXCI+MTEvMTwvdGV4dD48cGF0aCBkPVwiTTkwLjMgMTkwLjVRMTY1LjAgMjExLjAgMjM2LjkgMTkxLjNcIiBjbGFzcz1cImVkIFwiIG1hcmtlci1lbmQ9XCJ1cmwoI2EzKVwiLz48dGV4dCB4PVwiMTY1LjBcIiB5PVwiMjEzLjBcIiB0ZXh0LWFuY2hvcj1cIm1pZGRsZVwiIGNsYXNzPVwiZWwgXCI+MTEvMjwvdGV4dD48cGF0aCBkPVwiTTYyLjIgNzQuNVE0NC4wIDEyMC4wIDYxLjEgMTYyLjdcIiBjbGFzcz1cImVkIFwiIG1hcmtlci1lbmQ9XCJ1cmwoI2EzKVwiLz48dGV4dCB4PVwiNDYuMFwiIHk9XCIxMjQuMFwiIHRleHQtYW5jaG9yPVwibWlkZGxlXCIgY2xhc3M9XCJlbCBcIj4xMS8zPC90ZXh0PjxwYXRoIGQ9XCJNNDkuNCA1OS4yQzE1LjUgNzQuOSA0MS4xIDQuNyA1NS43IDM3LjBcIiBjbGFzcz1cImVkIFwiIG1hcmtlci1lbmQ9XCJ1cmwoI2EzKVwiLz48dGV4dCB4PVwiMTMuNjE4NDQyNzUyODQ1NDk2XCIgeT1cIjM4LjQ3ODc5MTQwMDQ1OTg4XCIgdGV4dC1hbmNob3I9XCJtaWRkbGVcIiBjbGFzcz1cImVsIFwiPjBkLzA8L3RleHQ+PHBhdGggZD1cIk0yNzMuMSAzOC42QzI4OC45IDQuNyAzMTQuNSA3NC45IDI4Mi41IDU5LjZcIiBjbGFzcz1cImVkIFwiIG1hcmtlci1lbmQ9XCJ1cmwoI2EzKVwiLz48dGV4dCB4PVwiMzE2LjM4MTU1NzI0NzE1NDVcIiB5PVwiMzguNDc4NzkxNDAwNDU5ODc2XCIgdGV4dC1hbmNob3I9XCJtaWRkbGVcIiBjbGFzcz1cImVsIFwiPjBkLzE8L3RleHQ+PHBhdGggZD1cIk0yODAuNiAxODAuOEMzMTQuNSAxNjUuMSAyODguOSAyMzUuMyAyNzQuMyAyMDMuMFwiIGNsYXNzPVwiZWQgXCIgbWFya2VyLWVuZD1cInVybCgjYTMpXCIvPjx0ZXh0IHg9XCIzMTYuMzgxNTU3MjQ3MTU0NVwiIHk9XCIyMDkuNTIxMjA4NTk5NTQwMTNcIiB0ZXh0LWFuY2hvcj1cIm1pZGRsZVwiIGNsYXNzPVwiZWwgXCI+MGQvMjwvdGV4dD48cGF0aCBkPVwiTTU2LjkgMjAxLjRDNDEuMSAyMzUuMyAxNS41IDE2NS4xIDQ3LjUgMTgwLjRcIiBjbGFzcz1cImVkIFwiIG1hcmtlci1lbmQ9XCJ1cmwoI2EzKVwiLz48dGV4dCB4PVwiMTMuNjE4NDQyNzUyODQ1NTAzXCIgeT1cIjIwOS41MjEyMDg1OTk1NDAxM1wiIHRleHQtYW5jaG9yPVwibWlkZGxlXCIgY2xhc3M9XCJlbCBcIj4wZC8zPC90ZXh0PjxjaXJjbGUgY3g9XCI3MFwiIGN5PVwiNTVcIiByPVwiMjFcIiBjbGFzcz1cIm5kIFwiLz48dGV4dCB4PVwiNzBcIiB5PVwiNjBcIiB0ZXh0LWFuY2hvcj1cIm1pZGRsZVwiIGNsYXNzPVwibnRcIj4wPC90ZXh0PjxjaXJjbGUgY3g9XCIyNjBcIiBjeT1cIjU1XCIgcj1cIjIxXCIgY2xhc3M9XCJuZCBcIi8+PHRleHQgeD1cIjI2MFwiIHk9XCI2MFwiIHRleHQtYW5jaG9yPVwibWlkZGxlXCIgY2xhc3M9XCJudFwiPjE8L3RleHQ+PGNpcmNsZSBjeD1cIjcwXCIgY3k9XCIxODVcIiByPVwiMjFcIiBjbGFzcz1cIm5kIFwiLz48dGV4dCB4PVwiNzBcIiB5PVwiMTkwXCIgdGV4dC1hbmNob3I9XCJtaWRkbGVcIiBjbGFzcz1cIm50XCI+MzwvdGV4dD48Y2lyY2xlIGN4PVwiMjYwXCIgY3k9XCIxODVcIiByPVwiMjFcIiBjbGFzcz1cIm5kIFwiLz48dGV4dCB4PVwiMjYwXCIgeT1cIjE5MFwiIHRleHQtYW5jaG9yPVwibWlkZGxlXCIgY2xhc3M9XCJudFwiPjI8L3RleHQ+PC9zdmc+PHA+JDEwJDog16HXldek16jXmdedINee16LXnNeULCDXldee1r4zINeX15XXlteo15nXnSDXnNa+MC4gJDExJDog16HXldek16jXmdedINee15jXlCwg15XXnta+MCDXoteV15HXqNeZ150g15zWvjMuICQwZCQ6INeg16nXkNeo15nXnSwg15XXnNeQINee16nXoNeUINee15QgVUQuPC9wPiJ9';
 }
 { // 80-bank.js
-Object.assign(SRC,{"x79b":["תשע״ט מועד ב׳",""],"x68q":["תשס״ח, בוחן",""],"x76b":["תשע״ו מועד ב׳",""],"x80b":["תש״פ מועד ב׳",""],"xt3":["תרגול 3",""],"x76a":["תשע״ו מועד א׳",""],"x77b":["תשע״ז מועד ב׳",""],"x83":["תשפ״ג מועד ב׳",""],"x85":["תשפ״ה מועד א׳",""]});
+Object.assign(SRC,{"x79b":["תשע״ט מועד ב׳",""],"x76b":["תשע״ו מועד ב׳",""],"x80b":["תש״פ מועד ב׳",""],"xt3":["תרגול 3",""],"x76a":["תשע״ו מועד א׳",""],"x77b":["תשע״ז מועד ב׳",""],"x83":["תשפ״ג מועד ב׳",""],"x85":["תשפ״ה מועד א׳",""]});
 // questions the class used before the quiz of 18.12 (Meir's page), in the original wording. only the ones worth the time, moved into our format
 const{km,tt}=COURSE.$;
 Q.push({id:"86a_6",T:["sign"],t:"F9 במשלים ל־2",e:"86a",r:"שאלה 6",o:["−7","−250","250","7","אף תשובה אינה נכונה"],i:0,s:"<span class=\"mono\">F9₁₆ = 1111 1001</span>. ה־MSB הוא 1, אז המספר שלילי: היפוך ועוד 1 נותן <span class=\"mono\">0000 0111 = 7</span>, ולכן x = −7.",p:"נתון המספר <span class=\"mono\">F9₁₆</span>. אם נמיר אותו לבסיס 2, נקבל את הייצוג של מספר x בשיטת המשלים ל־2. מה ערכו העשרוני של x?"});
@@ -2014,14 +2014,11 @@ Q.push({id:"82a_3",T:["qm"],t:"POS עם אדישים",e:"82a",r:"שאלה 3",o:[
 Q.push({id:"82b_3",T:["kmap"],t:"סכום של שתי פונקציות",e:"82b",r:"שאלה 3",o:["<span class=\"mono\">w′y′ + x′y′ + x′z′</span>","<span class=\"mono\">w′y′ + w′x′ + x′y′</span>","<span class=\"mono\">w′x′ + x′y′ + wx′y′</span>","<span class=\"mono\">w′y′ + wx′y′ + w′x′ + x′z′</span>","<span class=\"mono\">w′x′ + x′y′</span>"],i:0,s:"<p>ב־OR: תא הוא 1 אם הוא 1 באחת מהן; אדיש אם הוא אדיש ולא 1 באף אחת. F3 = <span class=\"mono\">Σ(0,1,2,4,8,9,10) + d(3,5)</span>. גורמים: <span class=\"mono\">w′y′</span>, <span class=\"mono\">x′y′</span>, <span class=\"mono\">x′z′</span>.</p>",p:"נתונות <span class=\"mono\">F1(w,x,y,z) = Σ(0,2,9,10) + d(3,4,5)</span> ו־<span class=\"mono\">F2(w,x,y,z) = Σ(1,2,4,8,9) + d(3,10)</span>, ו־<span class=\"mono\">F3 = F1 + F2</span>. מהו ה־SOP המינימלי של F3?"});
 Q.push({id:"82b_6",T:["kmap"],t:"POS בחמישה משתנים",e:"82b",r:"שאלה 6",o:["<span class=\"mono\">F = x2′(x4 + x1′)</span>","<span class=\"mono\">F = (x2+x1)(x4′+x2)</span>","<span class=\"mono\">F = (x2′+x1′)(x4+x2′)</span>","<span class=\"mono\">F = (x2+x4′)(x5+x3′+x1)</span>","אף תשובה אינה נכונה"],i:0,s:"<p>עם הרבה אדישים כדאי לבדוק כל תשובה מול האפסים בלבד: ב־<span class=\"mono\">x2′(x4+x1′)</span> כל 11 האפסים יוצאים 0 וכל האחדים 1. האחרות נכשלות באפס או באחד.</p>",p:"נתונה <span class=\"mono\">F(x5,x4,x3,x2,x1) = Π(1,3,5,6,14,21,22,23,26,27,30)·d(2,7,8,10,11,12,15,17,18,19,20,24,31)</span>. מהו ה־POS המינימלי?"});
 Q.push({id:"o1",T:["base"],t:"בסיס נעלם עם סוגריים",src:"x79b",o:["8","7","16","6","9"],i:0,s:"<span class=\"mono\">(b+4)(2b+5) + (b+4) = (b+4)(2b+6) = 2(b+4)(b+3)</span>. מחלקים ב־<span class=\"mono\">b+3</span>: <span class=\"mono\">2(b+4) = 3b</span>, ולכן b = 8. (הספרה 5 מחייבת b > 5.)",p:"באיזה בסיס b נכונה המשוואה <span class=\"mono\">[(14)_b × (25)_b + (14)_b] / (13)_b = (30)_b</span>?"});
-Q.push({id:"o2",T:["sign"],t:"תוצאה שגולשת",src:"x68q",o:["140","−140","106","116","−116"],i:3,s:"<p>האמיתי: −140, מחוץ לטווח <span class=\"mono\">−128…127</span>. ב־8 סיביות: <span class=\"mono\">−140 + 256 = 116 = 01110100</span>, MSB=0, כלומר המערכת \"רואה\" 116. זו גלישה.</p>",p:"מערכת לחיסור במשלים ל־2 עם 8 סיביות מחזירה תוצאה ב־8 סיביות גם אם היא גולשת. הוכנסו <span class=\"mono\">A = −50</span>, <span class=\"mono\">B = 90</span>. מה תוצאת <span class=\"mono\">A − B</span> (בעשרוני)?"});
-Q.push({id:"o3",T:["dist"],t:"200 סימנים",src:"x68q",o:["8","9","10","11","12"],i:4,s:"<p>200 סימנים, ולכן 8 ביטי מידע (<span class=\"mono\">2⁸ = 256</span>). ביטי בדיקה: <span class=\"mono\">2ᵏ ≥ 8 + k + 1</span>, ולכן k = 4. סה״כ 12.</p>",p:"מהו מספר הביטים המינימלי הדרוש על מנת לקודד 200 סימנים שונים בקוד האמינג?"});
 Q.push({id:"o4",T:["dist"],t:"מי לא תקינה",src:"x76b",o:["1001001","1111111","1010101","0101010","כל המילים תקינות"],i:0,s:"<p>מחשבים לכל מילה <span class=\"mono\">A3A2A1</span>. ל־<span class=\"mono\">1001001</span>: <span class=\"mono\">A1 = 0</span>, <span class=\"mono\">A2 = 1</span>, <span class=\"mono\">A3 = 0</span>, ולכן שגיאה במקום 2. <span class=\"mono\">1111111</span>, <span class=\"mono\">1010101</span> ו־<span class=\"mono\">0101010</span> נותנות 000.</p>",p:"מי מהמילים הבאות שנקלטו אינה תקינה בקוד האמינג (מקומות 7..1)?"});
 Q.push({id:"o5",T:["dist"],t:"BCD שלוש פעמים",src:"x80b",o:["מרחק הקוד 3, אפשר לתקן שגיאה אחת","מרחק הקוד 1, כמו BCD","מרחק הקוד 12","לא ניתן לגלות שגיאות"],i:0,s:"<p>במעבר בין שתי ספרות BCD הכי קרובות משתנה ביט אחד, בכל אחד משלושת העותקים. לכן המרחק 3.</p>",p:"נבנה קוד חדש: כל מילת BCD נשלחת שלוש פעמים ברצף (12 ביטים). מה נכון?"});
 Q.push({id:"o6",T:["dist"],t:"המינג עם עוד סיבית",src:"xt3",o:["גדל ל־4","נשאר 3","גדל ל־6","קטן ל־2"],i:0,s:"<p>מילים במרחק 3, הזוגיות הכללית שלהן שונה, ולכן הביט החדש מוסיף הבדל. מילים במרחק 4, הזוגיות זהה. המינימום עולה ל־4.</p>",p:"מוסיפים לקוד האמינג (7 ביטים) ביט שמיני, זוגיות על כל המילה. מה קורה למרחק?"});
 Q.push({id:"o7",T:["full"],t:"לבד שלמה",src:"x80b",o:["כן, f לבדה שלמה","לא, אבל אם נוסיף את הקבוע 0 היא תהיה שלמה","לא, אבל אם נוסיף את הקבוע 1 היא תהיה שלמה","לא, רק יחד עם XOR"],i:0,s:"<p>הכלל: <span class=\"mono\">f(x,x,x) = x′</span>, ולכן NOT. <span class=\"mono\">f(x,y,y) = (x′+y′)(x′+y′) = x′+y′ = (xy)′</span>, ולכן NAND, ולכן שלמה.</p>",p:"נתונה <span class=\"mono\">f(x,y,z) = (x′+y′)(x′+z′)</span>. האם f מהווה קבוצה שלמה של קשרים?"});
 Q.push({id:"o8",T:["bool"],t:"שלוש זהויות",src:"x76a",o:["1 בלבד","1, 2 בלבד","2 בלבד","3 בלבד","1, 3 בלבד"],i:0,s:"<p>(1) <span class=\"mono\">a + b + a′b′cd = a + b + cd</span> (בליעה מורחבת), ו־<span class=\"mono\">b + b′e = b + e</span> ✓. (2) NOR אינו קיבוצי: עבור a=1, b=c=0 אגף שמאל 0 ואגף ימין 1 ✗. (3) עבור a=1, b=0, c=1, d=0: אגף שמאל <span class=\"mono\">1⊕0⊕1 = 0</span>, אגף ימין <span class=\"mono\">0 + 1 = 1</span> ✗.</p>",p:"<p>נתונות המשוואות:</p><p>(1) <span class=\"mono\">a+b+a′b′cd+b′e = a+b+cd+e</span></p><p>(2) <span class=\"mono\">a↓(b↓c) = (a↓b)↓c</span></p><p>(3) <span class=\"mono\">a⊕b⊕(c+d) = (a⊕b⊕c)+(a⊕b⊕d)</span></p><p>מי נכונות?</p>"});
-Q.push({id:"o9",T:["kmap","comb"],t:"משווה עם אדישים",src:"x68q",o:["<span class=\"mono\">x1 + x0y′</span>","<span class=\"mono\">x1 + x0</span>","<span class=\"mono\">(x1′x0′y)′</span>","<span class=\"mono\">x1 + y′</span>","<span class=\"mono\">x0 + y′</span>","גם <span class=\"mono\">x1 + x0</span> וגם <span class=\"mono\">x1 + y′</span>, ושתיהן מינימליות"],i:5,s:"<p>אחדים (x1x0y): 010, 100–111. אפס: 001. אדישים: 000, 011. <span class=\"mono\">x0</span> משתמש ב־d של 011, ו־<span class=\"mono\">y′</span> ב־d של 000, שתי דרכים לביטוי של 2 ליטרלים. <span class=\"mono\">x0 + y′</span> נותן 0 בשורה 101, אז הוא לא נכון.</p>",p:"<span class=\"mono\">X = x1x0</span> מספר בן 2 סיביות, <span class=\"mono\">Y = y</span> סיבית אחת. F = 1 אם X > Y; F = 0 אם X < Y; F = d (אדיש) אם X = Y. מהו ה־SOP המינימלי?"});
 Q.push({id:"o10",T:["kmap"],t:"שבע אחדות",src:"x79b",o:["PI 4, EPI 3","PI 4, EPI 4","PI 3, EPI 3","PI 5, EPI 3","אף תשובה אינה נכונה"],i:0,s:"<p>PI: <span class=\"mono\">w′x, w′yz′, x′yz′, xy′z′</span>. <span class=\"mono\">w′yz′</span> לא חיוני (2 מכוסה ע״י x′yz′, ו־6 ע״י w′x)., ולכן <span class=\"mono\">F = w′x + x′yz′ + xy′z′</span>.</p>",p:"נתונה <span class=\"mono\">F(w,x,y,z) = Σ(2,4,5,6,7,10,12)</span>. כמה PI וכמה EPI?"});
 Q.push({id:"o11",T:["kmap"],t:"כמה ביטויים מינימליים",src:"x79b",o:["יש 2 אפשרויות לרשום את הפונקציה המינימלית בצורת SOP","יש 3 אפשרויות SOP","יש 3 אפשרויות POS","יש 4 אפשרויות POS","יש 2 תשובות נכונות"],i:0,s:"<p>SOP: <span class=\"mono\">x + yz + w′y′z′</span> או <span class=\"mono\">x + wz + w′y′z′</span>, התא 11 נלקח ע״י yz או wz. ב־POS יש 6 בחירות שקולות.</p>",p:"נתונה הפונקציה שבמפה (d = אדיש). מה נכון?"+km(['w','x','y','z'],'100dd1110d01111d')});
 Q.push({id:"o12",T:["qm"],t:"טבלת בחירה",src:"x77b",o:["<span class=\"mono\">x′y + wz′ + xy′z</span>","<span class=\"mono\">x′y + xy′z + x′z′ + wx</span>","<span class=\"mono\">x′z′ + xy′z + wz′</span>","יש 2 תשובות נכונות","אף תשובה אינה נכונה"],i:0,s:"<p>עמודה 3, רק <span class=\"mono\">x′y</span>; עמודה 5, רק <span class=\"mono\">xy′z</span>, ולכן שניהם חיוניים, ומכסים 2,3,5,11,13. נשארו 8, 12, <span class=\"mono\">wz′</span> מכסה את שניהם. הביטוי בלי x′y לא מכסה את 3.</p>",p:"בשלב השני של שיטת הטבלה עבור f(w,x,y,z) התקבלה טבלת הכיסוי: עמודות 2,3,5,8,11,12,13; שורות: <span class=\"mono\">x′z′</span> (2,8), <span class=\"mono\">x′y</span> (2,3,11), <span class=\"mono\">wy</span> (11), <span class=\"mono\">wz′</span> (8,12), <span class=\"mono\">wx</span> (12,13), <span class=\"mono\">xy′z</span> (5,13). מהו ה־SOP המינימלי?"});
@@ -2056,12 +2053,12 @@ ask(
 { // 82-exams.js
 // exam questions sorted and solved for this page. the answers were compared with the first form (0000) of each exam
 const{ask,km,sd,ck,tt}=COURSE.$,D='https://drive.google.com/file/d/',x=(k,y,s,id,n)=>EXAMS[k]=[y,s,id?D+id+'/view':'',n||''];
-x('87q','תשפ״ז','הבוחן של השנה, מועד א׳','1kzWBssP9WH4ZBgG8IkUO8PUysttXomtp');
+x('87q','תשפ״ז','הבוחן של השנה, מועד א׳','1kzWBssP9WH4ZBgG8IkUO8PUysttXomtp');x('84q','תשפ״ד','בוחן אמצע','1n3kTCpUDDsLYsH8h8nqlpbHZz5hb-i40');x('79q','תשע״ט','בוחן אמצע','100cXAUCpi5va4xn_eEKcDOIPEIx4tmOI');x('68q','תשס״ח','בוחן אמצע','1nNHu5eg7_sgZSS08FJS3iePW_OwYky7N');
 x('86a','תשפ״ו','סמסטר א׳, מועד א׳','1VTNe-Sjh9MAVs7iWdSop4k3uDgT7d0nd');x('86b','תשפ״ו','סמסטר א׳, מועד ב׳','1NCS-r1T7TqozOFJP1uej0yaiQGJjRvsm');x('86d','תשפ״ו','הטופס של פרומקין (29.1)','1SESw46TvbnGcueLVMXHVmv4o_J58OE9E');
-x('85a','תשפ״ה','סמסטר א׳, מועד א׳','1PBrxiYSXXZofeBcr86_T8GQPr3CIsO-D');x('85b','תשפ״ה','סמסטר א׳, מועד ב׳','1LGVBEZCbWdjB00SLg1y0SCHLfSTr3DTR');
+x('85a','תשפ״ה','סמסטר א׳, מועד א׳','1PBrxiYSXXZofeBcr86_T8GQPr3CIsO-D');x('85y','תשפ״ה','סמסטר א׳, מועד א׳, טופס פתוח','');x('85b','תשפ״ה','סמסטר א׳, מועד ב׳','1LGVBEZCbWdjB00SLg1y0SCHLfSTr3DTR');
 x('84a','תשפ״ד','סמסטר א׳, מועד א׳','1y8t0F6UgRM5lfRNDULsO-Olihedy5_Wd');x('84b','תשפ״ד','סמסטר א׳, מועד ב׳','1t9WXjUSjYVqP2cVrvaawE73xxXEpSUfK');x('84c','תשפ״ד','מועד א׳, סמינרים (26.2)','13enJBKxmhLyMIOcyqrfEIY5l6kmYLoMN');
 x('83a','תשפ״ג','סמסטר א׳, מועד א׳','1KPdIhcnFNWF0Xe7pTkgkLNTRf7SmWXsI');x('83b','תשפ״ג','סמסטר א׳, מועד ב׳','18mo5-4FuFiYSbwg55pjt8MVxkr9mUXED');x('83c','תשפ״ג','סמסטר א׳, מועד ג׳','1N_cikfjgTaFfpiuNf4aRfxEhcMMAOMl6');
-x('82a','תשפ״ב','סמסטר א׳, מועד א׳','1qmCbDL3V8Nrlo4UZZpN5FTmEueTd4raw');x('82b','תשפ״ב','סמסטר א׳, מועד ב׳','1l11SxrHRzz7qMMsLa4zyZApGrZrpDbn4');x('82e','תשפ״ב','סמסטר א׳, מועד א׳, אלקטרוניקה','1LnSs6ffgxJrYFRTpbR3X0DunmK85V4f5');
+x('82a','תשפ״ב','סמסטר א׳, מועד א׳','1qmCbDL3V8Nrlo4UZZpN5FTmEueTd4raw');x('82b','תשפ״ב','סמסטר א׳, מועד ב׳','1l11SxrHRzz7qMMsLa4zyZApGrZrpDbn4');x('82e','תשפ״ב','סמסטר א׳, מועד א׳, אלקטרוניקה','1y3_w_43xVt5IHU0Cgx1hcSB1z8z31EK0');
 const q86a=sd([['00',70,50],['01',250,50],['11',160,150]],[['00','00','0/0',undefined,200],['00','01','1/0'],['01','01','1/1',undefined,-20],['01','11','0/0'],['11','00','0/1'],['11','01','1/0']],{w:320,h:185});
 // ---- open questions ----
 ask(
@@ -3778,13 +3775,459 @@ $21=10101$ , $23=10111$ , $29=11101$ , $31=11111$
 בכולם $x=1$ וגם $z=1$, ואלה **כל** שמונת התאים כאלה. לכן $f=(xz)'=x'+z'$.
 את 14 ו-22 לא צריך.`});
 }
+{ // 89-open85.js
+// 5785 a, the open form of 26.2.25 (8 written questions). read from a graded scan, so there is no link. every answer was computed (shabbat/qz/check.py)
+const{ask,km,sd,ck,tt}=COURSE.$,g=(...L)=>L;
+const N=s=>s.replace(/(\d)('?)$/,(_,d,p)=>`<tspan dy="4" font-size="72%">${d}</tspan>`+(p?`<tspan dy="-4">'</tspan>`:'')),L=(x,y,s,a)=>['t',x,y+4,N(s),a],W=(...p)=>['w',p.join(' ')];
+const dia=sd([['A',40,110],['B',118,45],['C',232,45],['D',300,110],['E',118,178],['F',232,178]],[['A','B','0/1'],['A','E','1/1'],['B','C','0/1, 1/1'],['C','B','0/1'],['C','D','1/0'],['D','D','0/0, 1/0',undefined,20],['E','F','0/1, 1/1'],['F','E','1/1'],['F','D','0/0']],{w:365,h:225});
+const seg7=ck(130,150,[W('35,22','85,22'),W('35,72','85,72'),W('35,122','85,122'),W('30,26','30,68'),W('90,26','90,68'),W('30,76','30,118'),W('90,76','90,118'),L(60,12,'a'),L(60,62,'g'),L(60,136,'d'),L(18,47,'f'),L(102,47,'b'),L(18,97,'e'),L(102,97,'c')]);
+const dec=ck(330,205,[['box',60,20,110,172,'DEC',[['S2',60],['S1',100],['S0',140]],[['Y0',38],['Y1',58],['Y2',78],['Y3',98],['Y4',118],['Y5',138],['Y6',158],['Y7',178]]],...[['A',60],['B',100],['C',140]].flatMap(([t,y])=>[L(24,y,t),W(`34,${y}`,`60,${y}`)]),W('170,38','247,38'),W('170,58','200,58','200,50','250,50'),W('170,118','215,118','215,62','247,62'),['or',240,50,44],W('284,50','306,50'),L(318,50,'F')]);
+const f8=ck(300,120,[['nor',70,34,34],L(26,26,'A'),W('36,26','75,26'),L(26,42,'B'),W('36,42','75,42'),['nor',70,88,34],L(26,80,'B'),W('36,80','75,80'),L(26,96,'C'),W('36,96','75,96'),W('111,34','150,34','150,52','184,52'),W('111,88','150,88','150,68','184,68'),['or',178,60,34],W('212,60','250,60'),L(264,60,'F')]);
+ask(
+{id:'85y_1',T:['design','fsm'],t:'סינתזה עם דלגלג T',e:'85y',r:'שאלה 1',pts:12,ver:'calc',
+ p:`${dia}
+בהינתן דיאגרמת המצבים הבאה, בצעו תהליך סינתזה באמצעות דלגלג T, ורשמו מהן משוואות הכניסה לדלגלג ומהי משוואת הפלט.`,
+ help:{a:'- 6 מצבים, ולכן 3 דלגלגים. שני צירופים נשארים פנויים, והם אדישים.\n- בדלגלג T הכניסה היא 1 בדיוק כשהסיבית **מתחלפת**: $T=Q⊕Q*$.',b:'תן לכל מצב מספר לפי הסדר: $A=000$ , $B=001$ וכן הלאה. אחר כך טבלה עם 12 שורות.',k:'1. קידוד המצבים.\n2. טבלה: מצב, כניסה, מצב הבא, יציאה.\n3. $T_2,T_1,T_0$ לפי מה שהתחלף.\n4. ארבע מפות קרנו, עם 4 אדישים.',g:g([15,'קידוד המצבים'],[30,'טבלת המעברים'],[20,'עמודות ה-T'],[35,'ארבע המשוואות'])},
+ sol:`**1. קידוד.** $A=000$ , $B=001$ , $C=010$
+$D=011$ , $E=100$ , $F=101$
+**2. טבלה.** $T_i=1$ אם הסיבית מתחלפת.
+${tt(['','y2y1y0','x','הבא','T2T1T0','Z'],[['A','000',0,'001','001',1],['A','000',1,'100','100',1],['B','001',0,'010','011',1],['B','001',1,'010','011',1],['C','010',0,'001','011',1],['C','010',1,'011','001',0],['D','011',0,'011','000',0],['D','011',1,'011','000',0],['E','100',0,'101','001',1],['E','100',1,'101','001',1],['F','101',0,'011','110',0],['F','101',1,'100','001',1]],'mono sm')}
+הצירופים 110 ו-111 לא בשימוש: 4 תאים אדישים בכל מפה.
+**3. מפה לדוגמה,** $T_0$:
+${km(['y2','y1','y0','x'],'101111001101dddd',['-10-','--00','1--1','001-'],{tag:'y851'})}
+**4. המשוואות:**
+$T_2=y_2'y_1'y_0'x+y_2y_0x'$
+$T_1=y_2'y_1'y_0+y_1y_0'x'+y_2y_0x'$
+$T_0=y_1y_0'+y_0'x'+y_2x+y_2'y_1'y_0$
+$Z=y_0'x'+y_2'y_1'+y_1'x$
+> קידוד אחר נותן משוואות אחרות, וגם הן נכונות. לכן חייבים לכתוב את הקידוד בראש התשובה.
+לבדיקה: המכונה מוציאה 1 כל עוד כל הביטים במקומות 1, 3, 5... שווים זה לזה.`},
+{id:'85y_2',T:['full'],t:'XOR ו-AND של שלושה',e:'85y',r:'שאלה 2',pts:12,ver:'calc',
+ p:`נתונות 2 פונקציות של 3 משתנים כל אחת:
+$f(x,y,z)=x⊕y⊕z$
+$g(x,y,z)=x·y·z$
+האם הפונקציות מהוות קבוצה שלמה של שערים? האם הפונקציות מהוות קבוצה חצי שלמה?`,
+ help:{a:'- קודם בודקים: מה יוצא כשכל הכניסות 0? וכשכולן 1?\n- אם $f(0,0,0)=0$ בכל הפונקציות, אי אפשר לבנות NOT.\n- חצי שלמה: מותר להשתמש גם בקבועים 0 ו-1.',b:'מה עושה $x⊕1$?',k:'1. להראות שבלי קבועים אי אפשר להגיע ל-NOT.\n2. עם קבועים: לבנות NOT.\n3. עם קבועים: לבנות AND.\n4. מסקנה.',g:g([40,'לא שלמה, עם הסבר'],[25,'NOT'],[20,'AND'],[15,'המסקנה: חצי שלמה'])},
+ sol:`**שלמה?** מציבים 0 בכל הכניסות:
+$f(0,0,0)=0$ , $g(0,0,0)=0$
+כל מעגל שבנוי רק מהן ייתן 0 כשכל הכניסות 0. אבל NOT צריך לתת 1. לכן אי אפשר לבנות NOT.
+> הקבוצה **לא** שלמה.
+**חצי שלמה?** עכשיו מותר להשתמש בקבועים:
+$f(x,1,0)=x⊕1⊕0=x'$
+$g(x,y,1)=x·y$
+קיבלנו NOT ו-AND, וזו קבוצה שלמה.
+> הקבוצה **כן** חצי שלמה.`},
+{id:'85y_3',T:['base','codes','sign','dist'],t:'חמישה מספרים, שלושה סעיפים',e:'85y',r:'שאלה 3',pts:12,ver:'calc',ch:1,
+ p:`נתונים המספרים:
+$11010$ , $11101$ , $00010$
+$01010$ , $11111$
+א. במידה והמספרים מיוצגים בבסיס 2, רשמו מה ערכם העשרוני ומה ערכם בקוד גריי.
+ב. במידה והמספרים מיוצגים בשיטת המשלים ל-2, רשמו מה ערכם העשרוני.
+ג. במידה והמספרים מיוצגים בבסיס 2, מהו מרחק הקוד, וכמה טעויות ניתן לגלות וכמה לתקן בקוד עם מרחק כזה?`,
+ help:{a:'- גריי: השמאלית יורדת, וכל סיבית אחריה היא XOR של שתי שכנות.\n- משלים ל-2 ב-5 סיביות: הסיבית השמאלית שווה $-16$.\n- מרחק הקוד הוא המרחק של הזוג הכי קרוב.',b:'בסעיף ג׳ מספיק למצוא שני מספרים שנבדלים בסיבית אחת.',k:'1. טבלה אחת לסעיפים א׳ ו-ב׳.\n2. הזוג הקרוב ביותר.\n3. $d-1$ לגילוי.',g:g([40,'סעיף א׳'],[30,'סעיף ב׳'],[30,'סעיף ג׳'])},
+ sol:`**א+ב.**
+${tt(['המספר','עשרוני','גריי','משלים ל-2'],[['11010',26,'10111','\u2066-6\u2069'],['11101',29,'10011','\u2066-3\u2069'],['00010',2,'00011',2],['01010',10,'01111',10],['11111',31,'10000','\u2066-1\u2069']],'mono sm')}
+**ג.** $11010$ ו-$01010$ נבדלים רק בסיבית השמאלית. לכן המרחק הוא 1.
+- לגלות: $d-1=0$ טעויות.
+- לתקן: 0 טעויות.
+> בקוד עם מרחק 1, טעות אחת יכולה להפוך מילה חוקית למילה חוקית אחרת. לכן לא מגלים כלום.`},
+{id:'85y_4',T:['comb','kmap'],t:'תצוגה של 7 קווים',e:'85y',r:'שאלה 4',pts:12,ver:'calc',ch:1,
+ p:`נתונה יחידת תצוגה שמורכבת מ-7 קווים כפי שמתואר באיור:
+${seg7}
+כאשר מחובר לקו ערך 1 הקו דולק, וכאשר מחובר לקו ערך 0 הקו כבוי.
+רוצים לתכנן מעגל לוגי המקבל כקלט ספרה המיוצגת בקוד BCD, ומדליק את הקווים הנדרשים לתצוגת הספרה. למשל, לספרה 1 מדליקים את $b,c$, ולספרה 2 מדליקים את $a,b,g,e,d$. נסמן את ארבע כניסות הקלט ע״י $wxyz$.
+בנו טבלת אמת עבור הכניסות ועבור היציאות (כמה יציאות יש?). חשבו את משוואת היציאה $f$ בצורת SOP, ואת משוואת היציאה $d$ בצורת POS.`,
+ help:{a:'- 7 קווים הם 7 יציאות.\n- ב-BCD אין ספרות 10 עד 15, ולכן 6 שורות אדישות.\n- SOP: מקיפים אחדות. POS: מקיפים אפסים.',b:'באילו ספרות דולק הקו השמאלי העליון? 0, 4, 5, 6, 8, 9.',k:'1. טבלה של 10 ספרות.\n2. מפה ל-$f$ עם אדישים, אחדות.\n3. מפה ל-$d$ עם אדישים, אפסים.',g:g([15,'7 יציאות, 6 שורות אדישות'],[35,'טבלת האמת'],[25,'$f$'],[25,'$d$'])},
+ sol:`יש **7 יציאות**. השורות 10 עד 15 אדישות.
+${tt(['','wxyz','a','b','c','d','e','f','g'],[[0,'0000',1,1,1,1,1,1,0],[1,'0001',0,1,1,0,0,0,0],[2,'0010',1,1,0,1,1,0,1],[3,'0011',1,1,1,1,0,0,1],[4,'0100',0,1,1,0,0,1,1],[5,'0101',1,0,1,1,0,1,1],[6,'0110',1,0,1,1,1,1,1],[7,'0111',1,1,1,0,0,0,0],[8,'1000',1,1,1,1,1,1,1],[9,'1001',1,1,1,1,0,1,1]],'mono sm')}
+**$f$, אחדות** ב-0, 4, 5, 6, 8, 9:
+${km(['w','x','y','z'],'1000111011dddddd',['1---','--00','-10-','-1-0'],{tag:'y854'})}
+$f=w+y'z'+xy'+xz'$
+**$d$, אפסים** ב-1, 4, 7:
+- 4 עם האדיש 12: $(x'+y+z)$
+- 7 עם האדיש 15: $(x'+y'+z')$
+- 1 לבד: $(w+x+y+z')$
+$d=(x'+y+z)(x'+y'+z')(w+x+y+z')$
+> יש מי שמצייר את 6 בלי הקו העליון או את 9 בלי הקו התחתון. כתבו איך ציירתם. ב-9 בלי קו תחתון $d$ משתנה.`},
+{id:'85y_5',T:['bool'],t:'ביטוי ארוך, שער אחד',e:'85y',r:'שאלה 5',pts:12,ver:'calc',
+ p:`נתונה הפונקציה הבאה:
+$F(A,B,C)=AB'+B'C'+A'B'C$
+א. ציירו אותה באמצעות מספר מינימלי של שערים לוגיים.
+ב. פשטו את הפונקציה לפי כללי אלגברה בוליאנית.`,
+ help:{a:"- גורם משותף: $xy+xz=x(y+z)$.\n- $x+x'y=x+y$.\n- $x+1=1$.",b:'סעיף ב׳ קודם. מה משותף לשלושת המחוברים?',k:"1. להוציא $B'$.\n2. לפשט את הסוגריים.\n3. לצייר את מה שנשאר.",g:g([25,'הגורם המשותף'],[40,'הפישוט'],[35,'הציור'])},
+ sol:`מתחילים מסעיף ב׳, כי הציור המינימלי הוא של הביטוי המפושט.
+**ב.**
+$F=B'(A+C'+A'C)$
+$A+A'C=A+C$, ולכן:
+$F=B'(A+C'+C)$
+$F=B'(A+1)=B'·1$
+> $F=B'$
+**א.** שער אחד, NOT על $B$:
+${ck(220,60,[L(30,30,'B'),W('42,30','90,30'),['not',90,30],W('113,30','160,30'),L(174,30,'F')])}
+$A$ ו-$C$ לא משפיעים בכלל.`},
+{id:'85y_6',T:['comb','kmap'],t:'גלאי מספרים ראשוניים',e:'85y',r:'שאלה 6',pts:12,ver:'calc',
+ p:`יש לבנות מערכת עם 4 כניסות $x_3x_2x_1x_0$ ויציאה $f$, אשר מחזירה 1 כאשר הערך המספרי של $X$ ראשוני.
+תזכורת: מספר ראשוני הינו מספר המתחלק רק בעצמו וב-1.
+בנו טבלת אמת, ופשטו את הפונקציה באמצעות מפת קרנו גם לצורת SOP וגם לצורת POS.`,
+ help:{a:'- 1 **לא** ראשוני, וגם 0 לא.\n- 2 כן ראשוני, והוא הזוגי היחיד.\n- ב-POS מקיפים את האפסים, ומשתנה שערכו 1 מקבל תג.',b:'הראשוניים עד 15: 2, 3, 5, 7, 11, 13.',k:'1. טבלה או רשימת $Σ$.\n2. מפה עם אחדות.\n3. אותה מפה עם אפסים.',g:g([30,'הרשימה הנכונה'],[35,'SOP'],[35,'POS'])},
+ sol:`$f=Σ(2,3,5,7,11,13)$
+**SOP:**
+${km(['x3','x2','x1','x0'],'0011010100010100',['001-','-011','-101','01-1'],{tag:'y856'})}
+$f=x_3'x_2'x_1+x_2'x_1x_0$
+$+x_2x_1'x_0+x_3'x_2x_0$
+במקום האחרון אפשר גם $x_3'x_1x_0$. שניהם מינימליים.
+**POS**, אפסים ב-0, 1, 4, 6, 8, 9, 10, 12, 14, 15:
+- 0, 1, 8, 9: $(x_2+x_1)$
+- 4, 6, 12, 14: $(x_2'+x_0)$
+- 8, 10, 12, 14: $(x_3'+x_0)$
+- 14, 15: $(x_3'+x_2'+x_1')$
+$f=(x_2+x_1)(x_2'+x_0)$
+$·(x_3'+x_0)(x_3'+x_2'+x_1')$`},
+{id:'85y_7',T:['dist'],t:'ארבע מילים בהמינג',e:'85y',r:'שאלה 7',pts:12,ver:'calc',
+ p:`נתונות 4 מילים בקוד המינג. בדקו אילו מילים תקינות ואילו לא. במידה ומילה לא תקינה, מצאו את מקום השגיאה ותקנו אותה.
+1. $0110011$
+2. $1101100$
+3. $1010101$
+4. $1000110$`,
+ help:{a:'- שלוש קבוצות: 1,3,5,7 ואז 2,3,6,7 ואז 4,5,6,7.\n- קבוצה עם מספר אי זוגי של אחדות נכשלה.\n- מקום השגיאה: סכום של 1, 2, 4 לפי הקבוצות שנכשלו.',b:'הדרך המהירה: לעשות XOR למספרי המקומות שיש בהם 1. יצא 0? תקין.',k:'1. לכל מילה שלוש בדיקות.\n2. מקום השגיאה.\n3. להפוך את הסיבית.',g:g([25,'מילה 1'],[25,'מילה 2'],[25,'מילה 3'],[25,'מילה 4'])},
+ sol:`${tt(['המילה','מה נכשל','שגיאה','המתוקנת'],[['0110011','כלום','אין','אין צורך'],['1101100','2,3,6,7','מקום 2','1001100'],['1010101','כלום','אין','אין צורך'],['1000110','2,3,6,7','מקום 2','1100110']],'mono sm')}
+> מילים 1 ו-3 תקינות. במילים 2 ו-4 השגיאה במקום 2.
+בדיקה למילה 2: האחדות במקומות 1, 2, 4, 5. בקבוצה 2,3,6,7 יש רק אחת, ולכן רק היא נכשלת.`},
+{id:'85y_8',T:['mux','kmap'],t:'מפענח עם OR, ואז עם AND',e:'85y',r:'שאלה 8',pts:16,ver:'calc',
+ p:`בהינתן האיור הבא (מפענח 3 ל-8, $A$ מחובר ל-$S_2$):
+${dec}
+א. רשמו את טבלת האמת של הפונקציה.
+ב. פשטו את הפונקציה לצורה מינימלית, על ידי פישוט לפי כללי אלגברה בוליאנית או באמצעות מפת קרנו.
+ג. ציירו את הפונקציה באמצעות שערים לוגיים.
+ד. כעת שער ה-OR התחלף לשער AND. ענו שוב על סעיפים א, ב, ג.`,
+ help:{a:'- במפענח תמיד יציאה **אחת** היא 1: זו שמספרה שווה לקלט.\n- OR על כמה יציאות נותן $Σ$ של המספרים שלהן.',b:'בסעיף ד׳: האם שתי יציאות של מפענח יכולות להיות 1 ביחד?',k:'1. $F=Σ(0,1,4)$.\n2. מפה.\n3. ציור.\n4. AND של יציאות מפענח.',g:g([25,'הטבלה'],[25,'הפישוט'],[20,'הציור'],[30,'סעיף ד׳: תמיד 0'])},
+ sol:`**א.** מחוברות היציאות 0, 1, 4:
+$F=Σ(0,1,4)$
+${tt(['A','B','C','F'],[[0,0,0,'!1'],[0,0,1,'!1'],[0,1,0,0],[0,1,1,0],[1,0,0,'!1'],[1,0,1,0],[1,1,0,0],[1,1,1,0]],'mono sm')}
+**ב.**
+${km(['A','B','C'],'11001000',['00-','-00'],{tag:'y858'})}
+$F=A'B'+B'C'$
+אפשר גם: $F=B'(A'+C')$.
+**ג.** לפי דה מורגן: $A'B'=(A+B)'$ ו-$B'C'=(B+C)'$. שני NOR ו-OR:
+${f8}
+**ד.** בכל רגע רק יציאה **אחת** של המפענח היא 1. ב-AND צריך ששלוש יהיו 1 ביחד, וזה לא קורה אף פעם.
+> $F=0$ בכל 8 השורות. אין מה לפשט, והציור הוא קו שמחובר ל-0.`}
+);
+}
+{ // 89-quizzes.js
+// older midterm quizzes, whole: 5784, 5779, 5768. every answer was computed (shabbat/qz/check.py); no official solutions were found
+const{ask,km,ck,tt}=COURSE.$,g=(...L)=>L;
+const N=s=>s.replace(/(\d)('?)$/,(_,d,p)=>`<tspan dy="4" font-size="72%">${d}</tspan>`+(p?`<tspan dy="-4">'</tspan>`:'')),L=(x,y,s,a)=>['t',x,y+4,N(s),a];
+const G=(k,x,y,I,s=34)=>{const n=I.length,h=n===3?14:16;if(n===3){x-=12;s+=12}return[...I.flatMap((v,j)=>{const Y=y+(j-(n-1)/2)*h;return[L(x-32,Y,v),['w',`${x-20},${Y} ${x+(k==='or'||k==='nor'?5:k==='xor'||k==='xnor'?1:0)},${Y}`]]}),[k,x,y,s]]};
+const W=(...p)=>['w',p.join(' ')],O=(k,x,y,I,out,s=34)=>{const e=x+(k[0]==='n'||k==='xnor'?s+7:s);return[...G(k,x,y,I,s),W(`${e},${y}`,`${e+18},${y}`),L(e+32,y,out)]};
+const c79=ck(330,130,[...O('and',52,30,["A'",'C',"D'"],'p'),...O('xnor',210,30,['B','C'],'q'),...O('and',52,96,['A','C',"D'"],'r'),...O('nor',210,96,['C',"D'"],'t')]);
+const c68=ck(330,150,[...O('xnor',52,34,["A'","B'"],'p'),...O('nand',52,112,['A','B'],'q'),...O('and',226,72,["p'","q'"],'F')]);
+ask(
+// 5784
+{id:'84q_1',T:['base'],t:'חיבור ישר בבסיס 4',e:'84q',r:'שאלה 1',pts:20,ver:'calc',
+ p:`$(6F4.4)_{16}+(2775.2)_8$
+מה התוצאה בבסיס 4?`,
+ help:{a:'- בסיס 16 הוא 4 סיביות לספרה, ובסיס 8 הוא 3 סיביות.\n- בסיס 4 הוא 2 סיביות לספרה.\n- בחיבור בבסיס 4, כשמגיעים ל-4 כותבים 0 ומעבירים 1.',b:'אין צורך לעבור דרך עשרוני. כתוב את שני המספרים בבסיס 4, ורק אז חבר.',k:'1. כל ספרת 16 היא שתי ספרות של בסיס 4.\n2. את המספר בבסיס 8 כותבים בבינארי, ומחלקים לזוגות מהנקודה.\n3. מחברים עם נשיאה.',g:g([30,'המספר הראשון בבסיס 4'],[30,'המספר השני בבסיס 4'],[40,'החיבור'])},
+ sol:`**הראשון:** $6=12_4$ , $F=33_4$ , $4=10_4$. יוצא:
+$(123310.1)_4$
+**השני:** בבינארי $010\\,111\\,111\\,101\\,.\\,010$. מחלקים לזוגות מהנקודה:
+$01\\,01\\,11\\,11\\,11\\,01\\,.\\,01$
+$(113331.1)_4$
+**מחברים בבסיס 4:**
+${tt(null,[['נשיאה',1,1,1,1,'','',''],['',1,2,3,3,1,0,'.1'],['+',1,1,3,3,3,1,'.1'],['=','!3','!0','!3','!3','!0','!1','!.2']],'mono sm')}
+> $(303301.2)_4$
+בדיקה בעשרוני:
+$1780.25+1533.25=3313.5$`},
+{id:'84q_2a',T:['sign'],t:'הכי שלילי ב-5 ביטים',e:'84q',r:'שאלה 2א',pts:10,ver:'calc',
+ p:`מה המספר השלילי ביותר שניתן לכתוב ע״י 5 ביטים בשיטת:
+- המשלים ל-1
+- גודל וסימן
+- המשלים ל-2`,
+ help:{a:'- בגודל וסימן ובמשלים ל-1 יש שני אפסים, ולכן הטווח סימטרי.\n- במשלים ל-2 יש אפס אחד, ולכן יש מקום לעוד מספר שלילי אחד.',b:'סיבית אחת לסימן. כמה נשארו לגודל?',k:'1. $2^{n-1}-1$ בשתי השיטות הסימטריות.\n2. $2^{n-1}$ במשלים ל-2.',g:g([33,'משלים ל-1'],[33,'גודל וסימן'],[34,'משלים ל-2'])},
+ sol:`4 סיביות נשארות לגודל, והן מגיעות עד 15.
+| שיטה | הכי שלילי | איך כותבים |
+| משלים ל-1 | $-15$ | $10000$ |
+| גודל וסימן | $-15$ | $11111$ |
+| משלים ל-2 | $-16$ | $10000$ |
+> אותה מחרוזת, $10000$, היא $-15$ בשיטה אחת ו-$-16$ באחרת. תמיד לכתוב באיזו שיטה עובדים.`},
+{id:'84q_2b',T:['sign'],t:'מינוס 38 בשלוש שיטות',e:'84q',r:'שאלה 2ב',pts:10,ver:'calc',
+ p:`נתון המספר השלילי $-38$. כיצד כותבים אותו ע״י 8 סיביות (8 ביטים) בשיטת:
+- המשלים ל-1
+- גודל וסימן
+- המשלים ל-2`,
+ help:{a:'- קודם כותבים את 38 החיובי ב-8 סיביות.\n- גודל וסימן: מדליקים רק את הסיבית השמאלית.\n- משלים ל-1: הופכים הכול. משלים ל-2: הופכים ומוסיפים 1.',b:'$38=32+4+2$.',k:'1. $+38$ ב-8 סיביות.\n2. שלוש השיטות, אחת אחרי השנייה.',g:g([25,'$+38$ נכון'],[25,'משלים ל-1'],[25,'גודל וסימן'],[25,'משלים ל-2'])},
+ sol:`$+38=00100110$
+| שיטה | מה עושים | התוצאה |
+| משלים ל-1 | הופכים הכול | $11011001$ |
+| גודל וסימן | רק סיבית הסימן | $10100110$ |
+| משלים ל-2 | הופכים ומוסיפים 1 | $11011010$ |
+בדיקה במשלים ל-2:
+$-128+64+16+8+2=-38$`},
+{id:'84q_3',T:['dist'],t:'מה היה המידע',e:'84q',r:'שאלה 3',pts:20,ver:'calc',
+ p:`מילה נשלחה מירושלים לת״א בקוד המינג. המילה שהתקבלה בת״א היא:
+$0101111$
+המילה מורכבת מהמידע ומביטים נוספים כדי לאפשר לאיש שבת״א לתקן שגיאה.
+מה הם 4 הביטים של המידע?`,
+ help:{a:'- המקומות 1, 2, 4 הם ביטי בדיקה. המקומות 3, 5, 6, 7 הם המידע.\n- כל ביט בדיקה דואג לזוגיות של קבוצה: 1,3,5,7 או 2,3,6,7 או 4,5,6,7.\n- סכום המספרים של הקבוצות שנכשלו הוא מקום השגיאה.',b:'קודם מתקנים, ורק אחר כך מוציאים את המידע. באיזה מקום השגיאה?',k:'1. שלוש בדיקות זוגיות.\n2. מקום השגיאה, ותיקון.\n3. לקרוא את המקומות 3, 5, 6, 7.',g:g([45,'שלוש הבדיקות'],[25,'השגיאה במקום 2'],[30,'המידע $0111$'])},
+ sol:`${tt(['מקום',1,2,3,4,5,6,7],[['התקבל',0,'!1',0,1,1,1,1]],'mono sm')}
+- 1, 3, 5, 7: $0,0,1,1$. זוגי, תקין.
+- 2, 3, 6, 7: $1,0,1,1$. אי זוגי, **נכשל**.
+- 4, 5, 6, 7: $1,1,1,1$. זוגי, תקין.
+רק הקבוצה של 2 נכשלה, ולכן השגיאה במקום 2. זה ביט בדיקה, אז המידע לא נפגע.
+> המידע הוא המקומות 3, 5, 6, 7: $0111$.`},
+{id:'84q_4',T:['codes'],t:'מגריי לבינארי, לעשרוני ול-BCD',e:'84q',r:'שאלה 4',pts:20,ver:'calc',
+ p:`נתון המספר הבא בקוד גריי:
+$101011$
+א. כיצד כותבים מספר זה בבינארי?
+ב. כמה זה בבסיס 10?
+ג. כיצד כותבים מספר זה בקוד BCD?`,
+ help:{a:'- מגריי לבינארי: השמאלית יורדת כמו שהיא. כל סיבית הבאה היא XOR בין הבינארית שכבר יצאה לבין סיבית הגריי הבאה.\n- ב-BCD כל ספרה עשרונית נכתבת לבד ב-4 סיביות.',b:'בסעיף ג׳ מתחילים מהמספר העשרוני, לא מהבינארי.',k:'1. טבלה: גריי למעלה, בינארי למטה.\n2. לסכום חזקות.\n3. ספרה ספרה ל-4 סיביות.',g:g([45,'הבינארי $110010$'],[20,'50'],[35,'BCD'])},
+ sol:`**א.**
+${tt(null,[['גריי',1,0,1,0,1,1],['כמה אחדות עד כאן',1,1,2,2,3,4],['בינארי','!1','!1',0,0,'!1',0]],'mono sm')}
+$110010$
+**ב.** $32+16+2=50$.
+**ג.** 5 הוא $0101$, ו-0 הוא $0000$:
+> $0101\\,0000$`},
+{id:'84q_5',T:['dist'],t:'מרחק, תיקון וגילוי',e:'84q',r:'שאלה 5',pts:20,ver:'calc',
+ p:`יש קוד (למשל בין המפקד לאיש שבשער) עם 4 מילים:
+$00001111$
+$11110000$
+$10101010$
+$01010101$
+א. מה מרחק הקוד?
+ב. כאשר המידע הוא לא בדרגה של מדיניות קשוחה (כלומר המידע הוא לא סוד צבאי או ניתוח, אלא אני כן מעז לתקן שגיאות), כמה שגיאות ניתן לתקן וכמה לגלות? הוכח ע״י נוסחה.`,ch:1,
+ help:{a:'- מרחק הקוד הוא המרחק **הקטן** ביותר בין שתי מילים.\n- לתקן $t$ וגם לגלות $s$ (כש-$s≥t$) אפשר אם $d≥t+s+1$.',b:'4 מילים הן 6 זוגות. בזוג הראשון המרחק 8, אבל מה עם השאר?',k:'1. מרחק בכל אחד מ-6 הזוגות.\n2. המינימום.\n3. להציב בנוסחה.',g:g([40,'מרחק 4'],[30,'הנוסחה'],[30,'תיקון 1 וגילוי 2'])},
+ sol:`**א.** ראשונה ושנייה: 8. שלישית ורביעית: 8. בכל זוג אחר: 4.
+המרחק הוא הקטן ביותר, ולכן $d=4$.
+**ב.** מתקנים $t$ וגם מגלים $s$ אם:
+$d≥t+s+1$
+$4≥1+2+1$
+> אפשר לתקן שגיאה אחת, וגם לגלות שתיים.
+אם המידע כן סודי, לא מתקנים בכלל, ואז מגלים עד $d-1=3$.`},
+// 5779
+{id:'79q_1a',T:['codes'],t:'39 בגריי',e:'79q',r:'שאלה 1.1',pts:6,ver:'calc',
+ p:'מהו הייצוג של המספר 39 בקוד גריי?',
+ help:{a:'- קודם לבינארי.\n- מבינארי לגריי: השמאלית יורדת, וכל סיבית הבאה היא XOR של שתי סיביות **בינאריות** שכנות.',b:'$39=32+4+2+1$.',k:'1. בינארי ב-6 סיביות.\n2. XOR בין כל שתי שכנות.',g:g([40,'הבינארי'],[60,'הגריי'])},
+ sol:`$39=100111$
+השמאלית יורדת. אחריה: 1 אם שתי השכנות שונות, 0 אם הן שוות.
+${tt(null,[['בינארי',1,0,0,1,1,1],['גריי','!1','!1',0,'!1',0,0]],'mono sm')}
+> $110100$`},
+{id:'79q_1b',T:['sign'],t:'מינוס 140: כמה סיביות צריך',e:'79q',r:'שאלה 1.2',pts:7,ver:'calc',
+ p:'מהו הייצוג של המספר (השלילי) העשרוני $-140$ בבסיס 2 בשיטת המשלים ל-2?',
+ help:{a:'- ב-8 סיביות הטווח הוא $-128$ עד 127.\n- הופכים ומוסיפים 1, אחרי שיש מספיק סיביות.',b:'האם $-140$ נכנס ב-8 סיביות?',k:'1. לבדוק טווח.\n2. $+140$ ב-9 סיביות.\n3. להפוך ולהוסיף 1.',g:g([35,'9 סיביות לפחות'],[25,'$+140$'],[40,'ההיפוך והוספת 1'])},
+ sol:`ב-8 סיביות מגיעים רק עד $-128$. לכן צריך **לפחות 9** סיביות.
+$+140=010001100$
+הופכים: $101110011$
+מוסיפים 1:
+> $101110100$
+בדיקה:
+$-256+64+32+16+4$
+$=-140$`},
+{id:'79q_1c',T:['base'],t:'מבסיס 9 לבסיס 3',e:'79q',r:'שאלה 1.3',pts:7,ver:'calc',
+ p:`נתון המספר הבא:
+$(2385.145)_9$
+מהו הייצוג של המספר בבסיס 3?`,
+ help:{a:'- $9=3^2$, ולכן כל ספרה בבסיס 9 היא **בדיוק שתי ספרות** בבסיס 3.\n- זה אותו טריק כמו מ-16 ל-4.',b:'כמה זה 8 בבסיס 3?',k:'1. כל ספרה לבד, בשתי ספרות.\n2. להשאיר את הנקודה במקום.\n3. למחוק אפס מיותר משמאל.',g:g([40,'הקשר $9=3^2$'],[60,'התרגום'])},
+ sol:`למעלה בסיס 9, ולמטה בסיס 3:
+${tt([2,3,8,5,'.',1,4,5],[['02','10','22','12','.','01','11','12']],'mono sm')}
+> $(2102212.011112)_3$
+האפס משמאל נמחק. האפס שאחרי הנקודה **לא** נמחק.`},
+{id:'79q_2a',T:['dist'],t:'שתי שגיאות וביט זוגיות',e:'79q',r:'שאלה 2.1',pts:10,ver:'calc',
+ p:'בקוד עם ביט זוגיות (כלומר, קוד עם ביט המשלים לזוגי, Parity even) אירעו 2 שגיאות במילת הקוד שנשלחה. האם ניתן לתקן את השגיאות? אם כן, כמה שגיאות ניתן לתקן? ואם לא, נמק מדוע.',
+ help:{a:'- ביט זוגיות נותן קוד עם מרחק 2.\n- מרחק 2 מגלה שגיאה אחת, ומתקן 0.',b:'מה קורה למספר האחדות כששתי סיביות מתהפכות?',k:'1. הזוגיות אחרי שתי שגיאות.\n2. המרחק של הקוד.',g:g([30,'לא ניתן'],[70,'הנימוק'])},
+ sol:`> לא ניתן לתקן. אפילו לא יודעים שהייתה שגיאה.
+כל היפוך משנה את הזוגיות. שני היפוכים מחזירים אותה להיות זוגית, ולכן המילה נראית תקינה.
+בנוסחה: המרחק של הקוד הוא 2. הוא מגלה $d-1=1$ שגיאה, ומתקן $\\lfloor\\frac{d-1}{2}\\rfloor=0$.`},
+{id:'79q_2b',T:['dist'],t:'יש שגיאה או אין',e:'79q',r:'שאלה 2.2',pts:10,ver:'calc',
+ p:`מילה שנכתבה בקוד המינג הגיעה ליעד כך:
+$0101010$
+האם קרתה שגיאה בדרך? אם כן, באיזו סיבית?`,
+ help:{a:'- שלוש קבוצות: 1,3,5,7 ואז 2,3,6,7 ואז 4,5,6,7.\n- בכל קבוצה צריך מספר זוגי של אחדות.',b:'אם כל שלוש הבדיקות זוגיות, אין שגיאה.',k:'1. לרשום מספר מעל כל סיבית.\n2. שלוש בדיקות.\n3. מסקנה.',g:g([75,'שלוש הבדיקות'],[25,'המסקנה'])},
+ sol:`${tt(['מקום',1,2,3,4,5,6,7],[['התקבל',0,1,0,1,0,1,0]],'mono sm')}
+- 1, 3, 5, 7: $0,0,0,0$. זוגי.
+- 2, 3, 6, 7: $1,0,1,0$. זוגי.
+- 4, 5, 6, 7: $1,0,1,0$. זוגי.
+> כל הבדיקות עברו. לא קרתה שגיאה (או שקרו לפחות 3, ואת זה הקוד לא רואה).`},
+{id:'79q_3',T:['qm','kmap'],t:'כמה PI וכמה EPI',e:'79q',r:'שאלה 3',pts:20,ver:'calc',
+ p:`כמה EPI וכמה PI יש לפונקציה הבאה?
+$f(w,x,y,z)=Σ(1,2,4,5,6,8,10,11,12,15)$
+כתוב את הביטויים של ה-EPI.`,
+ help:{a:'- PI הוא מלבן שאי אפשר להגדיל.\n- EPI הוא PI שיש בו 1 שאף PI אחר לא מכסה.\n- כאן אין אף רביעייה. כל המלבנים הם זוגות.',b:'לאיזה 1 יש רק שכן אחד? הזוג שלו הוא EPI.',k:'1. לצייר מפה.\n2. לרשום לכל 1 את השכנים שלו.\n3. כל זוג שכנים הוא PI.\n4. 1 עם שכן יחיד נותן EPI.',g:g([15,'המפה'],[45,'10 PI'],[40,'2 EPI והביטויים'])},
+ sol:`${km(['w','x','y','z'],'0110111'+'010111001',['0-01','1-11'],{tag:'q79'})}
+אין רביעייה, אז כל זוג שכנים הוא PI. עוברים על הזוגות:
+$(1,5)$ , $(4,5)$ , $(4,6)$ , $(4,12)$ , $(2,6)$
+$(2,10)$ , $(8,10)$ , $(8,12)$ , $(10,11)$ , $(11,15)$
+סה״כ **10 PI**.
+ל-1 יש רק שכן אחד, 5. ל-15 יש רק שכן אחד, 11. לכל אחד אחר יש לפחות שניים. לכן **2 EPI**:
+$(1,5)=w'y'z$
+$(11,15)=wyz$`},
+{id:'79q_4a',T:['bool'],t:'הכול מתכווץ ל-1',e:'79q',r:'שאלה 4.1',pts:7,ver:'calc',
+ p:`פשט את הביטוי הבא באמצעות משפטים באלגברה בוליאנית:
+$(x+xy)(x+x'z)(y'+yz')$
+$+(x·(y'+z'))'$`,
+ help:{a:"- $x+xy=x$\n- $x+x'z=x+z$\n- $A+A'=1$",b:'פשט כל סוגריים לבד. אחר כך השווה בין שני המחוברים.',k:'1. שלושת הסוגריים.\n2. מכפלה שלהם.\n3. להשוות למה שיש בתוך השלילה.',g:g([50,'הסוגריים'],[20,'המכפלה'],[30,'הסיום'])},
+ sol:`$x+xy=x$
+$x+x'z=x+z$
+$y'+yz'=y'+z'$
+המחובר הראשון:
+$x(x+z)(y'+z')$
+$=x(y'+z')$
+זה בדיוק מה שיש בתוך השלילה במחובר השני:
+$x(y'+z')+(x(y'+z'))'$
+> דבר ועוד ההפך שלו: התשובה היא 1.`},
+{id:'79q_4b',T:['bool'],t:'למצוא את המשלימה',e:'79q',r:'שאלה 4.2',pts:7,ver:'calc',
+ p:`מצא את הפונקציה המשלימה ל-$Y$ (כלומר מצא $Y'$):
+$Y=A'B+C'(A+B')'$`,ch:1,
+ help:{a:"- דה מורגן: $(A+B')'=A'B$.\n- $X+C'X=X$.",b:'קודם לפשט את $Y$. מה יוצא מ-$(A+B\')\'$?',k:'1. דה מורגן בסוגריים.\n2. בליעה.\n3. דה מורגן על התוצאה.',g:g([35,'דה מורגן בפנים'],[30,"$Y=A'B$"],[35,"$Y'$"])},
+ sol:`$(A+B')'=A'B$
+$Y=A'B+C'·A'B=A'B$
+> $Y'=(A'B)'=A+B'$`},
+{id:'79q_4c',T:['canon'],t:'POS סטנדרטי',e:'79q',r:'שאלה 4.3',pts:6,ver:'calc',
+ p:`(המשך הסעיף הקודם.) כתוב ביטוי אלגברי עבור הפונקציה $Y$ (לא עבור $Y'$) בצורת POS סטנדרטי.
+$Y=A'B+C'(A+B')'$`,ch:1,
+ help:{a:"- POS הוא מכפלה של סכומים.\n- בצורה הסטנדרטית כל המשתנים מופיעים בכל סוגריים: סוגר אחד לכל שורה של 0.\n- במקסטרם, משתנה שערכו 1 מקבל תג.",b:"$Y=A'B$. באילו שורות של $A,B,C$ זה 0?",k:"1. השורות שבהן $Y=1$.\n2. כל השאר הן אפסים.\n3. סוגר לכל אפס.",g:g([30,'האחדות 2, 3'],[30,'האפסים'],[40,'הסוגריים'])},
+ sol:`$Y=A'B$ שווה 1 רק בשורות 2 ו-3. האפסים הם כל השאר:
+$Y=Π(0,1,4,5,6,7)$
+שורות 0, 1:
+$(A+B+C)(A+B+C')$
+שורות 4, 5:
+$·(A'+B+C)(A'+B+C')$
+שורות 6, 7:
+$·(A'+B'+C)(A'+B'+C')$
+> הביטוי הקצר $A'·B$ הוא גם POS, אבל **מצומצם**. סטנדרטי אומר: כל המשתנים בכל סוגריים.`},
+{id:'79q_5a',T:['comb','bool'],t:'משרטוט לביטוי',e:'79q',r:'שאלה 5.1',pts:7,ver:'calc',
+ p:`לפניך שרטוט של $F(A,B,C,D)$. כתוב ביטוי אלגברי (לאו דווקא מצומצם, העיקר שהביטוי נכון) עבור הפונקציה $F$.
+${c79}
+ארבע היציאות נכנסות לשער OR אחד:
+$F=p+q+r+t$`,ch:1,
+ help:{a:"- עיגול ביציאה הוא שלילה.\n- XNOR נותן 1 כששתי הכניסות שוות.\n- NOR: $(x+y)'=x'y'$.",b:'לכתוב ביטוי לכל שער לבד, ורק בסוף לחבר.',k:'1. $p,q,r,t$.\n2. לחבר ב-OR.',g:g([25,'$p$'],[25,'$q$'],[25,'$r$'],[25,'$t$'])},
+ sol:`$p=A'CD'$
+$q=(B⊕C)'=BC+B'C'$
+$r=ACD'$
+$t=(C+D')'=C'D$
+> $F=A'CD'+(B⊕C)'+ACD'+C'D$
+אפשר לקצר: $p+r=CD'$, ואז $F=CD'+C'D+BC+B'C'$. לא חייבים.`},
+{id:'79q_5b',T:['canon'],t:'המשלימה ב-POS',e:'79q',r:'שאלה 5.2',pts:6,ver:'calc',
+ p:`נתונה הפונקציה $F(A,B,C)$ בצורת טבלת אמת:
+${tt(['A','B','C','F'],[[0,0,0,0],[0,0,1,1],[0,1,0,1],[0,1,1,0],[1,0,0,1],[1,0,1,1],[1,1,0,0],[1,1,1,1]],'mono sm')}
+כתוב את הפונקציה $F'$ בצורת POS ע״י כתיבת המספרים המתאימים בתוך הסוגריים:
+$F'=Π(\\ldots)$`,
+ help:{a:"- $Π$ היא רשימת **האפסים**.\n- האפסים של $F'$ הם האחדות של $F$.",b:"איפה $F'=0$?",k:'1. האחדות של $F$.\n2. זו הרשימה.',g:g([50,"אפסים של $F'$ הם אחדות של $F$"],[50,'הרשימה'])},
+ sol:`$F=1$ בשורות 1, 2, 4, 5, 7. שם $F'=0$.
+> $F'=Π(1,2,4,5,7)$
+המלכודת: לכתוב את השורות 0, 3, 6. אלה האחדות של $F'$, והן שייכות ל-$Σ$.`},
+{id:'79q_5c',T:['kmap'],t:'קרנו בשלושה משתנים',e:'79q',r:'שאלה 5.3',pts:7,ver:'calc',
+ p:`נתונה הפונקציה מהסעיף הקודם:
+$F(A,B,C)=Σ(1,2,4,5,7)$
+צמצם את הפונקציה $F$ (לא את $F'$) באמצעות מפת קרנו, וכתוב את הביטוי המצומצם בצורת SOP.
+כתוב גם אילו מהביטויים הם PI ואילו הם EPI.`,ch:1,
+ help:{a:'- 1 בלי אף שכן נשאר לבד, עם כל המשתנים.\n- אותו 1 יכול להיות בכמה זוגות.',b:'5 שכן של 1, של 4 ושל 7. מה עם 2?',k:'1. מפה.\n2. הזוגות.\n3. ה-1 הבודד.\n4. לבדוק מי חיוני.',g:g([20,'המפה'],[45,'הביטוי'],[35,'מי PI ומי EPI'])},
+ sol:`${km(['A','B','C'],'01101101',['-01','10-','1-1','010'],{tag:'q79c'})}
+$(1,5)=B'C$
+$(4,5)=AB'$
+$(5,7)=AC$
+$2=A'BC'$, לבד, אין לו שכן.
+$F=B'C+AB'+AC+A'BC'$
+ארבעתם PI, וכולם גם EPI: 1, 4, 7 ו-2 מכוסים כל אחד רק פעם אחת.`},
+// 5768
+{id:'68q_1',T:['base'],t:'3D9.F1 בבסיסים אחרים',e:'68q',r:'שאלה 1',ch:1,p:'המספר $(3D9.F1)_{16}$ שווה למספר:',o:['גם $(1731.742)_8$ וגם $(33121.3301)_4$','רק $(1731.742)_8$','רק $(33121.3301)_4$','$(1111011001.11111)_2$','$(1731.73)_8$'],i:0,hint:'קודם לבינארי: 4 סיביות לכל ספרה. אחר כך שלשות לבסיס 8 וזוגות לבסיס 4, תמיד מהנקודה.',why:{1:'נכון, אבל בדוק גם את בסיס 4.',2:'נכון, אבל בדוק גם את בסיס 8.',3:'$F1=1111\\,0001$. שלושת האפסים באמצע נעלמו.',4:'אחרי הנקודה יש 8 סיביות, אז צריך 3 ספרות בבסיס 8.'},s:`בבינארי: $0011\\,1101\\,1001\\,.\\,1111\\,0001$
+**בסיס 8:** $001\\,111\\,011\\,001\\,.\\,111\\,100\\,010$, כלומר $1731.742$.
+**בסיס 4:** $00\\,11\\,11\\,01\\,10\\,01\\,.\\,11\\,11\\,00\\,01$, כלומר $33121.3301$.
+שניהם נכונים.`},
+{id:'68q_2',T:['sign'],t:'מינוס 35',e:'68q',r:'שאלה 2',p:'המספר $-35$ יכול להיות מיוצג כך:',o:['בשיטת המשלים ל-2 בעזרת 8 סיביות: $11011101$','בשיטת גודל וסימן בעזרת 6 סיביות: $100011$','בשיטת המשלים ל-2 בעזרת 6 סיביות: $111101$','בשיטת המשלים ל-2 בעזרת 7 סיביות: $1100011$','אף תשובה איננה נכונה'],i:0,hint:'ב-6 סיביות הטווח מגיע לכל היותר ל-$-32$. את השאר פשוט מתרגמים.',why:{1:'זה $-3$: 5 הסיביות אחרי הסימן הן $00011$.',2:'ב-6 סיביות אי אפשר להגיע ל-$-35$. זה $-3$.',3:'$-64+32+2+1=-29$.'},s:`$+35=00100011$
+הופכים: $11011100$
+מוסיפים 1: $11011101$
+בדיקה:
+$-128+64+16+8+4+1$
+$=-35$`},
+{id:'68q_4',T:['codes'],t:'מבינארי לגריי',e:'68q',r:'שאלה 4',p:`נתון המספר הבינארי:
+$A=11001000$
+המילה המתאימה ל-$A$ בקוד גריי (Gray) היא:`,o:['$10101100$','$10001111$','$00111000$','$101011000$','אף תשובה איננה נכונה'],i:0,hint:'השמאלית יורדת. כל סיבית הבאה: XOR בין שתי סיביות בינאריות שכנות.',why:{1:'זה הכיוון ההפוך: מגריי לבינארי.',3:'אורך המילה לא משתנה. צריך 8 סיביות.'},s:`${tt(null,[['בינארי',1,1,0,0,1,0,0,0],['גריי','!1',0,'!1',0,'!1','!1',0,0]],'mono sm')}
+השמאלית יורדת. אחריה: 1 אם שתי השכנות בבינארי שונות, 0 אם הן שוות.`},
+{id:'68q_6',T:['bool'],t:'מפולת של סוגריים',e:'68q',r:'שאלה 6',p:`אנו מעוניינים לפשט את הביטוי הבא:
+$F=A·(A'+B)·(A'+B'+C)$
+$·(A'+B'+C'+D)$
+$·(A'+B'+C'+D'+E)$`,o:['$A·B·C·D·E$','$A+B+C+D+E$',"$A'+B'+C'+D'+E'$",'לא ניתן לפשט את הביטוי','אף תשובה איננה נכונה'],i:0,hint:"$A(A'+B)=AB$. ומה קורה כשכופלים את זה בסוגר הבא?",s:`משתמשים שוב ושוב באותו כלל: $X(X'+Y)=XY$.
+$A(A'+B)=AB$
+$AB·((AB)'+C)=ABC$, כי $A'+B'=(AB)'$.
+$ABC·((ABC)'+D)=ABCD$
+$ABCD·((ABCD)'+E)=ABCDE$`},
+{id:'68q_7',T:['kmap'],t:'כמה PI וכמה EPI',e:'68q',r:'שאלה 7',p:`נתונה הפונקציה:
+$f(a,b,c,d)=Σ(0,2,4,6,7,12,13,14,15)$
+במפת קרנו של הפונקציה $f$:`,o:['יש 4 PI, ומתוכם 3 הם EPI','יש 4 PI, וכולם הם EPI','יש 3 PI, ומתוכם 2 הם EPI','יש 3 PI, וכולם הם EPI','אף תשובה איננה נכונה'],i:0,hint:'יש רביעייה אחת שכל התאים שלה כבר מכוסים. היא PI, אבל לא EPI.',why:{1:"בדוק את $bd'$: 4, 6, 12, 14. כל אחד מהם מכוסה גם במקום אחר.",3:"שכחת את $bd'$. גם הוא מלבן שאי אפשר להגדיל."},s:`${km(['a','b','c','d'],'1010101'+'100001111',['11--','0--0','-11-'],{tag:'q68'})}
+| PI | שורות | חיוני? |
+| $ab$ | 12, 13, 14, 15 | כן, בגלל 13 |
+| $a'd'$ | 0, 2, 4, 6 | כן, בגלל 0 ו-2 |
+| $bc$ | 6, 7, 14, 15 | כן, בגלל 7 |
+| $bd'$ | 4, 6, 12, 14 | לא |`},
+{id:'68q_8',T:['kmap'],t:'POS הכי מצומצם',e:'68q',r:'שאלה 8',p:`נתונה הפונקציה:
+$f(a,b,c,d)=Σ(0,2,4,6,7,12,13,14,15)$
+$a$ היא סיבית ה-MSB. הביטוי בצורת POS המצומצם ביותר של $f$ הוא:`,o:["$(a'+b)(b+d')(a+c+d')$","$(a'+b)(a+b+d')(a+c+d')$","$(b+c'+d')(a+c+d')(a'+b)$","$(a+d)(b'+c')(a'+b')$",'אף תשובה איננה נכונה'],i:0,hint:'מקיפים את האפסים: 1, 3, 5, 8, 9, 10, 11. משתנה שערכו 1 מקבל תג.',why:{1:"הביטוי נכון, אבל לא הכי מצומצם. את 1 ו-3 אפשר להרחיב לרביעייה עם 9 ו-11.",2:'גם זה שווה ל-$f$, אבל לא הכי מצומצם. יש שם סוגר של שלושה שאפשר לקצר.',3:"זה מה שיוצא אם שוכחים להפוך את התגים."},s:`האפסים: 1, 3, 5, 8, 9, 10, 11.
+- 8, 9, 10, 11: $a=1,b=0$. הסוגר $(a'+b)$.
+- 1, 3, 9, 11: $b=0,d=1$. הסוגר $(b+d')$.
+- 1, 5: $a=0,c=0,d=1$. הסוגר $(a+c+d')$.
+> $f=(a'+b)(b+d')(a+c+d')$`},
+{id:'68q_9',T:['comb','bool'],t:'מעגל שתמיד 0',e:'68q',r:'שאלה 9',ch:1,p:`נתון המעגל. עיגול קטן בכניסה של שער הוא NOT, ולכן כאן הוא מסומן בתג:
+${c68}
+המעגל מממש את הפונקציה:`,o:["שלושת הביטויים נכונים: $(A⊕B)·(AB)$ , $(A'⊕B')·(AB)$ ו-$0$",'רק $F=(A⊕B)·(AB)$',"רק $F=(A'⊕B')·(AB)$",'רק $F=0$','$F=1$'],i:0,hint:"$A'⊕B'=A⊕B$. ומתי גם $A⊕B$ וגם $AB$ הם 1?",s:`$p=(A'⊕B')'$, ולכן $p'=A'⊕B'=A⊕B$.
+$q=(AB)'$, ולכן $q'=AB$.
+$F=(A⊕B)·(AB)$
+$A⊕B=1$ רק כשהם שונים, ו-$AB=1$ רק כששניהם 1. שני הדברים ביחד לא קורים אף פעם:
+> $F=0$
+ולכן כל שלושת הביטויים שווים זה לזה.`},
+{id:'68q_11',T:['canon'],t:'סיגמא, פאי והמשלימה',e:'68q',r:'שאלה 11',ch:1,p:`נתונה טבלת האמת של הפונקציה $F(A,B,C)$:
+${tt(['A','B','C','F'],[[0,0,0,1],[0,0,1,1],[0,1,0,0],[0,1,1,1],[1,0,0,1],[1,0,1,1],[1,1,0,0],[1,1,1,1]],'mono sm')}
+בנוסף, נתונות הפונקציות:
+$f_1=Σ(0,1,3,4,5,7)$
+$f_2=Π(0,1,3,4,5,7)$
+$f_3=Σ(2,6)$
+$f_4=Π(2,6)$
+אילו טענות נכונות?
+1. $F=f_1$
+2. $f_4$ היא הפונקציה המשלימה של $F$
+3. $f_3$ היא הפונקציה המשלימה של $F$
+4. $f_2$ היא הפונקציה המשלימה של $F$
+5. $F=f_2$`,o:['1, 3 ו-4','רק 1','1 ו-2','1, 2 ו-3','רק 5'],i:0,hint:'$Σ$ היא רשימת האחדות, ו-$Π$ היא רשימת האפסים. באותה פונקציה שתי הרשימות משלימות זו את זו.',s:`$F=1$ בשורות 0, 1, 3, 4, 5, 7, ו-0 בשורות 2, 6.
+- $f_1$: אותן אחדות. שווה ל-$F$.
+- $f_4$: אפסים ב-2, 6. גם היא שווה ל-$F$, ולכן היא **לא** המשלימה.
+- $f_3$: אחדות ב-2, 6. זו המשלימה.
+- $f_2$: אפסים בדיוק איפה ש-$F=1$. גם זו המשלימה.
+> נכונות: 1, 3 ו-4.`},
+{id:"o2",T:["sign"],t:"תוצאה שגולשת",e:"68q",r:"שאלה 3",o:["$116$","$140$","$-140$","$106$","$-116$"],i:0,hint:"חשב כרגיל. האם התוצאה בטווח של 8 סיביות? אם לא, מוסיפים או מורידים 256.",p:`במערכת לחיסור מספרים בשיטת המשלים ל-2 עם 8 סיביות מתקבלת תוצאה, שאף היא נשמרת בשיטת המשלים ל-2 ב-8 סיביות.
+למערכת הוכנסו המספרים:
+$A=-50$ , $B=90$
+מה הייתה תוצאת החישוב של התרגיל $A-B$ (רשום בעשרוני)?`,s:`התוצאה האמיתית היא $-140$. היא מחוץ לטווח, $-128$ עד 127.
+המערכת שומרת רק 8 סיביות, וזה כמו להוסיף 256:
+$-140+256=116$
+$116=01110100$
+הסיבית השמאלית היא 0, ולכן המערכת "רואה" מספר חיובי, 116. זו גלישה.`},
+{id:"o3",T:["dist"],t:"200 סימנים",e:"68q",r:"שאלה 5",o:["$12$","$8$","$9$","$10$","$11$"],i:0,hint:"כמה סיביות צריך רק למידע? אחר כך מוסיפים ביטי בדיקה.",p:"מהו מספר הביטים **המינימלי** הדרוש על מנת לקודד 200 סימנים שונים בקוד המינג?",s:`למידע צריך 8 סיביות, כי $2^7=128$ לא מספיק ו-$2^8=256$ כן.
+ביטי בדיקה: הכי קטן שמקיים
+$2^k≥8+k+1$
+$k=3$ לא מספיק: $8<12$.
+$k=4$ מספיק: $16≥13$.
+> סה״כ $8+4=12$.`},
+{id:"o9",T:["kmap","comb"],t:"משווה עם אדישים",e:"68q",r:"שאלה 10",ch:1,o:["גם $x_1+x_0$ וגם $x_1+y'$, ושתיהן מינימליות","רק $x_1+x_0$","רק $x_1+y'$","$x_1+x_0y'$","$(x_1'x_0'y)'$","$x_0+y'$"],i:0,hint:"בשורות שבהן $X=Y$ מותר לבחור 0 או 1. בכמה דרכים אפשר להגדיל את המלבנים?",why:{3:"נכון, אבל לא מינימלי. אפשר להיעזר באדישים.",4:"נכון, אבל זה לא סכום מכפלות מינימלי: יוצא $x_1+x_0+y'$.",5:"בשורה $101$ יוצא 0, אבל שם $X=2$ גדול מ-$Y=1$."},p:`נתונים שני מספרים בינאריים, $X$ ו-$Y$. $X$ הוא בעל שתי סיביות, $X=x_1x_0$, ו-$Y$ הוא בעל סיבית אחת, $Y=y$. אינדקס גבוה מציין סיבית MSB.
+נדרש לתכנן מערכת עם 3 כניסות $x_1,x_0,y$ ויציאה אחת $F$:
+- אם $X>Y$ אז $F=1$
+- אם $X<Y$ אז $F=0$
+- אם $X=Y$ אז $F$ אדיש (don't care)
+הפונקציה $F$ המינימלית בצורת סכום מכפלות היא:`,s:`${km(["x1","x0","y"],"d01d1111",["1--","-1-"],{tag:"o9"})}
+$X<Y$ קורה רק בשורה 1: $X=0,Y=1$. שורות 0 ו-3 אדישות.
+$x_1$ מכסה את 4 עד 7. נשארה שורה 2, ויש שתי דרכים שוות:
+- עם האדיש של 3: $x_0$ (שורות 2, 3, 6, 7).
+- עם האדיש של 0: $y'$ (שורות 0, 2, 4, 6).
+> $F=x_1+x_0$ או $F=x_1+y'$`}
+);
+}
 { // 90-mock.js
 const c=(e,a,b,p)=>Array.from({length:b-a+1},(_,k)=>[`${e}_${a+k}`,p]);
 MOCK.push({id:'m86a',t:'תשפ״ו, מועד א׳',mins:180,about:'2 שאלות פתוחות (50 נקודות) ו־8 סגורות של 7. אפשר לצבור 106, והציון עד 100',q:[[['86a1a','86a1b'],[10,20]],[['86a2a','86a2b'],[10,10]],...c('86a',1,8,7)]},
 {id:'m86b',t:'תשפ״ו, מועד ב׳',mins:180,about:'3 שאלות פתוחות (50 נקודות) ו־8 סגורות של 7. אפשר לצבור 106, והציון עד 100',q:[['86b1',15],[['86b2a','86b2b'],[5,5]],['86b3',25],...c('86b',1,8,7)]},
 {id:'m85a',t:'תשפ״ה, מועד א׳',mins:180,about:'17 שאלות סגורות, 6 נקודות לכל אחת',q:c('85a',1,17,6)},
 {id:'m85b',t:'תשפ״ה, מועד ב׳',mins:180,about:'17 שאלות סגורות, 6 נקודות לכל אחת',q:c('85b',1,17,6)});
-MOCK.push({id:'m85d',t:'תשפ״ה, מבחן דמה עם שאלות פתוחות',mins:180,about:'9 שאלות פתוחות, 11 נקודות לכל אחת. מתאים לתרגל כתיבה מלאה על דף',q:[...c('85d',1,4,11),['79a_8',11],...c('85d',6,9,11)]},
+MOCK.push({id:'m85y',t:'תשפ״ה, מועד א׳, טופס פתוח',mins:180,about:'8 שאלות כתיבה: 12 נקודות לכל אחת, והאחרונה 16. הטופס של 26.2.25, הכי טוב לתרגל תשובות מלאות. עם מחשבון פשוט ודף נוסחאות',q:[...c('85y',1,7,12),['85y_8',16]]},
+{id:'m85d',t:'תשפ״ה, מבחן דמה עם שאלות פתוחות',mins:180,about:'9 שאלות פתוחות, 11 נקודות לכל אחת. מתאים לתרגל כתיבה מלאה על דף',q:[...c('85d',1,4,11),['79a_8',11],...c('85d',6,9,11)]},
 {id:'m80a',t:'תש״פ, מועד א׳',mins:180,about:'16 שאלות באותו משקל. כאן 6 נקודות לכל אחת, עד 96',q:c('80a',1,16,6)},
 {id:'m80b',t:'תש״פ, מועד ב׳',mins:180,about:'16 שאלות באותו משקל. כאן 6 נקודות לכל אחת, עד 96',q:c('80b',1,16,6)},
 {id:'m79a',t:'תשע״ט, מועד א׳',mins:180,about:'15 שאלות באותו משקל. כאן 7 נקודות לכל אחת, והציון עד 100',q:c('79a',1,15,7)},
@@ -3798,11 +4241,15 @@ MOCK.push({id:'m84a',t:'תשפ״ד, מועד א׳',mins:180,about:'15 שאלות
 {id:'m83b',t:'תשפ״ג, מועד ב׳',mins:180,about:'16 שאלות באותו משקל, ונספרות 15 הטובות. ב־5 הראשונות ביקשו גם נימוק קצר. כאן 6 נקודות לכל אחת',q:c('83b',1,16,6)},
 {id:'m83c',t:'תשפ״ג, מועד ג׳',mins:180,about:'16 שאלות באותו משקל, ונספרות 15 הטובות. כאן 6 נקודות לכל אחת',q:sw(c('83c',1,16,6),{'83c_12':'82a_13'})},
 {id:'m82a',t:'תשפ״ב, מועד א׳',mins:120,about:'13 שאלות באותו משקל, ונספרות 12 הטובות. כאן 8 נקודות לכל אחת, והציון עד 100',q:c('82a',1,13,8)},
-{id:'m82e',t:'תשפ״ב, מועד א׳, אלקטרוניקה',mins:180,about:'המבחן של הפקולטה לאלקטרוניקה באותו קורס. 13 שאלות, 8 נקודות לכל אחת, והציון עד 100',q:sw(c('82e',1,13,8),{'82e_8':'84c_11','82e_10':'79b_14'})},
+{id:'m82e',t:'תשפ״ב, מועד א׳, אלקטרוניקה',mins:120,about:'המבחן של הפקולטה לאלקטרוניקה, כמעט אותו חומר. 13 שאלות באותו משקל, ונספרות 12 הטובות. כאן 8 נקודות לכל אחת, והציון עד 100',q:sw(c('82e',1,13,8),{'82e_8':'84c_11','82e_10':'79b_14'})},
 {id:'m82b',t:'תשפ״ב, מועד ב׳',mins:150,about:'13 שאלות באותו משקל, ונספרות 12 הטובות. כאן 8 נקודות לכל אחת, והציון עד 100',q:sw(c('82b',1,13,8),{'82b_9':'84a_13'})},
 {id:'m86d',t:'תשפ״ו, הטופס של פרומקין',mins:180,about:'16 שאלות באותו משקל, ונספרות 15 הטובות. ב־5 הראשונות ביקשו גם נימוק קצר. כאן 6 נקודות לכל אחת',q:sw(c('86d',1,16,6),{'86d_9':'83b_9','86d_12':'83b_12','86d_14':'83b_14'})});
-MOCK.unshift({id:'m87q',t:'הבוחן של תשפ״ז',mins:90,about:'3 שאלות פתוחות של 25 ו־3 סגורות של 10. אפשר לצבור 105, והציון עד 100. בלי מחשבון, עם דף נוסחאות',q:[[['87q1a','87q1b','87q1c','87q1d'],[7,6,6,6]],[['87q2a','87q2b','87q2c'],[8,8,9]],[['87q3a','87q3b','87q3c','87q3d'],[7,6,6,6]],...c('87q',1,3,10)]});
-const ord=['m87q','m86a','m86b','m86d','m85a','m85b','m85d','m84a','m84b','m84c','m83a','m83b','m83c','m82a','m82b','m82e','m80a','m80b','m79a','m79b'];MOCK.sort((a,b)=>ord.indexOf(a.id)-ord.indexOf(b.id));
+MOCK.unshift({id:'m87q',quiz:1,t:'הבוחן של תשפ״ז',mins:90,about:'3 שאלות פתוחות של 25 ו־3 סגורות של 10. אפשר לצבור 105, והציון עד 100. בלי מחשבון, עם דף נוסחאות',q:[[['87q1a','87q1b','87q1c','87q1d'],[7,6,6,6]],[['87q2a','87q2b','87q2c'],[8,8,9]],[['87q3a','87q3b','87q3c','87q3d'],[7,6,6,6]],...c('87q',1,3,10)]});
+// whole midterm quizzes of earlier years
+MOCK.push({id:'m84q',quiz:1,t:'בוחן אמצע, תשפ״ד',mins:60,about:'5 שאלות פתוחות: בסיסים, מספרים שליליים, המינג, גריי ומרחק. בשאלון לא כתוב זמן ולא ניקוד, אז קבענו 60 דקות ו־20 נקודות לשאלה',q:[['84q_1',20],[['84q_2a','84q_2b'],[10,10]],['84q_3',20],['84q_4',20],['84q_5',20]]},
+{id:'m79q',quiz:1,t:'בוחן אמצע, תשע״ט',mins:120,about:'5 שאלות פתוחות, 20 נקודות לכל אחת. החלוקה בין הסעיפים היא שלנו. בלי מחשבון ובלי חומר עזר',q:[[['79q_1a','79q_1b','79q_1c'],[6,7,7]],[['79q_2a','79q_2b'],[10,10]],['79q_3',20],[['79q_4a','79q_4b','79q_4c'],[7,7,6]],[['79q_5a','79q_5b','79q_5c'],[7,6,7]]]},
+{id:'m68q',quiz:1,t:'בוחן אמצע, תשס״ח',mins:90,about:'11 שאלות סגורות. הניקוד לא כתוב בשאלון. כאן 10 נקודות לכל אחת, והציון עד 100. בלי מחשבון, עם דף נוסחאות',q:[['68q_1',10],['68q_2',10],['o2',10],['68q_4',10],['o3',10],['68q_6',10],['68q_7',10],['68q_8',10],['68q_9',10],['o9',10],['68q_11',10]]});
+const ord=['m87q','m84q','m79q','m68q','m86a','m86b','m86d','m85a','m85b','m85y','m85d','m84a','m84b','m84c','m83a','m83b','m83c','m82a','m82b','m82e','m80a','m80b','m79a','m79b'];MOCK.sort((a,b)=>ord.indexOf(a.id)-ord.indexOf(b.id));
 }
 { // 95-sheet.js
 const{m,tt,i}=COURSE.$,S=(t,hue,html)=>SHEET.push({t,hue,html:html.trim().startsWith('<')?i(html):m(html)});
@@ -3863,6 +4310,7 @@ COURSE.info=COURSE.$.fx([
 {t:'אחרי הבוחן הראשון, ולקראת השני',hue:'purple',body:`כל מה שהיה בבוחן נמצא בשתי הקבוצות הראשונות. הוא חוזר גם במבחן, בעיקר בשאלות הסגורות.
 הבוחן של השנה (תשפ״ז, מועד א׳) נמצא כאן כולו, עם פתרונות: <a href="#exam-m87q">לפתור אותו כמו בבוחן</a>.
 אם הוא יושב לך טוב, קפוץ ל<a href="#comb">תכנון מעגל צירופי</a> וחזור לתרגל את השאר בשבוע האחרון.
+יש עוד שלושה בחנים שלמים משנים קודמות, עם שעון ופתרונות: <a href="#exam-m84q">תשפ״ד</a>, <a href="#exam-m79q">תשע״ט</a> ו<a href="#exam-m68q">תשס״ח</a>.
 **הבוחן הבא:** 8.1 ב-10:30, במבנה דומה לזה. החומר שלו עוד לא פורסם (נכון ל-25.12), אז לבדוק במודל. ההמשך של הקורס אחרי הבוחן הראשון הוא <a href="#comb">מעגל צירופי</a>, <a href="#mux">מרבב ומפענח</a>, <a href="#adder">מחברים</a> ו<a href="#ff">דלגלגים</a>.`},
 {t:'שאלות שחזרו',hue:'pink',body:`- ריבוע של מספר במשלים ל-2, כמה יציאות: תשפ״ב, תשפ״ד ותשפ״ה.
 - מערכת עם לפחות 5 דלגלגים, כמה מצבים: תשפ״ג ותשפ״ו.
@@ -4125,8 +4573,9 @@ const HX=HW.length?makeHW({G,save,rich,ic,app,figs,note:COURSE.hwNote,href:k=>{c
 // ---- exams and mixed practice ----
 const bk=`<p style="margin:0"><a href="#tests">${ic('back')} מבחנים ותרגול</a></p>`,wrongs=()=>Q.filter(q=>isWrong(S['x'+q.id]));
 function sub(t,p,html){app.innerHTML=`<header class="band blue" style="padding-block:18px 20px"><div>${bk}<h1>${t}</h1>${p?`<p style="margin-top:8px">${p}</p>`:''}</div></header><section class="band"><div id="sb">${html||''}</div></section>`}
-function tests(){const w=wrongs().length,E=G('exam');
-app.innerHTML=`<header class="band blue"><div><h1>מבחנים ותרגול</h1></div></header><section class="band"><div class="duo">${MOCK.length?`<div><h2>מבחנים שלמים, עם שעון</h2><ul class="list">${MOCK.map(x=>{const r=E[x.id];return`<li><a href="#exam-${x.id}"><b>${ic('timer')}${x.t}</b><em>${r&&r.end?'ציון: '+(r.score??'–'):r&&r.start?'באמצע':''}</em><span>${x.mins} דקות, ${x.about||(x.pick?`${x.pick} מתוך ${x.q.length} שאלות`:x.q.length+' שאלות')}</span></a></li>`}).join('')}</ul></div>`:''}
+function tests(){const w=wrongs().length,E=G('exam'),qz=MOCK.filter(x=>x.quiz),fin=MOCK.filter(x=>!x.quiz);
+const ml=L=>`<ul class="list">${L.map(x=>{const r=E[x.id];return`<li><a href="#exam-${x.id}"><b>${ic('timer')}${x.t}</b><em>${r&&r.end?'ציון: '+(r.score??'–'):r&&r.start?'באמצע':''}</em><span>${x.mins} דקות, ${x.about||(x.pick?`${x.pick} מתוך ${x.q.length} שאלות`:x.q.length+' שאלות')}</span></a></li>`}).join('')}</ul>`;
+app.innerHTML=`<header class="band blue"><div><h1>מבחנים ותרגול</h1></div></header><section class="band"><div class="duo">${MOCK.length?`<div>${qz.length?`<h2>בחנים, עם שעון</h2>${ml(qz)}`:''}<h2${qz.length?' style="margin-top:28px"':''}>מבחנים שלמים, עם שעון</h2>${ml(fin)}</div>`:''}
 <div><h2>תרגול מעורב</h2><ul class="list">${HX?`<li><a href="#hw"><b>${ic('pen')}שיעורי בית</b><em>${HX.count().join('/')}</em><span>דפי התרגיל, בסדר שקל ללמוד</span></a></li>`:''}<li><a href="#drill"><b>${ic('mix')}שאלות אקראיות</b><span>מכל הנושאים, אחת אחרי השנייה</span></a></li><li><a href="#wrong"><b>${ic('redo')}הטעויות שלי</b><em>${w||''}</em>${w?'':'<span>עדיין אין</span>'}</a></li><li><a href="#cards"><b>${ic('cards')}כרטיסיות</b><span>סבב של 15</span></a></li><li><a href="#traps"><b>${ic('warn')}כל המלכודות</b><span>לערב שלפני המבחן</span></a></li></ul></div></div></section>${COURSE.testsMore?`<section class="band demo"><div>${rich(COURSE.testsMore)}</div></section>`:''}`}
 function drill(){const pool=Q.filter(q=>!over('x'+q.id)&&!q.T.every(k=>CH[CX(k)].opt)).sort(()=>Math.random()-.5).slice(0,10);let i=0;sub('שאלות אקראיות','');const b=$('#sb');
 const step=()=>{if(i>=pool.length){b.innerHTML=`<p><b>${pool.length?'סיימת את הסבב.':'פתרת כבר את כל השאלות.'}</b></p><p class="row"><button class="main ag">עוד סבב</button>${go('wrong','הטעויות שלי')}</p>`;$('.ag',b).onclick=drill;return}
@@ -4135,7 +4584,7 @@ function traps(){sub('כל המלכודות','טעויות שמורידות נק
 function exam(id){const x=MOCK.find(m=>m.id===id);if(!x)return tests();const E=G('exam'),r=E[id]=E[id]||{};let n=0;
 const GQ=x.q.map(([q,p])=>[].concat(q).map((z,m)=>({q:Q.find(y=>y.id===z),p:[].concat(p)[m],j:n++}))),L=GQ.flat(),open=GQ.map(g=>g.some(y=>!y.q.o)),part=x.cap&&open.some(o=>!o),[pa,pb]=x.pickIn||[0,GQ.length],nOpen=x.pickIn?pb-pa:part?open.filter(Boolean).length:GQ.length,pick=x.pick||nOpen,choose=pick<nOpen,sel=g=>choose&&(!part||open[g])&&g>=pa&&g<pb;
 r.mc=r.mc||{};r.pt=r.pt||{};r.sel=r.sel||{};const on=g=>!sel(g)||!!r.sel[g],sum=g=>g.reduce((a,y)=>a+y.p,0);
-if(!r.start){app.innerHTML=`<header class="band blue"><div>${bk}<h1>${x.t}</h1></div></header><section class="band"><div><ul><li>${x.mins} דקות. השעון מתחיל כשלוחצים, וממשיך גם אם סוגרים את הדף.</li>${x.about&&(!choose||x.pickIn||x.about.length>70)?`<li>${rich(x.about)}</li>`:''}${choose?`<li>${part?'בחלק א׳ ':x.pickIn?`משאלות ${pa+1} עד ${pb} `:''}עונים על ${pick}${x.pickIn?'':` מתוך ${nOpen}`}. מסמנים על מה בחרת לענות.${x.pickIn&&!x.capIn?' השאר חובה.':''}</li>`:''}${part?`<li>בחלק ב׳ ${open.filter(o=>!o).length} שאלות אמריקאיות, עד ${x.cap} נקודות.</li>`:''}<li>פותרים על דף. בסוף רואים פתרונות ונותנים לעצמך נקודות.</li></ul><p class="row"><button class="main" id="go">להתחיל</button>${go('sheet','דף הנוסחאות')}</p></div></section>`;$('#go').onclick=()=>{r.start=Date.now();save();exam(id);scrollTo(0,0)};return}
+if(!r.start){app.innerHTML=`<header class="band blue"><div>${bk}<h1>${x.t}</h1></div></header><section class="band"><div><ul><li>${x.mins} דקות. השעון מתחיל כשלוחצים, וממשיך גם אם סוגרים את הדף.</li>${x.about&&(!choose||x.pickIn||x.about.length>70)?`<li>${rich(x.about)}</li>`:''}${choose?`<li>${part?'בחלק א׳ ':x.pickIn?`משאלות ${pa+1} עד ${pb} `:''}עונים על ${pick}${x.pickIn?'':` מתוך ${nOpen}`}. מסמנים על מה בחרת לענות.${x.pickIn&&!x.capIn?' השאר חובה.':''}</li>`:''}${part?`<li>בחלק ב׳ ${open.filter(o=>!o).length} שאלות אמריקאיות, עד ${x.cap} נקודות.</li>`:''}<li>${L.every(y=>y.q.o)?'מסמנים תשובה לכל שאלה. בסוף מקבלים ציון ורואים פתרונות.':'פותרים על דף. בסוף רואים פתרונות ונותנים לעצמך נקודות.'}</li></ul><p class="row"><button class="main" id="go">להתחיל</button>${go('sheet','דף הנוסחאות')}</p></div></section>`;$('#go').onclick=()=>{r.start=Date.now();save();exam(id);scrollTo(0,0)};return}
 const end=!!r.end,one=({q,p,j},many)=>`${many?`<p class="tag" style="margin-top:18px">${p} נקודות</p>`:''}${para(q.p)}${q.fig?`<div data-fig="${q.fig}"></div>`:''}${q.o?`<div class="opts">${(q.ord||q.o.map((_,m)=>m)).map(m=>`<button data-q="${j}" data-o="${m}" ${end?'disabled':''} class="${end&&m===q.i?'main':end&&r.mc[j]===m?'x':''}"><span>${rich(q.o[m])}</span></button>`).join('')}</div>`:''}${end?`<div class="sol">${q.o?`<p class="${r.mc[j]===q.i?'good':'err'}">${r.mc[j]===q.i?'נכון.':'לא נכון.'}</p>${para(q.s||'')}${shl(q)}`:`${para(q.sol||q.s||'')}${shl(q)}${q.help&&q.help.g?`<ul>${q.help.g.map(([c,t])=>`<li>${rich(t)} (${Math.round(c*p/100)})</li>`).join('')}</ul>`:''}<p class="row"><label for="pt${j}">כמה נקודות מגיעות לך, מתוך ${p}?</label><input type="number" min="0" max="${p}" id="pt${j}" data-p="${j}" value="${r.pt[j]??''}" style="width:90px"></p>`}</div>`:''}`;
 app.innerHTML=`<header class="band blue" style="padding-block:18px 20px"><div>${bk}<h1>${x.t}</h1>${end?'<p id="sc" style="margin-top:8px"></p>':''}</div></header><div class="xh"><span class="row" style="margin:0">${ic('timer')}<span class="tm" id="tm"></span></span>${end?'<button id="re">מבחן מחדש</button>':'<button class="main" id="sb2">הגשה</button>'}</div><section class="band"><div>${GQ.map((g,k)=>`${part&&(k===0||open[k]!==open[k-1])?`<h2 style="margin-top:34px">${open[k]?'חלק א׳: שאלות פתוחות':'חלק ב׳: שאלות אמריקאיות'}</h2>`:''}<div class="f"><h2>שאלה ${k+1} <span class="tag">(${sum(g)} נקודות)</span></h2>${sel(k)?`<p class="row"><input type="checkbox" id="sel${k}" data-sel="${k}" ${r.sel[k]?'checked':''}><label for="sel${k}">בחרתי לענות על השאלה הזאת</label></p>`:''}${g.map(y=>one(y,g.length>1)).join('')}</div>`).join('')}<p class="err" id="mx" role="alert"></p></div></section>`;figs(app);
 const tick=()=>{const l=Math.max(0,x.mins*60-Math.floor(((r.end||Date.now())-r.start)/1000));$('#tm').textContent=`${Math.floor(l/60)}:${String(l%60).padStart(2,'0')}`;$('#tm').classList.toggle('err',!l&&!end)};tick();
@@ -4184,7 +4633,8 @@ $('#reset').onclick=()=>{$('#reset2').hidden=!$('#reset2').hidden};$('#reset2').
 function plan(mode){const cal=daysLeft(),short=mode==='fast';let html;
 if(short){const L=CH.map((x,i)=>[x,i]).filter(([x])=>!x.opt).sort((a,b)=>{const F=COURSE.first||[],p=x=>(F.indexOf(x[0].k)+1)||99;return p(a)-p(b)||freq(b[0].k)-freq(a[0].k)});html=`<p>${COURSE.firstWhy||'מה שחוזר הכי הרבה במבחנים, קודם.'} ${go('traps','כל המלכודות')}</p>${L.map(([x,i],j)=>`<details class="ex"><summary><b>${j+1}. ${x.t}</b><span>${freq(x.k)?EXN>2?`הופיע ב־${freq(x.k)} מתוך ${EXN} מבחנים`:'במבחן לדוגמה':'לא הופיע במבחנים שמוינו'}</span><span class="st2 ${doneCh(i)?'good':''}">${doneCh(i)?ic('check'):''}</span></summary><div>${x.keys?`<ul>${x.keys.map(k=>`<li>${rich(k)}</li>`).join('')}</ul>`:''}<p class="row">${go(x.k,ic('book')+'לשיעור')}${qs(x.k).length?go(x.k+'-x',ic('paper')+'לשאלות'):''}</p></div></details>`).join('')}`}
 else{const t0=new Date;t0.setHours(0,0,0,0);const at=i=>{const d=new Date(t0);d.setDate(d.getDate()+i);return d},fmt=d=>d.toLocaleDateString('he-IL',{weekday:'short',day:'numeric',month:'numeric'}),off=S.$sat!==0,D=[...Array(Math.max(0,cal||0)).keys()].map(at).filter(d=>!off||d.getDay()!==6),n=D.length,E=G('exam'),todo=CH.map((x,i)=>i).filter(i=>!CH[i].opt&&!doneCh(i));
-let tail=[...MOCK.filter(x=>!(E[x.id]&&E[x.id].end)).map(x=>['exam-'+x.id,x.t,x.mins+' דקות, ואחר כך לעבור על הטעויות']),['traps','חזרה אחרונה','מלכודות, דף נוסחאות וכרטיסיות. בלי חומר חדש']];tail=tail.slice(-Math.max(1,Math.min(tail.length,Math.floor(n/2))));
+// how many whole exams fit: half of the days, up to 10. the list starts with the ones closest to this year's exam, so those are taken, and the closest comes last
+const nx=Math.min(10,Math.floor(n/2)-1),tail=[...MOCK.filter(x=>!x.quiz&&!(E[x.id]&&E[x.id].end)).slice(0,Math.max(0,nx)).reverse().map(x=>['exam-'+x.id,x.t,x.mins+' דקות, ואחר כך לעבור על הטעויות']),['traps','חזרה אחרונה','מלכודות, דף נוסחאות וכרטיסיות. בלי חומר חדש']];
 const ld=Math.max(todo.length?1:0,n-tail.length),days=[];if(todo.length){if(ld>=todo.length){const extra=ld-todo.length;let used=0;todo.forEach((i,j)=>{days.push([CH[i].k,`פרק ${i+1}: ${CH[i].t}`,CH[i].ideas.length+' רעיונות ושאלות ממבחנים']);const want=Math.round((j+1)*extra/todo.length);while(used<want){days.push(['wrong','חזרה ותרגול','כרטיסיות והשאלות שטעית בהן']);used++}})}else for(let d=0;d<ld;d++){const g=todo.slice(Math.round(d*todo.length/ld),Math.round((d+1)*todo.length/ld));days.push([CH[g[0]].k,g.map(i=>`פרק ${i+1}: ${CH[i].t}`).join(', '),'שיעור ושאלות ממבחנים'])}}else for(let d=0;d<ld;d++)days.push(['drill','תרגול מעורב','שאלות אקראיות וכרטיסיות']);
 const P=[...days,...tail].slice(0,Math.max(n,1)),ck=G('days');
 html=`<p class="row"><label for="dt">תאריך המבחן</label><input type="date" id="dt" value="${examDate()}"> <span class="tag">התוכנית מתעדכנת לפי התאריך ולפי מה שסיימת.</span></p><p class="row"><input type="checkbox" id="sat" ${off?'checked':''}><label for="sat">בלי לימוד בשבת</label></p>${n>0?P.map((p,i)=>{const d=D[i],k=today(d),now=+d===+t0;return`<div class="day ${now?'today':''}"><b>${now?'היום':fmt(d)}</b><div><a href="#${p[0]}"><b>${p[1]}</b></a><span>${p[2]}</span></div><input type="checkbox" data-d="${k}" ${ck[k]?'checked':''} aria-label="בוצע"></div>`}).join('')+`<div class="day"><b>${fmt(at(cal))}</b><div><b>המבחן. בהצלחה!</b></div><span></span></div>`:`<p>${left(cal)}</p>`}`}
