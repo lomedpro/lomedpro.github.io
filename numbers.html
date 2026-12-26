@@ -24,13 +24,13 @@ button,input{font:700 16px/1.2 Assistant,Arial,sans-serif;min-height:46px;border
 .katex{direction:ltr;unicode-bidi:isolate}table{border-collapse:collapse;margin-top:12px;font-size:15px}td,th{padding:5px 14px;border-bottom:1px solid var(--line);text-align:start}summary{cursor:pointer;font-weight:700;min-height:44px;padding:10px 0}.end{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center}
 @media(max-width:760px){.now{grid-template-columns:1fr 1fr}.two{grid-template-columns:1fr}.rows li{grid-template-columns:minmax(0,1fr) auto}.rows .tr{grid-column:1/-1;grid-row:2}}
 </style></head><body>
-<header><h1>LomedPro במספרים</h1><p>רק כמה, אף פעם לא מי. אין פה שמות, ואי אפשר לדעת מה עשה סטודנט מסוים.</p>
-<form id="f" hidden><input id="c" type="password" aria-label="הקוד שלך" placeholder="הקוד שלך" autocomplete="current-password"><button>להציג</button></form><p id="m" role="status"></p></header>
+<header><h1>LomedPro במספרים</h1><p>רק כמה, אף פעם לא מי. אין פה שמות, ואי אפשר לדעת מה עשה סטודנט מסוים.</p><p id="m" role="status"></p></header>
 <main id="main" hidden>
+<section style="padding-top:0"><h2>מאז ההתחלה</h2><div class="now" id="tot"></div><p id="old" style="margin-top:14px"></p></section>
 <section style="padding-top:0"><h2>היום</h2><div class="now" id="now"></div><p id="dev" style="margin-top:18px"></p></section>
 <section style="padding-top:0"><h2>14 הימים האחרונים</h2><div class="two" id="days"></div></section>
 <section class="crs" id="crs"><h2>לפי קורס</h2><div id="pick" role="group" aria-label="בחירת קורס"></div><div id="one"></div></section>
-<section><details><summary>הכול בטבלה</summary><div id="tb" style="overflow-x:auto"></div></details><div class="end"><p>המכשיר הזה לא נספר, כדי שהכניסות שלך לא ישנו את המספרים.</p><button type="button" id="out">לשכוח את הקוד כאן</button></div></section>
+<section><details><summary>הכול בטבלה</summary><div id="tb" style="overflow-x:auto"></div></details><details><summary>המכשיר של אורי</summary><p>עם הקוד רואים גם פירוט של קורסים שיש בהם פחות מ־5 לומדים, והמכשיר לא נספר בכניסות.</p><form id="f"><input id="c" type="password" aria-label="הקוד שלך" placeholder="הקוד שלך" autocomplete="current-password"><button>להציג</button></form><p id="m2" role="status"></p><button type="button" id="out" hidden style="margin-top:12px">לשכוח את הקוד כאן</button></details></section>
 </main>
 <script src="/v/katex/katex.min.js"></script>
 <script>
@@ -38,14 +38,20 @@ const $=i=>document.getElementById(i),L=localStorage,esc=s=>String(s).replace(/[
 const tx=s=>String(s).split(/\$([^$]+)\$/).map((p,i)=>i%2?katex.renderToString(p,{throwOnError:false,strict:false}):esc(p)).join('');
 const MIN=5; // below this many students a share says nothing, and could point at someone
 let D,NM,cur;
-async function load(code,typed){let r;try{r=await lpApi('POST','numbers',{code})}catch(e){}
-if(!r||!r.ok){$('f').hidden=false;$('m').textContent=r&&r.status===403?(typed?'הקוד לא נכון.':''):'השרת לא ענה. אפשר לנסות שוב עוד רגע.';return}
-D=await r.json();try{NM=await(await fetch('/v/names.json')).json()}catch(e){NM={}}
-try{L.setItem('lp-own',code);L.setItem('lp-mine',1)}catch(e){}$('f').hidden=true;$('m').textContent='';$('main').hidden=false;draw()}
+async function load(code,typed){let r;try{r=await lpApi('POST','numbers',code?{code}:{})}catch(e){}
+if(r&&r.status===403){if(typed){$('m2').textContent='הקוד לא נכון.';return}try{L.removeItem('lp-own')}catch(e){}return load('')}
+if(!r||!r.ok){$(typed?'m2':'m').textContent='השרת לא ענה. אפשר לנסות שוב עוד רגע.';return}
+D=await r.json();if(!NM)try{NM=await(await fetch('/v/names.json')).json()}catch(e){NM={}}
+if(code)try{L.setItem('lp-own',code);L.setItem('lp-mine',1)}catch(e){}$('f').hidden=!!code;$('out').hidden=!code;$('m').textContent=$('m2').textContent='';$('main').hidden=false;draw()}
+// the old pages on claude.ai count views only. copied by hand
+const OLD=[357,'27.12'];
+const ever=w=>D.rows.reduce((a,x)=>a+(x.c==='all'&&x.w===w?x.n:0),0);
 const at=(d,c,w)=>(D.rows.find(x=>x.d===d&&x.c===c&&x.w===w)||{}).n||0,back=n=>{const[y,m,d]=D.today.split('-').map(Number);return new Date(Date.UTC(y,m-1,d-n)).toISOString().slice(0,10)},sh=d=>d.split('-').slice(1).reverse().map(Number).join('.'),sum=(c,w,n)=>[...Array(n).keys()].reduce((a,i)=>a+at(back(i),c,w),0);
 const chart=(t,sub,c,w)=>{const v=[...Array(14).keys()].reverse().map(i=>[back(i),at(back(i),c,w)]),M=Math.max(1,...v.map(x=>x[1])),mi=v.findIndex(x=>x[1]===M);
 return`<div><h3>${t}</h3><p>${sub}</p><div class="bars">${v.map(([d,n],i)=>{const h=n?Math.max(2,100*n/M*.86):0;return`<button type="button" style="--h:${h}%" aria-label="${sh(d)}: ${n}"><i style="height:${h}%"></i>${n&&(i===mi||i===13)?`<b>${n}</b>`:''}<em>${n} ב־<bdi>${sh(d)}</bdi></em></button>`}).join('')}</div><div class="ax"><span>${sh(v[0][0])}</span><span>היום</span></div></div>`};
 function draw(){const y=back(1);
+$('tot').innerHTML=[[ever('new'),'לומדים','דפדפנים שהתחילו ללמוד. כל אחד נספר פעם אחת'],[D.rows.reduce((a,x)=>a+(x.w==='did'?x.n:0),0),'רעיונות ושאלות','שהבינו או פתרו']].map(([n,t,m])=>`<div><b>${n.toLocaleString('en')}</b><span>${t}</span><small>${m}</small></div>`).join('');
+$('old').textContent=`בדפים הישנים, שהיו ב־Claude, היו עוד ${OLD[0]} צפיות (נכון ל־${OLD[1]}). אלה צפיות ולא אנשים.`;
 $('now').innerHTML=[['dev','נכנסו'],['learn','למדו'],['new','לומדים חדשים'],['join','חיברו עוד מכשיר']].map(([w,t])=>`<div><b>${at(D.today,'all',w)}</b><span>${t}</span><small>אתמול ${at(y,'all',w)}</small></div>`).join('');
 const ph=sum('all','ph',7),pc=sum('all','pc',7),io=sum('all','ios',7),ia=sum('all','iosapp',7);
 $('dev').textContent=ph+pc?`בשבוע האחרון ${Math.round(100*ph/(ph+pc))}% מהכניסות היו מטלפון.${io?` באייפון, ${ia} מתוך ${io} כניסות היו ממסך הבית. מי שלא נכנס משם עלול לאבד את ההתקדמות.`:''}`:'';
@@ -57,12 +63,13 @@ function one(){const N=NM[cur],E=$('one');if(!N){E.innerHTML='';return}$('crs').
 const T=Object.fromEntries(D.marks.filter(x=>x.c===cur).map(x=>[x.w,x.n])),g=k=>T[k]||0,P=g('p:all');
 let h=`<h3>${esc(N.n)}</h3><p>${P===1?'סטודנט אחד התחיל':P+' סטודנטים התחילו'} ללמוד. היום ${at(D.today,cur,'open')} פתיחות ו־${at(D.today,cur,'learn')} לומדים. בשבוע האחרון ${sum(cur,'open',7)} פתיחות, ו־${sum(cur,'did',7)} רעיונות ושאלות.</p>`;
 if(!P){E.innerHTML=h+'<p>כשיתחילו ללמוד, יופיע כאן באיזה פרק נעצרים ובאילו שאלות טועים.</p>';return}
+if(D.few&&P<D.few){E.innerHTML=h+`<p>איפה נעצרים ובמה טועים יופיע כאן כשיהיו לפחות ${D.few} לומדים, כדי שאי אפשר יהיה לזהות אף אחד.</p>`;return}
 const M=Math.max(1,...N.ch.map(([k])=>g('s:'+k)));
-h+=`<h3>איפה נעצרים</h3><div class="key"><span style="--k:var(--l)">התחילו את הפרק</span><span style="--k:var(--c)">הגיעו לשאלה שבסוף</span></div><ol class="rows">${N.ch.map(([k,t])=>{const s=g('s:'+k),e=Math.min(s,g('t:c'+k));return`<li><span>${tx(t)}${g('k:'+k)?`<small>${g('k:'+k)} סימנו שכבר יודעים</small>`:''}</span><span class="tr"><i style="width:${100*s/M}%"></i><i style="width:${100*e/M}%"></i></span><span class="v">${s?`${e} מתוך ${s}`:'0'}</span></li>`}).join('')}</ol>`;
+h+=`<h3>איפה נעצרים</h3>${D.few?`<p>מספר קטן מ־${D.few} מופיע כאן כ־"מעט".</p>`:''}<div class="key"><span style="--k:var(--l)">התחילו את הפרק</span><span style="--k:var(--c)">הגיעו לשאלה שבסוף</span></div><ol class="rows">${N.ch.map(([k,t])=>{const s=g('s:'+k),e=Math.min(s,g('t:c'+k));return`<li><span>${tx(t)}${g('k:'+k)?`<small>${g('k:'+k)} סימנו שכבר יודעים</small>`:''}</span><span class="tr"><i style="width:${100*s/M}%"></i><i style="width:${100*e/M}%"></i></span><span class="v">${s?`${e||!D.few?e:'מעט'} מתוך ${s}`:D.few?'מעט':'0'}</span></li>`}).join('')}</ol>`;
 const dr=[];for(const[k,t,I]of N.ch)for(let i=1;i<I.length;i++){const a=g(`i:${k}.${I[i-1][0]}`),b=g(`i:${k}.${I[i][0]}`);if(a>=MIN&&b<a*.8)dr.push([1-b/a,t,I[i-1][1],I[i][1],a,b])}dr.sort((a,b)=>b[0]-a[0]);
 if(dr.length)h+=`<h3>רעיונות שהרבה עוצרים לפניהם</h3><p>אולי ההסבר שם ארוך או לא ברור.</p><ul class="st">${dr.slice(0,5).map(x=>`<li><b>${tx(x[3])}</b><br>${tx(x[1])}: ${x[4]} הבינו את "${tx(x[2])}", ורק ${x[5]} המשיכו לזה.</li>`).join('')}</ul>`;
 const q=Object.entries(N.q).map(([k,v])=>[g('t:'+k),g('w:'+k),...v]).concat(N.ch.map(([k,t])=>[g('t:c'+k),g('w:c'+k),'השאלה שבסוף הפרק',t,k])).filter(x=>x[0]>=MIN&&x[1]).sort((a,b)=>b[1]/b[0]-a[1]/a[0]||b[0]-a[0]),cn=k=>(N.ch.find(c=>c[0]===k)||[])[1]||'';
 h+=`<h3>השאלות שהכי טועים בהן</h3>${q.length?`<ol class="rows">${q.slice(0,12).map(x=>`<li><span>${tx(x[2])}<small>${esc(x[3])}${x[3]===cn(x[4])?'':` · ${tx(cn(x[4]))}`}</small></span><span class="tr"><i style="width:100%"></i><i style="width:${100*x[1]/x[0]}%"></i></span><span class="v">${x[1]} מתוך ${x[0]} טעו</span></li>`).join('')}</ol>`:`<p>עוד אין שאלה ש־${MIN} סטודנטים ניסו וטעו בה.</p>`}`;E.innerHTML=h}
 $('f').onsubmit=e=>{e.preventDefault();load($('c').value.trim(),1)};$('out').onclick=()=>{try{L.removeItem('lp-own');L.removeItem('lp-mine')}catch(e){}location.reload()};
-let had='';try{had=L.getItem('lp-own')||''}catch(e){}if(had)load(had);else $('f').hidden=false;
+let had='';try{had=L.getItem('lp-own')||''}catch(e){}load(had);
 </script></body></html>
