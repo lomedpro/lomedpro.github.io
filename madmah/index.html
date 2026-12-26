@@ -1434,7 +1434,7 @@ const EX={
 '2a':['תשפ״ב','מועד א׳','1_kGuWv5Jd-5RccemlGRp8HkeNBzUiNgd'],'2b':['תשפ״ב','מועד ב׳','1lmXZKkDwtsl_4-47VRS3jXut85RdFCrj'],'0a':['תש״פ','מועד א׳','1xhwHfX15DC994dBd3wUABKhlObypDIO0'],
 'ys':['תשע״ו','מועד א׳, סמסטר שנתי','18Wm4hxxgQrVYXMdqfsro7xyl41TSf9ot'],'da':['תשע״ד','מועד א׳','19wpkwjshWL9Paq2SMnYTF2een0BlFgrH'],'dp':['תשע״ד','מועד א׳','1bcsjvDJmXDYT2w_u6t8c-jfeAjms2kJn'],'db':['תשע״ד','מועד ב׳','19wpkwjshWL9Paq2SMnYTF2een0BlFgrH'],
 'ca':['תשע״ג','מועד א׳','1xUrgL1IaYLq0vYdlBqz9bl_87DoxAO69'],'cb':['תשע״ג','מועד ב׳','1xUrgL1IaYLq0vYdlBqz9bl_87DoxAO69'],
-'4w':['תשפ״ד','בוחן אמצע שני','1L5WU6WJ9JjKX2DNYFuec5NmBuA8qsOh7'],'4x':['תשפ״ד','בוחן אמצע שני, אמריקאיות','10Ty3Cb7hCi5aAGFzSoA6i9Hb4ZzTTYOM'],'4u':['תשפ״ד','בוחן אמצע ראשון','1FJ6ARUOM_SUSaoaEjWZtznbpeZ017D3m'],'4v':['תשפ״ד','בוחן אמצע ראשון, אמריקאיות','16iMoVhfyZBiz63cPvSYOibnGr_RcF4j5'],'3q':['תשפ״ג','בוחן אמצע לדוגמה','1BMbMGbCg4tBcqY6stGoBNnvJ_RXMx2S4']};
+'0t':["תש״פ","בוחן אמצע, מכון טל",""],'2w':["תשפ״ב","בוחני המודל השבועיים",""],'4w':['תשפ״ד','בוחן אמצע שני','1L5WU6WJ9JjKX2DNYFuec5NmBuA8qsOh7'],'4x':['תשפ״ד','בוחן אמצע שני, אמריקאיות','10Ty3Cb7hCi5aAGFzSoA6i9Hb4ZzTTYOM'],'4u':['תשפ״ד','בוחן אמצע ראשון','1FJ6ARUOM_SUSaoaEjWZtznbpeZ017D3m'],'4v':['תשפ״ד','בוחן אמצע ראשון, אמריקאיות','16iMoVhfyZBiz63cPvSYOibnGr_RcF4j5'],'3q':['תשפ״ג','בוחן אמצע לדוגמה','1BMbMGbCg4tBcqY6stGoBNnvJ_RXMx2S4']};
 const XQ=[
 // ---------- תשפ״ו א ----------
 {id:'6a1',e:'6a',r:'חלק א׳, שאלה 1',t:'45',p:`<p>כתוב פונקציה בשם <code>merge</code> שתפקידה למזג שני מערכים של מספרים שלמים, הממוינים בסדר לא יורד, למערך שלישי, כך שהשלישי יהיה ממוין בסדר <b>לא עולה</b>, על ידי שימוש במצביעים בלבד. אין להשתמש כלל באינדקס.</p><p>הפונקציה מקבלת: <code>n</code>, גודל שני המערכים הראשונים (זהה). <code>arr1</code> ו־<code>arr2</code>, מערכים ממוינים בגודל n. <code>arr3</code>, מערך ריק בגודל <bdi dir=ltr>2n</bdi>.</p><pre>arr1: 2 3 3 7      arr2: 4 5 7 10
@@ -4072,6 +4072,105 @@ FR.Q.push(...[
 ,['2','<code>mat[i]</code> הוא מערך חד־ממדי: השורה ה־i','לכן אפשר לשלוח <code>mat[i]</code> לפונקציה שמקבלת מערך רגיל.',1],['2','לפרמטר <code>int m[][4]</code> אפשר לשלוח מטריצה עם 5 עמודות','מספר העמודות חייב להיות בדיוק 4. מספר השורות חופשי.',0],['3','חיפוש לינארי עובד גם על מערך לא ממוין','הוא עובר על כל התאים. רק חיפוש בינארי דורש מיון.',1],['3','במערך ממוין של 1000 איברים, חיפוש בינארי בודק לכל היותר 10 תאים','בכל צעד נזרק חצי, ו־2 בחזקת 10 הוא 1024.',1],['4','בועות עם דגל עוצר אחרי מעבר אחד כשהמערך כבר ממוין','לא הייתה אף החלפה, והדגל נשאר כבוי.',1],['p','אם <code>m</code> הוא <code>int**</code>, אז <code>*m</code> הוא <code>int*</code>','<code>*m</code> הוא השורה הראשונה.',1],['p','בשחרור מטריצה דינמית משחררים קודם את מערך המצביעים','קודם כל שורה, ורק בסוף את מערך המצביעים.',0]
 ].map(([k,f,b,v],i)=>v===undefined?{id:'e'+(i+1),k,f,b}:{id:'e'+(i+1),k,f,v,b}));
 
+// ===== easy questions from the weekly Moodle quizzes of 5782, first thing in the practice step
+const WQ=[
+{id:'w1',T:['basics'],r:'בוחן 2',t:'איפה שומרים תו',p:"באיזה טיפוס של משתנה שומרים את התו <code>'6'</code>?",o:['char','int','float','bool'],i:0,s:"הגרשיים אומרים שזה תו, גם אם הוא נראה כמו מספר. המספר <code>6</code> בלי גרשיים היה <code>int</code>."},
+{id:'w2',T:['basics'],r:'בוחן 2',t:'שם חוקי למשתנה',p:'האם <code>me&you</code> הוא שם חוקי למשתנה?',o:['לא','כן'],i:0,s:'בשם מותר רק אותיות, ספרות וקו תחתון. הסימן <code>&</code> הוא אופרטור.'},
+{id:'w3',T:['cond'],r:'בוחן 3',t:'if בלי סוגריים',p:'הקלט הוא <code>10 10</code>. מה יהיה הפלט?',code:R`int x, y;
+cin >> x >> y;
+if (x >= y)
+    cout << "one ";
+cout << "ten";`,o:['one ten','one','ten','ten one','two ten'],i:0,s:'10 גדול או שווה ל־10, ולכן מודפס one. בלי סוגריים מסולסלים רק השורה הראשונה שייכת ל־<code>if</code>, ולכן ten מודפס תמיד.'},
+{id:'w4',T:['cond'],r:'בוחן 3',t:'if ו־else',p:'הקלט הוא <code>10 5</code>. מה יהיה הפלט?',code:R`int x, y;
+cin >> x >> y;
+if (x == y)
+    cout << "one ";
+else
+    cout << "two ";
+cout << "ten";`,o:['two ten','one ten','two','one two ten','one two','one'],i:0,s:'10 לא שווה ל־5, ולכן נכנסים ל־<code>else</code>. השורה האחרונה כבר לא שייכת ל־<code>else</code>.'},
+{id:'w5',T:['loops'],r:'בוחן 4',t:'לולאה בתוך לולאה',p:'איך קוראים ללולאה בתוך לולאה?',o:['לולאה מקוננת','תנאי (condition)','איטרציה (iteration)','גוף (body)','אתחול (initialization)'],i:0,s:'איטרציה היא סיבוב אחד של לולאה. גוף הוא השורות שחוזרות.'},
+{id:'w6',T:['loops'],r:'בוחן 4',t:'לולאה בלי פלט',p:'האם ייתכן שלא יהיה פלט?',code:R`for (int x = 0; x < 10; x++)
+    cout << x;`,o:['לא','כן'],i:0,s:'x מתחיל ב־0, וזה קטן מ־10, ולכן נכנסים ללולאה לפחות פעם אחת. מודפס 0123456789.'},
+{id:'w25',e:'0t',T:['loops'],r:'שאלה 3',t:'מי מדפיס את המשולש',p:'<p>איזו לולאה פנימית מדפיסה את הציור? מתחת לכל אחת יש <code>cout &lt;&lt; j &lt;&lt; " ";</code></p><pre>1 1 1 1 1\n2 2 2 2\n3 3 3\n4 4\n5</pre>',code:R`for (int j = 1; j <= 5; j++)
+{
+    // inner loop here
+    cout << endl;
+}`,o:['<code>for (int k = 5; k >= j; k--)</code>','<code>for (int k = 1; k <= 5; k++)</code>','<code>for (int k = 1; k <= j; k++)</code>','<code>for (int k = 5; k >= 5; k--)</code>'],i:0,s:'j הוא מספר השורה, ובשורה j מודפסים 6 פחות j מספרים. כש־j הוא 1, k יורד מ־5 עד 1, חמש פעמים. כש־j הוא 5, רק פעם אחת. לולאה מ־1 עד 5 מדפיסה חמישה מספרים בכל שורה, ולולאה מ־1 עד j מדפיסה את המשולש ההפוך.'},
+{id:'w7',T:['func'],r:'בוחן 5',t:'פונקציה עם הצהרה בלבד',p:'מה אפשר לומר על הקוד?',code:R`int calculate(int salary);
+
+int main()
+{
+    int tax = calculate(6000);
+    return 0;
+}`,o:['התוכנית תהיה תקינה רק אם כותבים גם את המימוש של calculate','שגיאת קומפילציה: אחרי הכותרת חייבים { ולא ;','שגיאת קומפילציה: הפרמטר נשלח בצורה לא נכונה','שגיאת קומפילציה: tax הוא int ולא float'],i:0,s:'השורה הראשונה היא הצהרה. היא מספיקה כדי להשתמש בפונקציה, אבל המימוש חייב להופיע במקום כלשהו.'},
+{id:'w8',T:['func'],r:'בוחן 5',t:'ערך ברירת מחדל',p:'מה אפשר לומר על המשתנה x?',code:R`void size(int length, int width = 1)
+{
+    int x = width;
+}
+int main()
+{
+    size(5);
+}`,o:['שווה ל־1','שווה ל־5','אין לו ערך, ויש שגיאה','1 או 5, תלוי במהדר'],i:0,s:'ה־5 הולך לפרמטר הראשון, length. ל־width לא נשלח כלום, ולכן הוא מקבל את ברירת המחדל 1.'},
+{id:'w9',T:['1'],r:'בוחן 6',t:'טווח האינדקסים',p:'במערך בגודל N, מהם האינדקסים החוקיים?',o:['0 עד N-1','1 עד N','1 עד N-1','0 עד N'],i:0,s:'מתחילים לספור מ־0. במערך של 5 תאים האינדקסים הם 0, 1, 2, 3, 4.'},
+{id:'w10',T:['1'],r:'בוחן 6',t:'מה האינדקס',p:'מהו האינדקס בשורה <code>numbers[3] = 7;</code>?',o:['3','7','numbers','אין כאן אינדקס'],i:0,s:'האינדקס הוא המספר שבסוגריים המרובעים. 7 הוא הערך, ו־numbers הוא שם המערך.'},
+{id:'w11',T:['2'],r:'בוחן 7',t:'הגדרה של מטריצה',p:'מה מגדירה השורה <code>int numbers[2][3];</code>?',o:['מטריצה של שלמים: 2 שורות, 3 עמודות','מטריצה של שלמים: 3 שורות, 2 עמודות','מטריצה של תווים: 2 שורות, 3 עמודות','מטריצה של תווים: 3 שורות, 2 עמודות','כל התשובות האחרות שגויות'],i:0,s:'קודם שורות, אחר כך עמודות. <code>int</code> אומר שבכל תא יש מספר שלם.'},
+{id:'w12',T:['2'],r:'בוחן 7',t:'תא שלא קיים',p:'המטריצה היא <code>int matrix[6][4];</code>. מה יהיה הפלט?',code:R`//        0   1   2   3
+//  0     1   7  13  19
+//  1     2   8  14  20
+//  2     3   9  15  21
+//  3     4  10  16  22
+//  4     5  11  17  23
+//  5     6  12  18  24
+cout << matrix[3][5];`,o:['אין פלט תקין, יש שגיאה בפקודה','18','23','17','24'],i:0,s:'העמודות הן 0 עד 3, ולכן אין עמודה 5. מי שענה 18 החליף בין השורה לעמודה: 18 נמצא ב־<code>matrix[5][2]</code>.<br>שים לב: המהדר לא תמיד עוצר כאן, ואז מודפס ערך של תא אחר.'},
+{id:'w13',T:['func'],r:'בוחן 8',t:'פרמטר הפניה',p:'מה אפשר לומר על x בזמן שהפונקציה רצה?',code:R`void steps(int& x)
+{
+}
+int main()
+{
+    int y = 4;
+    steps(y);
+    return 0;
+}`,o:['הוא הפניה, וערכו 4','הוא הפניה, ואין לו ערך','הוא מצביע, וערכו 4','הוא מצביע, ואין לו ערך','יש שגיאת קומפילציה'],i:0,s:'<code>int&</code> בפרמטר הוא הפניה: x הוא שם נוסף ל־y. מצביע נכתב עם <code>*</code>.'},
+{id:'w14',T:['func','5'],r:'בוחן 8',t:'הפניה במקום מצביע',p:'מה הפלט?',code:R`char letter = 'V';
+char& ptr = letter;
+ptr = 'W';
+cout << letter << " " << ptr;`,o:['W W','V W','V V','W V','אין פלט, שגיאת קומפילציה'],i:0,s:'למרות השם ptr, זו הפניה ולא מצביע. שני השמות הם אותו תא, ולכן השינוי נראה בשניהם.'},
+{id:'w15',T:['6'],r:'בוחן 9',t:'new עם כתובת',p:'בחר את המשפט הנכון.',code:R`float x;
+float* ptr = new &x;
+*ptr = 3.14;
+delete ptr;`,o:['לא יעבור קומפילציה','יעבור קומפילציה, וייפול בזמן ריצה','הקוד תקין'],i:0,s:'אחרי <code>new</code> כותבים טיפוס, למשל <code>new float</code>. הביטוי <code>&x</code> הוא כתובת. מי שרוצה להצביע על x כותב <code>float* ptr = &x;</code>, ואז אסור לעשות <code>delete</code>.'},
+{id:'w16',T:['6'],r:'בוחן 9',t:'הקצאה שנכשלה',p:'מה אפשר לומר על שתי השורות?',code:R`cin >> array_length;
+long* array = new long[array_length];`,o:['אם ההקצאה נכשלה, נזרקת חריגה bad_alloc','אם ההקצאה נכשלה, נוצר מערך בגודל 1','הפקודה הבאה חייבת להיות delete','הפקודה הבאה חייבת להיות delete[]'],i:0,s:'משחררים רק כשמסיימים להשתמש, לא מיד. ובקורס של השנה דורשים לכתוב אחרי <code>new</code> בדיקה של <code>nullptr</code>, אז במבחן כותבים אותה.'},
+{id:'w17',T:['7'],r:'בוחן 10',t:'מה נחשב מחרוזת',p:'מה אפשר לומר על שתי ההגדרות?',code:R`char first[] = { 'a', 'b', 'c', '\0' };
+char second[] = { 'a', 'b', 'c' };`,o:['רק first היא מחרוזת תקינה','רק second היא מחרוזת תקינה','שתיהן מחרוזות תקינות','אף אחת מהן לא מחרוזת תקינה'],i:0,s:"מחרוזת חייבת להסתיים ב־<code>'\\0'</code>. second הוא מערך רגיל של תווים. אם נדפיס אותו, <code>cout</code> לא ידע איפה לעצור."},
+{id:'w18',T:['7'],r:'בוחן 10',t:'strcat',p:'מה ידפיס הקוד?',code:R`char let1[9] = "uvw";
+char let2[9] = "xy";
+strcat(let1, let2);
+cout << let1 << let2;`,o:['uvwxyxy','uvwxy','xyxy','uvwuvw'],i:0,s:'<code>strcat</code> מדביקה את השנייה בסוף הראשונה, ולכן let1 הוא uvwxy. השנייה לא משתנה, ומודפסת שוב: xy.'},
+{id:'w19',T:['8'],r:'בוחן 11',t:'נראית רקורסיבית',p:'מה הפלט?',code:R`int func(int n)
+{
+    if (n > 10)
+        return 1;
+    else
+        return n + 1;
+}
+int main()
+{
+    int x = 20;
+    cout << func(x);
+    return 0;
+}`,o:['1','21','20','2','3'],i:0,s:'20 גדול מ־10, ולכן חוזר 1. הפונקציה בכלל לא רקורסיבית, כי היא לא קוראת לעצמה.'},
+{id:'w20',T:['8'],r:'בוחן 11',t:'פרמטרים ברקורסיה',p:'"אפשר לשלוח פרמטרים לפונקציה רקורסיבית." נכון?',o:['נכון','לא נכון'],i:0,s:'אפשר, וכמעט תמיד צריך: הפרמטר הוא מה שקטן בכל קריאה, עד תנאי העצירה.'},
+{id:'w21',T:['9'],r:'בוחן 12',t:'גישה לשדה במערך',p:'האם הפקודה האחרונה חוקית?',code:R`struct Chair
+{
+    int legs;
+    bool wheels;
+};
+Chair chair[5];
+chair[0].legs = 4;`,o:['כן','לא'],i:0,s:'<code>chair[0]</code> הוא מבנה אחד מתוך המערך, ולשדה שלו ניגשים בנקודה. מותר לקרוא למשתנה chair, כי c קטנה ו־C גדולה הן שמות שונים.'},
+{id:'w22',T:['9'],r:'בוחן 12',t:'מה אפשר לשים ב־struct',p:'מה המשפט הנכון ביותר על struct?',o:['אפשר לשמור בו יחד משתנים מסוגים שונים','אפשר לשמור בו הרבה ערכים, אבל כולם מאותו סוג','אפשר ליצור מערך של מבנים, אבל אסור לשים מערך כשדה','אפשר ליצור משתנה מסוג המבנה, אבל לא מצביע אליו'],i:0,s:'ערכים מאותו סוג בלבד זה מערך. ב־<code>struct</code> מותר גם שדה שהוא מערך, וגם מצביע אל מבנה.'},
+{id:'w23',T:['files'],r:'בוחן 13',t:'אחרי פתיחת קובץ',p:'מה נכון לכתוב מיד אחרי <code>ofstream file("fish.txt");</code>?',o:['if (!file)','int x = 5; file >> x;','file.close("fish.txt");','file.open("fish.txt");','file.close();'],i:0,s:'השורה כבר פתחה את הקובץ. עכשיו בודקים שהפתיחה הצליחה. <code>ofstream</code> כותב עם <code>&lt;&lt;</code>, ו־<code>close</code> לא מקבלת שם.'},
+{id:'w24',T:['files'],r:'בוחן 13',t:'כתיבה לקובץ',p:'באיזה טיפוס משתמשים כדי לכתוב לקובץ?',o:['ofstream','ifstream','cfile','file.h'],i:0,s:'האות הראשונה היא הרמז: o היא output, כלומר כתיבה. i היא input, כלומר קריאה.'}];
 // ===== questions from the decks
 const LQ=[
 {id:'e1a',T:['basics'],r:['E1',23],t:'שמות של משתנים',k:1,p:'איזה שם חוקי למשתנה?',o:['_num2','2num','num-2','num.2'],i:0,s:'שם מתחיל באות או בקו תחתון, ובהמשך אותיות, ספרות וקו תחתון בלבד.'},
@@ -5568,13 +5667,13 @@ el.oninput=e=>{s.d=e.target.value;save();const b=$('.solve',el);if(b)b.disabled=
 
 // ---- question lists: real exams and exam style ----
 const mix=(id,n)=>{let h=[...id].reduce((a,x)=>a*31+x.charCodeAt()|0,7);const r=[...Array(n).keys()];for(let i=n-1;i>0;i--){h=h*1103515245+12345|0;const j=(h>>>8)%(i+1);[r[i],r[j]]=[r[j],r[i]]}return r};
-XQ.forEach(q=>{q.x=1;if(q.o)q.ord=mix(q.id,q.o.length)});FR.B.forEach(q=>{q.x=1;q.style=1});LQ.forEach(q=>{q.x=1;q.lec=1;if(q.o)q.ord=mix(q.id,q.o.length)});
+XQ.forEach(q=>{q.x=1;if(q.o)q.ord=mix(q.id,q.o.length)});FR.B.forEach(q=>{q.x=1;q.style=1});LQ.forEach(q=>{q.x=1;q.lec=1;if(q.o)q.ord=mix(q.id,q.o.length)});WQ.forEach(q=>{q.x=1;q.warm=1;q.e=q.e||'2w';q.ord=mix(q.id,q.o.length)});
 FR.X.forEach(x=>{x.mins=150;x.pick=5;x.each=6;x.mc.forEach((m,k)=>m.ord=mix('mock'+x.id+k,m.o.length))});
 // whole real exams against the clock: exam, minutes, points of the writing questions, how many of the closed ones count, points for each. taken from the front page of each exam
 const REAL=[['6a',150,[20,20,30],5,6],['6b',150,[20,20,30],5,6],['5a',180,[15,15,15,25],6,5],['5b',180,[15,15,15,25],6,5],['4a',180,[15,15,15,25],6,5],['3b',180,[15,15,15,25],6,5]].map(([e,mins,pts,pick,each])=>{const L=XQ.filter(q=>q.e===e),op=[];for(const q of L.filter(q=>q.sol)){const n=op.length;if(n===pts.length){const o=op[n-1];o.q+=q.p;o.sol+='\n\n'+q.sol;if(q.s)o.notes+='<br>'+q.s}else op.push({n:n+1,part:n<pts.length-1?'א׳':'ב׳',pts:pts[n],q:q.p,sol:q.sol,notes:q.s||''})}return{id:e,t:EX[e][0]+', '+EX[e][1],mins,pick,each,open:op,mc:L.filter(q=>q.o)}}),AX=[...FR.X,...[...REAL].reverse()],xn=x=>x.t||'מבחן דמה '+x.id;
 // where a question comes from: a real exam, a lecture slide, or written in exam style
 const from=q=>q.lec?`${F[q.r[0]][0].split(',')[0]}, שקף ${q.r[1]}`:q.style?'בסגנון מבחן':EX[q.e][0]+', '+EX[q.e][1];
-const ALLQ=[...XQ,...LQ,...FR.B],isWrong=s=>!!s&&(s.w||s.n>0||s.end&&!s.ok);
+const ALLQ=[...XQ,...LQ,...FR.B,...WQ],isWrong=s=>!!s&&(s.w||s.n>0||s.end&&!s.ok);
 const bd=t=>t.replace(/[\w*&(+\-'\\][\x20-\x7e]*/g,m=>{const k=m.replace(/[ :,]+$/,'');return`<bdi dir="ltr">${esc(k)}</bdi>`+m.slice(k.length)});
 const status=q=>{const s=S['x'+q.id];return!s?'':s.ok?'נפתר':s.end||s.w?'לחזור לזה':''};
 function written(el,id,q,after){let s=Q(id),open='';const H=HELP[q.id];
@@ -5590,7 +5689,7 @@ open='';if(b.matches('.solve'))s.end=1;else if(b.matches('.yes')){s.ok=1;did()}e
 function qlist(el,L,note='',lab=from){const mc=L.filter(q=>!q.sol),wr=L.filter(q=>q.sol);let kind=0;
 const sum=()=>{const n=L.filter(q=>status(q)==='נפתר').length;$('.xs1',el).textContent=n?`פתרת ${n} מתוך ${L.length}.`:''};
 function list(){const A=[L,mc,wr][kind];
-el.innerHTML=`${mc.length&&wr.length?`<div class="modes">${[['הכול',L],['אמריקאיות',mc],['כתיבת קוד',wr]].map(([t,a],i)=>`<button data-k="${i}" aria-pressed="${i===kind}">${t} (${a.length})</button>`).join('')}</div>`:''}<p class="tag">${note} <b class="xs1"></b></p>${A.map(q=>`<details class="ex" data-id="${q.id}"><summary><b>${lab(q)}</b><span>${q.style?q.T.map(kname).join(', '):bd(q.lec?q.t:XT[q.id])}</span><span class="st2"></span></summary><div></div></details>`).join('')}`;
+el.innerHTML=`${mc.length&&wr.length?`<div class="modes">${[['הכול',L],['אמריקאיות',mc],['כתיבת קוד',wr]].map(([t,a],i)=>`<button data-k="${i}" aria-pressed="${i===kind}">${t} (${a.length})</button>`).join('')}</div>`:''}<p class="tag">${note} <b class="xs1"></b></p>${A.map(q=>`<details class="ex" data-id="${q.id}"><summary><b>${lab(q)}</b><span>${q.style?q.T.map(kname).join(', '):bd(q.lec||q.warm?q.t:XT[q.id])}</span><span class="st2"></span></summary><div></div></details>`).join('')}`;
 $$('.ex',el).forEach(d=>{const q=ALLQ.find(x=>x.id===d.dataset.id),st=()=>{const t=status(q),e=$('.st2',d);e.innerHTML=t?`<span role="img" aria-label="${t}">${ic(t==='נפתר'?'check':'redo')}</span>`:(q.open?'הסבר במילים':q.sol?'כתיבת קוד':q.a?'מה יודפס':'אמריקאית');e.className='st2'+(t==='נפתר'?' good':t?' err':'')};st();
 d.ontoggle=()=>{const h=d.lastElementChild;if(d.open&&S.$last&&S.$last[1]==='x'&&d.closest('#q1,#q2,#q3,#q4')){S.$last[2]=q.id;save()}if(!d.open||h.firstChild)return;const e=q.style?0:q.lec?[D+F[q.r[0]][1],F[q.r[0]][0],'שקף '+q.r[1]]:[D+EX[q.e][2],from(q),q.r];h.innerHTML=(e?`<p class="tag">${e[0]===D?e[1]:`<a href="${e[0]}/view">${e[1]}</a>`}, ${e[2]}.${q.k?' שונה מעט מהמקור.':''}</p>`:'')+'<div></div>';(q.sol?written:quiz)(h.lastElementChild,'x'+q.id,q,()=>{st();sum()})}});sum()}
 el.onclick=e=>{const b=e.target.closest('button');if(b&&b.dataset.k){kind=+b.dataset.k;list()}};list()}
@@ -5643,7 +5742,7 @@ ${acc('איך נראה המבחן',`<p>לפי תשפ״ו, מועד א׳: 150 ד�
 <div data-h="green">${acc('שלושה כללים למבחן',`<ul><li><b>"במצביעים בלבד"</b> פירושו בלי אינדקס בכלל. גם <code>*(arr + i)</code> אסור. מקדמים את המצביע.</li><li><b>הקצאה דינמית:</b> אחרי <code>new</code> בודקים שהמצביע אינו <code>nullptr</code>, ולפני <code>delete</code> בודקים שיש מה לשחרר.</li><li><b>חיפוש בינארי בנספח</b> יכול להחזיר אינדקס או <code>bool</code>. קוראים את הכותרת לפני שמשתמשים.</li></ul><p class="tag">לפי מצגות 7 ו־9 של אפרת עמר.</p>`)}</div>
 <div data-h="red">${acc('מה סומן כלא למבחן',`<ul>${NOTEX.map(x=>`<li>${x[0]}<br><span class="tag">${x[1]}</span></li>`).join('')}</ul><p class="tag">לפי המצגות של אפרת עמר, שעודכנו ב־15.12.2026. אם המרצה שלך אמר אחרת, הולכים לפיו.</p>`)}</div>
 ${acc('מה מכסה כל מעבדה ומטלה',`<table><thead><tr><th>קובץ</th><th>פרקים</th><th>נושאים</th></tr></thead><tbody>${COV.map(([f,k,t])=>`<tr><td style="white-space:nowrap"><a href="${D+F[f][1]}/view">${F[f][0].replace(' (באנגלית)','')}</a></td><td style="white-space:nowrap">${[...k].map(x=>`<a href="#${hash(CX(x))}" title="${kname(x)}">${CX(x)+1}</a>`).join(', ')}</td><td>${t}</td></tr>`).join('')}</tbody></table>
-<p>בדף יש ${XQ.length} שאלות אמיתיות: ממבחנים ומבחני אמצע מתשע״ו עד תשפ״ו, ועוד כמה שצוטטו במצגות מתשע״ג עד תשע״ו. בנוסף יש ${LQ.length} שאלות מהמצגות של אפרת עמר. התוכן עודכן ב־26.12.2026.</p>`)}</div></section>`}
+<p>בדף יש ${XQ.length} שאלות אמיתיות: ממבחנים ומבחני אמצע מתשע״ו עד תשפ״ו, ועוד כמה שצוטטו במצגות מתשע״ג עד תשע״ו. בנוסף יש ${LQ.length} שאלות מהמצגות של אפרת עמר, ו־${WQ.length} שאלות חימום מבוחנים של תש״פ ותשפ״ב. התוכן עודכן ב־26.12.2026.</p>`)}</div></section>`}
 
 // ---- chapter ----
 const ST=[['l','שיעור','book','blue'],['r','הרצה','play','teal'],['m','מלכודות','warn','red'],['t','תרגול','pen','purple'],['x','ממבחנים','paper','orange']];
@@ -5672,12 +5771,12 @@ setAll('[data-z]',b=>b.onclick=()=>setZoom(+b.dataset.z));$('[data-fx]').onclick
 if(key==='l'){$('#rt').innerHTML=`${ic('timer')} ${mins(B)} דק׳`;$('#rt').title='זמן קריאה משוער, כולל תבניות הקוד';secs($('.les',B));const tf=FR.Q.filter(q=>q.k===ch.k&&q.v!==undefined);if(tf.length>1)deck($('#qc'),tf,3)}
 if(key==='r'){B.innerHTML=`<section class="band demo"><div><h2>${ch.demo.t}</h2><div id="tr"></div>${ch.lab?'<div id="lab"></div>':''}</div></section>`;tracerUI($('#tr'),ch.demo);if(ch.lab)lab($('#lab'))}
 if(key==='m'){const T=FR.T.filter(t=>t.k===ch.k);B.innerHTML=`<section class="band"><div>${ch.bad?`<div class="bg"><h3>הטעות הכי נפוצה</h3><div class="no">${pre(ch.bad.code)}</div><div><p>${rich(ch.bad.txt)}</p></div></div>`:''}${T.map(trap).join('')}${fr.traps.length?`<div class="keys wr"><h4>${ic('warn')}עוד לשים לב</h4><ul>${fr.traps.map(t=>`<li>${rich(t)}</li>`).join('')}</ul></div>`:''}</div></section>`}
-if(key==='t'){const cs=FR.Q.filter(q=>q.k===ch.k),tk=FR.C.filter(t=>t.k===ch.k);
-B.innerHTML=`<section class="band"><div><h2>שאלת בדיקה</h2><p class="tag">אחרי שעונים עליה הפרק מסומן כהושלם.</p><div id="q"></div></div></section>
+if(key==='t'){const cs=FR.Q.filter(q=>q.k===ch.k),tk=FR.C.filter(t=>t.k===ch.k),wq=WQ.filter(q=>q.T[0]===ch.k);
+B.innerHTML=`${wq.length?`<section class="band"><div><h2>חימום (${wq.length})</h2><div id="qw"></div></div></section>`:''}<section class="band"><div><h2>שאלת בדיקה</h2><p class="tag">אחרי שעונים עליה הפרק מסומן כהושלם.</p><div id="q"></div></div></section>
 ${fr.ex.length?`<section class="band demo"><div><h2>תרגילים</h2><p>פותרים לבד, ורק אז פותחים את הפתרון.</p>${fr.ex.map((e,j)=>`<div class="ex"><div style="border:0"><p><b>${j+1}.</b> ${rich(e.q)}</p>${e.code?pre(e.code):''}<details><summary style="cursor:pointer;font-weight:700;min-height:36px">פתרון והסבר</summary><div class="sol">${rich(e.a)}</div></details></div></div>`).join('')}</div></section>`:''}
 ${HX.has(String(ch.k))?'<section class="band"><div id="hwp"></div></section>':''}
 ${tk.length?`<section class="band demo"><div><h2>לכתוב קוד ולבדוק אותו</h2>${taskList(tk)}</div></section>`:''}
-<section class="band demo"><div><h2>כרטיסיות</h2><div id="dk"></div></div></section>`;quiz($('#q'),'c'+ch.k,ch.q,nx);if($('#hwp'))HX.part($('#hwp'),String(ch.k));deck($('#dk'),cs)}
+<section class="band demo"><div><h2>כרטיסיות</h2><div id="dk"></div></div></section>`;if(wq.length)qlist($('#qw'),wq,'שאלות קצרות וקלות. טוב להתחיל מהן.',q=>EX[q.e][0]+', '+q.r);quiz($('#q'),'c'+ch.k,ch.q,nx);if($('#hwp'))HX.part($('#hwp'),String(ch.k));deck($('#dk'),cs)}
 if(key==='x'){const R1=xq(ch.k),R4=oq(ch.k),R2=sq(ch.k),R3=LQ.filter(q=>q.T.includes(ch.k));B.innerHTML=`<section class="band"><div><h2>ממבחנים אמיתיים (${R1.length})</h2><div id="q1"></div></div></section>${R4.length?`<section class="band" style="padding-top:0"><div><h2>עוד תרגול, ממבחני תשע״ו עד תשע״ט (${R4.length})</h2><div id="q4"></div></div></section>`:''}${R3.length?`<section class="band demo"><div><h2>מהמצגות (${R3.length})</h2><div id="q3"></div></div></section>`:''}${R2.length?`<section class="band"><div><h2>בסגנון מבחן (${R2.length})</h2><div id="q2"></div></div></section>`:''}`;
 qlist($('#q1'),R1,'נוסח השאלות הארוכות מקוצר, וסדר התשובות עורבב. התשובות נבדקו בהרצה ולא מול פתרון רשמי.');if(R4.length)qlist($('#q4'),R4,'המבנה של המבחן היה אז אחר, אבל הנושאים אותם נושאים. לא נספר באחוזים.');if(R3.length)qlist($('#q3'),R3,'שאלות ודוגמאות מהמצגות של אפרת עמר. התשובות נבדקו בהרצה.');if(R2.length)qlist($('#q2'),R2,'שאלות תרגול שנכתבו באותו סגנון. הן לא הופיעו במבחן.')}
 nx();if(back&&last()){const L=last(),d=L[2]&&key==='x'&&$(`.ex[data-id="${L[2]}"]`);if(d){d.open=true;setTimeout(()=>d.scrollIntoView(),60)}else if(S.$y>.02)setTimeout(()=>scrollTo(0,S.$y*document.documentElement.scrollHeight),60)}}
@@ -5697,7 +5796,7 @@ function sub(t,p,html){app.innerHTML=`<header class="band blue" style="padding-b
 const LABS=[['3','תנאים, switch ו־enum','1W__Pi0TULpI5s5_1wkY7Zo3la1OHQ8Z-','מה הפלט של if עם ++ ועם =, ומדרגות מס עם switch בלי break. מי שכותב תנאי מקוצר בתוך cout, לעטוף אותו בסוגריים.'],['4','לולאות ומספרים אקראיים','1NlfB14XTmgyfbTdfbwYTBelgY2gOThb3','סכום של סדרה בלי pow, משולש של מספרים, וסכום ספרות.'],['5','פונקציות','18ZbcLJ-UPUw0F6MNolkqZS_eYIdDgo2y','שלוש שאלות פלט: העברה לפי ערך, לפי הפניה וערכי ברירת מחדל. ומשולש פסקל.'],['6','מערכים','1PWNx7dOJcPzN-8MyD2kn00s-8rmYlV3x','היפוך מערך, איבר שהוא סכום של שניים אחרים, והזזה מעגלית.'],['7','מערך דו מימדי, מיון ומיזוג','1X95GeR2tKPnADClMpzkQoyWtKDqx3Jq-','ריבוע לטיני, מיון של כל רבע, ושכיחות של אותיות.'],['8','מצביעים','1bFDZ3UUEzwX5RIPspJVDHZ8uuHn8qBnL','שאלה 4 היא הכי חשובה: מערך של מצביעים, ומה כל שורה מדפיסה. ועוד ארבעת הסוגים של const.'],['9','הקצאה דינמית','1F7RjoDLawhTuHUUOpmrN30j-HH4QQjpH','מערך משולש, הוספת תא בסוף, ושאלת המסעדה.'],['9 וחצי','מסעדה','1ap0zqmia2HrMGrrDIdLwGb9ok-M9m-c0','אותה שאלה בדרך אחרת. ככה נראית שאלה ארוכה: הרבה פונקציות קטנות.'],['10','מחרוזות','1XsGQpFjjBTyuo0gYHJTfl6sZgtSjZ-td','לממש את strchr, לספור מילים, ולהפריד משפט למערך של מילים.']];
 const EASY=[['לולאות','1GUmh-YdsoL98XKYqzMO2PNM2OBR9rNP1','9 תרגילים: מהדפסה של 1 עד 10 ועד מספר הפוך, פלינדרום ועצרת'],['מערכים','1NtZTK6sfPv-25X19NeQHAZxZhxogmOCr','9 פונקציות קצרות: חיפוש, מקסימום, האם ממוין, כפילויות וספירה'],['מחרוזות','1dYi2TY7mBFIW5-QGnub9IJr9-gIEMdP1','לכתוב לבד את strlen, strcmp, strcat ו־strcpy, ואז למיין מילים'],['מחרוזות עם מצביעים','1D8SP7YNBfA7Rq88488GmHuePW0tHeVEF','אותן פונקציות בלי סוגריים מרובעים, עם תפריט ודוגמת הרצה'],['הקצאה דינמית','12H_LYSLz9YjclYkzaJeVcmvEmJ-XSof4','שלוש שאלות: מערך של השליליים, בלי כפילויות, והפרש סימטרי']];
 function labs(){sub('המעבדות של השנה','קודם פותרים לבד, ורק אז פותחים את מה שכתבו בכיתה. חלק מהקוד שם לא גמור, אז מריצים ובודקים.',`<ul class="list">${LABS.map(([n,t,id,d])=>`<li><a href="https://drive.google.com/file/d/${id}/view" target="_blank" rel="noopener"><b>מעבדה ${n}: ${t}</b><span>${d}</span></a></li>`).join('')}</ul><p class="tag">הקבצים של אמונה פרוכטמן, מהמודל.</p><h2 style="margin-top:28px">תרגילים קלים, למי שרק מתחיל</h2><p>אין להם פתרון בקובץ. כותבים, מריצים, ובודקים על הדוגמה שכתובה שם.</p><ul class="list">${EASY.map(([t,id,d])=>`<li><a href="https://drive.google.com/file/d/${id}/view" target="_blank" rel="noopener"><b>${t}</b><span>${d}</span></a></li>`).join('')}</ul><p class="tag">הדפים של דבורה בלנסי, מהמודל.</p>`)}
-function drill(){const pool=ALLQ.filter(q=>q.o&&!over('x'+q.id)&&!q.T.every(k=>k==='files')).sort(()=>Math.random()-.5).slice(0,10);let i=0,g=0;sub('10 שאלות אקראיות','');const b=$('#sb');
+function drill(){const pool=ALLQ.filter(q=>q.o&&!q.warm&&!over('x'+q.id)&&!q.T.every(k=>k==='files')).sort(()=>Math.random()-.5).slice(0,10);let i=0,g=0;sub('10 שאלות אקראיות','');const b=$('#sb');
 const step=()=>{if(!pool.length||i>=pool.length){b.innerHTML=pool.length?`<p><b>סיימת: ${g} מתוך ${pool.length} בניסיון הראשון.</b></p><p class="row"><button class="main ag">עוד 10</button>${go('wrong','השאלות שטעיתי בהן')}</p>`:'<p>פתרת כבר את כל השאלות האמריקאיות.</p>';const a=$('.ag',b);if(a)a.onclick=drill;return}
 const q=pool[i];b.innerHTML=`<div class="pg"><i style="width:${10*i}%"></i></div><p class="tag">שאלה ${i+1} מתוך ${pool.length}. ${from(q)}. ${q.T.map(kname).join(', ')}.</p><div class="qq"></div><p><button class="main nq">הבא${ic('next')}</button></p>`;const n=$('.nq',b);n.hidden=!over('x'+q.id);quiz($('.qq',b),'x'+q.id,q,()=>{n.hidden=!over('x'+q.id)});n.onclick=()=>{const s=S['x'+q.id];if(s.ok&&!s.n)g++;i++;step();scrollTo(0,0)}};step()}
 // one exam at a time: byexam = the list, byexam-9a = the questions of one exam
