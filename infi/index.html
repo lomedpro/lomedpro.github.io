@@ -134,6 +134,12 @@ b.c-blue,b.c-teal,b.c-green,b.c-purple,b.c-pink,b.c-red,b.c-orange,b.c-yellow{co
 .run{background:var(--sf)!important;border-style:dashed!important}.run mark{background:var(--yellow-t);color:inherit;border-radius:4px;padding:0 5px}
 h3[id^=sec]{scroll-margin-top:130px}
 
+.nxl{display:block;height:.4em}
+.lgb{margin:8px 0;min-height:42px}
+.lg{border-top:1px solid var(--line,#0002);margin-top:8px;padding-top:10px}
+.lg p{margin:0 0 7px}
+.lg details{margin-top:12px}
+
 /* אינפי 1: a maths notebook. squared paper and an orange punched strip (#fa7a17, from Meir's picture).
    the full orange is only for the strip, the main button, the open tab and progress. text uses a darker orange. */
 :root{--brand:#fa7a17;--on:#2a1503;--grid:light-dark(#e1f1fa,#222a2f);
@@ -3347,6 +3353,453 @@ HWL.t5='eyI1IjoiKirXkC4qKiDXlteV15LXmdeqLCAkZuKJpTAkLiAkZic9XFxmcmFjezJ4fXt4XjIr
 HWL.t6='eyIxICg0KSI6IiRcXGRpc3BsYXlzdHlsZSBcXGludFxcbGVmdCh4LTYrXFxmcmFjezEyfXgtXFxmcmFjOHt4XjJ9XFxyaWdodClkeD1cXGZyYWN7eF4yfTItNngrMTJcXGxufHh8K1xcZnJhYzh4K0MkIiwiMSAoNikiOiIkXFxkaXNwbGF5c3R5bGUgXFxpbnRcXGxlZnQoeF57NS82fSsyeF57MS8zfVxccmlnaHQpZHg9XFxmcmFjNnsxMX14XnsxMS82fStcXGZyYWMzMnheezQvM30rQyQiLCIxICg1KSI6IiRcXGRpc3BsYXlzdHlsZSBcXGludFxcbGVmdCgxLVxcZnJhYzF7eF4yKzF9XFxyaWdodClkeD14LVxcYXJjdGFuIHgrQyQiLCIxICgxMCkiOiIkXFxkaXNwbGF5c3R5bGUgXFx0YW4geC14K0MkIiwiMSAoOCkiOiIkXFxkaXNwbGF5c3R5bGUgXFxpbnRcXGZyYWN7MStcXGNvcyB4fTJkeD1cXGZyYWN7eCtcXHNpbiB4fTIrQyQiLCIxICgxMikiOiIkXFxkaXNwbGF5c3R5bGUgXFxpbnRcXGxlZnQoXFxmcmFjMXtcXHNpbl4yeH0tXFxmcmFjMXtcXGNvc14yeH1cXHJpZ2h0KWR4PS1cXGNvdCB4LVxcdGFuIHgrQyQiLCIxICgxNCkiOiIkXFxkaXNwbGF5c3R5bGUgXFxhcmNzaW4geCtDJCIsIjEgKDE3KSI6IiRcXGRpc3BsYXlzdHlsZSBcXGludFxcZnJhY3tkeH17Mlxcc3FydHs0LXheMn19PVxcZnJhYzEyXFxhcmNzaW5cXGZyYWMgeDIrQyQiLCIyICgzKSI6IiRcXGRpc3BsYXlzdHlsZSBcXGZyYWMzMlxcbG58MngrMXwtXFxmcmFje3heMit4fTMrQyQiLCIyICg2KSI6IiRcXGRpc3BsYXlzdHlsZSBcXGludFxcbGVmdChcXGZyYWMxe1xcY29zXjIyeH0tMVxccmlnaHQpZHg9XFxmcmFjMTJcXHRhbjJ4LXgrQyQiLCIyICgyOCkiOiIkXFxkaXNwbGF5c3R5bGUgXFxpbnRcXGxlZnQoMS1cXGNvczZ4K1xcZnJhYzUyK1xcZnJhYzUyXFxjb3M4eFxccmlnaHQpZHg9XFxmcmFjNzJ4LVxcZnJhYzE2XFxzaW42eCtcXGZyYWM1ezE2fVxcc2luOHgrQyQiLCIyICgzNCkiOiIkdD1cXGxuIHgkLCAkZHQ9XFxmcmFje2R4fXgkOiAkXFxpbnRcXHRhbiB0XFwsZHQ9LVxcbG58XFxjb3MgdHw9LVxcbG58XFxjb3MoXFxsbiB4KXwrQyQiLCIyICgxMCkiOiIkZHQ9LTh4XFwsZHgkOiAkLVxcZnJhYzE4XFxpbnQgdF57LTEvMn1kdD0tXFxmcmFjMTRcXHNxcnR7MTYtNHheMn0rQyQiLCIyICgxMykiOiIkZHQ9MnhcXCxkeCQ6ICQyXFxpbnQgdF57LTEvM31kdD0yXFxjZG90XFxmcmFjMzJ0XnsyLzN9PTNcXHNxcnRbM117eyh4XjIrNyl9XjJ9K0MkIiwiMiAoMjApIjoiJGR0PVxcZnJhY3tkeH17Mlxcc3FydCB4fSQ6ICQyXFxpbnRcXHNpbiB0XFwsZHQ9LTJcXGNvc1xcc3FydCB4K0MkIiwiMiAoOCkiOiIkXFxkaXNwbGF5c3R5bGUgXFxpbnRcXGxlZnQoMS1cXGZyYWM5e3heMis5fVxccmlnaHQpZHg9eC0zXFxhcmN0YW5cXGZyYWMgeDMrQyQiLCIyICgzMCkiOiIkXFxkaXNwbGF5c3R5bGUgXFxmcmFjMTJcXGludChcXGNvczN4LVxcY29zN3gpZHg9XFxmcmFjMTZcXHNpbjN4LVxcZnJhYzF7MTR9XFxzaW43eCtDJCIsIjIgKDMyKSI6IiRcXGRpc3BsYXlzdHlsZSAtXFxpbnQgdF57LTd9ZHQ9XFxmcmFje3Reey02fX02PVxcZnJhYzF7NlxcY29zXjZ4fStDJCIsIjIgKDM3KSI6IiRcXGludCgxLVxcc2luXjJ4KVxcY29zIHhcXCxkeCQsICR0PVxcc2luIHgkOiAkXFxpbnQoMS10XjIpZHQ9XFxzaW4geC1cXGZyYWN7XFxzaW5eM3h9MytDJCIsIjIgKDM2KSI6IiRcXGludCgxLVxcY29zXjJ4KVxcY29zXjJ4XFxzaW4geFxcLGR4JCwgJHQ9XFxjb3MgeCQ6ICQtXFxpbnQodF4yLXReNClkdD0tXFxmcmFje1xcY29zXjN4fTMrXFxmcmFje1xcY29zXjV4fTUrQyQiLCIyICgyNikiOiIkXFxkaXNwbGF5c3R5bGUgXFxpbnRcXGZyYWN7MnRcXCxkdH17dF4yKzN0fT0yXFxpbnRcXGZyYWN7ZHR9e3QrM309MlxcbG4oXFxzcXJ0IHgrMykrQyQiLCIzICgxMCkiOiIkXFxkaXNwbGF5c3R5bGUgXFxmcmFjIHgyXFxjb3NoMngtXFxmcmFjMTJcXGludFxcY29zaDJ4XFwsZHg9XFxmcmFjIHgyXFxjb3NoMngtXFxmcmFjMTRcXHNpbmgyeCtDJCIsIjMgKDIpIjoiJFxcZGlzcGxheXN0eWxlIFxcZnJhY3t4XjJ9M1xcc2luM3gtXFxmcmFjMjNcXGludCB4XFxzaW4zeFxcLGR4JFxuJFxcZGlzcGxheXN0eWxlIFxcaW50IHhcXHNpbjN4XFwsZHg9LVxcZnJhYyB4M1xcY29zM3grXFxmcmFjMTlcXHNpbjN4JFxuKirXlNeq16nXldeR15Q6KiogJFxcZnJhY3t4XjJ9M1xcc2luM3grXFxmcmFjezJ4fTlcXGNvczN4LVxcZnJhYzJ7Mjd9XFxzaW4zeCtDJCIsIjMgKDgpIjoiJFxcZGlzcGxheXN0eWxlIHhcXHRhbiB4LVxcaW50XFx0YW4geFxcLGR4PXhcXHRhbiB4K1xcbG58XFxjb3MgeHwrQyQiLCIzICg1KSI6IiRcXGRpc3BsYXlzdHlsZSBcXGZyYWN7eF4zfTNcXGxuIHgtXFxpbnRcXGZyYWN7eF4zfTNcXGNkb3RcXGZyYWMxeGR4PVxcZnJhY3t4XjN9M1xcbG4geC1cXGZyYWN7eF4zfTkrQyQiLCIzICgxNSkiOiIkXFxkaXNwbGF5c3R5bGUgeFxcbG5eMngtMlxcaW50XFxsbiB4XFwsZHg9eFxcbG5eMngtMnhcXGxuIHgrMngrQyQiLCIzICgxMSkiOiIkXFxkaXNwbGF5c3R5bGUgeFxcYXJjdGFuIHgtXFxpbnRcXGZyYWMgeHsxK3heMn1keD14XFxhcmN0YW4geC1cXGZyYWMxMlxcbG57KDEreF4yKX0rQyQiLCIzICgxMikiOiIkXFxkaXNwbGF5c3R5bGUgXFxmcmFje3heMn0yXFxhcmN0YW4geC1cXGZyYWMxMlxcaW50XFxmcmFje3heMn17MSt4XjJ9ZHg9XFxmcmFje3heMn0yXFxhcmN0YW4geC1cXGZyYWMxMih4LVxcYXJjdGFuIHgpJFxuKirXlNeq16nXldeR15Q6KiogJFxcZnJhY3t4XjIrMX0yXFxhcmN0YW4geC1cXGZyYWMgeDIrQyQiLCIzICgxOSkiOiIkXFxkaXNwbGF5c3R5bGUgST1cXGZyYWMxM2VeezN4fVxcY29zNHgrXFxmcmFjNDNcXGludCBlXnszeH1cXHNpbjR4XFwsZHgkXG4kXFxkaXNwbGF5c3R5bGUgPVxcZnJhYzEzZV57M3h9XFxjb3M0eCtcXGZyYWM0OWVeezN4fVxcc2luNHgtXFxmcmFjezE2fTlJJFxuJFxcZnJhY3syNX05ST1cXGxkb3RzJCwg15XXnNeb158gJEk9XFxmcmFje2VeezN4fSgzXFxjb3M0eCs0XFxzaW40eCl9ezI1fStDJCIsIjMgKDIxKSI6IiRcXGRpc3BsYXlzdHlsZSBJPXhcXGNvcyhcXGxuIHgpK1xcaW50XFxzaW4oXFxsbiB4KWR4PXhcXGNvcyhcXGxuIHgpK3hcXHNpbihcXGxuIHgpLUkkXG4kXFxkaXNwbGF5c3R5bGUgST1cXGZyYWMgeDIoXFxjb3MoXFxsbiB4KStcXHNpbihcXGxuIHgpKStDJCIsIjMgKDE3KSI6IiRkeD0ydFxcLGR0JDogJDJcXGludCB0ZV50ZHQ9MnsodC0xKX1lXnQ9MihcXHNxcnQgeC0xKWVee1xcc3FydCB4fStDJCIsIjQgKDIpIjoiJFxcZnJhY3stNH17LTJ9PTIkLCAkXFxmcmFjey0zfXszfT0tMSQsICRcXGZyYWN7MTh9Nj0zJFxuJFxcZGlzcGxheXN0eWxlIFxcaW50XFxsZWZ0KFxcZnJhYzJ4LVxcZnJhYzF7eC0xfStcXGZyYWMze3grMn1cXHJpZ2h0KWR4PTJcXGxufHh8LVxcbG58eC0xfCszXFxsbnx4KzJ8K0MkIiwiNCAoMykiOiIkeD0wJDogJC1cXGZyYWMxNSQuICR4PTUkOiAkXFxmcmFjezU1fXs1MH09XFxmcmFjezExfXsxMH0kLiAkeD0tNSQ6ICRcXGZyYWM1ezUwfT1cXGZyYWMxezEwfSQuXG4kXFxkaXNwbGF5c3R5bGUgLVxcZnJhYzE1XFxsbnx4fCtcXGZyYWN7MTF9ezEwfVxcbG58eC01fCtcXGZyYWMxezEwfVxcbG58eCs1fCtDJCIsIjQgKDEzKSI6IiR4PTEkOiAkQT1cXGZyYWN7LTN9ezM2fT0tXFxmcmFjMXsxMn0kLiAkeD0tNSQ6ICRDPVxcZnJhY3syMX17LTZ9PS1cXGZyYWM3MiQuINee16fXk9edICR4XjIkOiAkQStCPTEkLCAkQj1cXGZyYWN7MTN9ezEyfSQuXG4kXFxkaXNwbGF5c3R5bGUgLVxcZnJhYzF7MTJ9XFxsbnx4LTF8K1xcZnJhY3sxM317MTJ9XFxsbnx4KzV8K1xcZnJhYzd7MnsoeCs1KX19K0MkIiwiNCAoNSkiOiIkXFxkaXNwbGF5c3R5bGUgXFxmcmFjMzJcXGxueyh4XjIrMngrNSl9LTdcXGludFxcZnJhY3tkeH17eyh4KzEpfV4yKzR9JFxuJFxcZGlzcGxheXN0eWxlID1cXGZyYWMzMlxcbG57KHheMisyeCs1KX0tXFxmcmFjNzJcXGFyY3RhblxcZnJhY3t4KzF9MitDJCIsIjQgKDE4KSI6IiQxK1xcZnJhY3stOHgtMn17eF4yKzR4KzV9JCwg15XWviQtOHgtMj0tNHsoMngrNCl9KzE0JFxuJFxcZGlzcGxheXN0eWxlIHgtNFxcbG57KHheMis0eCs1KX0rMTRcXGFyY3RhbnsoeCsyKX0rQyQiLCI0ICgxNCkiOiLXnten15PXnSDXl9eV16TXqdeZOiAkQj0tMSQuINee16fXk9edICR4JDogJEE9MiQuICR4XjMkOiAkQStDPTUkLCAkQz0zJC4gJHheMiQ6ICRCK0Q9LTMkLCAkRD0tMiQuXG4kXFxkaXNwbGF5c3R5bGUgMlxcbG58eHwrXFxmcmFjMXgrXFxmcmFjMzJcXGxueyh4XjIrMSl9LTJcXGFyY3RhbiB4K0MkIiwiNCAoNykiOiIkQT1cXGZyYWN7LTN9Mz0tMSQsICRCPTEkLCAkQz0wJDogJFxcZnJhY3stMX17eCsxfStcXGZyYWMgeHt4XjIteCsxfSRcbiR4PVxcZnJhYzEyeygyeC0xKX0rXFxmcmFjMTIkLCDXlda+JHheMi14KzE9XFxsZWZ0KHgtXFxmcmFjMTJcXHJpZ2h0KV4yK1xcZnJhYzM0JFxuJFxcZGlzcGxheXN0eWxlIC1cXGxufHgrMXwrXFxmcmFjMTJcXGxueyh4XjIteCsxKX0rXFxmcmFjMXtcXHNxcnQzfVxcYXJjdGFuXFxmcmFjezJ4LTF9e1xcc3FydDN9K0MkIiwiNSAoMikiOiIkdD1cXHNpbiB4JDogJFxcaW50XFxmcmFjezJ0LTF9e3QodC0yKX1kdD1cXGludFxcbGVmdChcXGZyYWN7MS8yfXQrXFxmcmFjezMvMn17dC0yfVxccmlnaHQpZHQkXG4kXFxkaXNwbGF5c3R5bGUgXFxmcmFjMTJcXGxufFxcc2luIHh8K1xcZnJhYzMyXFxsbigyLVxcc2luIHgpK0MkIiwiNSAoNCkiOiIkXFxkaXNwbGF5c3R5bGUgM1xcaW50XFxmcmFje2R0fXtcXHNxcnR7MS10XjJ9fT0zXFxhcmNzaW4oZV54KStDJCIsIjUgKDYpIjoiJHQ9XFxsbiB4JDogJFxcaW50XFxmcmFjezMrMnR9e3sodC0zKX0odCszKX1kdD1cXGludFxcbGVmdChcXGZyYWN7My8yfXt0LTN9K1xcZnJhY3sxLzJ9e3QrM31cXHJpZ2h0KWR0JFxuJFxcZGlzcGxheXN0eWxlIFxcZnJhYzMyXFxsbnxcXGxuIHgtM3wrXFxmcmFjMTJcXGxufFxcbG4geCszfCtDJCJ9';
 HWL.t7='eyI5IjoiKirXkC4qKiDXm9ep1r4keCQg16LXldeR16gg16LXnCAkWzAsY10kLCDXktedICRjLXgkINei15XXkdeoINei15wgJFswLGNdJC4g15TXkteo16Mg15TXldeQINep15nXp9eV16Mg16nXnCDXkNeV16rXlSDXkteo16MsINeV15zXm9efINeS150g15TXldeQINeQ15nXoNeY15LXqNeR15nXnNeZLlxuKirXkS4qKiAkdD1jLXgkLCAkZHQ9LWR4JDogJFxcaW50X2NeMGYodCkoLWR0KT1cXGludF8wXmNmKHQpZHQkLlxuKirXki4qKiAkZih4KT1cXHNpbl5ueCQsICRjPVxcZnJhYyDPgDIkLCDXlda+JFxcc2luXFxsZWZ0KFxcZnJhYyDPgDIteFxccmlnaHQpPVxcY29zIHgkLlxuKirXky4qKiDXnNek15kg15IgKCRuPTIkKSDXqdeg15nXlNedINep15XXldeZ150g15zWviRJJC4gJDJJPVxcaW50XzBee8+ALzJ9KFxcc2luXjJ4K1xcY29zXjJ4KWR4PVxcZnJhYyDPgDIkLCDXldec15vXnyAkST1cXGZyYWMgz4A0JC4iLCIxMSI6Iioq15AuKiog15TXqNeQ16nXldefINeg16rXldefLiDXlNep16DXmSDXlNeV15Ag15DXldeq15Ug15LXqNejINeR16nXmden15XXoyDXodeR15nXkSDXkNee16bXoiDXlNen15jXoi5cbioq15EuKiogJHQ9YStiLXgkLCAkZHQ9LWR4JDogJFxcaW50X2JeYWYodCkoLWR0KT1cXGludF9hXmJmKHQpZHQkLlxuKirXki4qKiDXnNek15kg15EsICRJPVxcaW50XzBeMVxcZnJhY3tcXHNxcnR7MS14fX17XFxzcXJ0ezEteH0rXFxzcXJ0IHh9ZHgkLiDXnteX15HXqNeZ1506ICQyST1cXGludF8wXjExXFwsZHg9MSQsINeV15zXm9efICRJPVxcZnJhYzEyJC5cbioq15MuKiogJGErYi14PVxcZnJhYyDPgDIteCQg157Xl9ec15nXoyDXodeZ16DXldehINeV16fXldeh15nXoNeV16E6ICRJX3I9XFxpbnRfMF57z4AvMn1cXGZyYWN7XFxzaW5ecnh9e1xcc2luXnJ4K1xcY29zXnJ4fWR4JC4g157Xl9eR16jXmdedOiAkMklfcj1cXGZyYWMgz4AyJCwg15XXnNeb158gJElfcj1cXGZyYWMgz4A0JC4iLCIy15IiOiIkRig1KT1cXGZyYWN7MTI1fTMtNzUrNDA9XFxmcmFjezIwfTMkLCAkRigxKT1cXGZyYWMxMy0zKzg9XFxmcmFjezE2fTMkLiDXlNeq16nXldeR15QgJFxcZnJhYzQzJC4iLCIx15AiOiIkXFxkaXNwbGF5c3R5bGUgZih4X2kpPTNcXGxlZnQoNCtcXGZyYWN7MTJpfW4rXFxmcmFjezlpXjJ9e25eMn1cXHJpZ2h0KS04LVxcZnJhY3sxMml9bj00K1xcZnJhY3syNGl9bitcXGZyYWN7MjdpXjJ9e25eMn0kXG4kXFxkaXNwbGF5c3R5bGUgU19uPVxcZnJhYzNuXFxsZWZ0KDRuK1xcZnJhY3syNH1uXFxjZG90XFxmcmFje257KG4rMSl9fTIrXFxmcmFjezI3fXtuXjJ9XFxjZG90XFxmcmFje257KG4rMSl9KDJuKzEpfTZcXHJpZ2h0KVxcdG8zeyg0KzEyKzkpfT03NSRcbteg15nXldeY15XXnyDXnNeZ15nXkdeg15nXpTogJFxcbGVmdFt4XjMtMnheMlxccmlnaHRdXzJeNT03NS0wPTc1JC4iLCIx15MiOiIkzpR4PVxcZnJhYzRuJCwgJHhfaT0zK1xcZnJhY3s0aX1uJCwgJHE9ZV57NC9ufSQuXG4kU19uPVxcZnJhYzRuZV4zXFxzdW1fe2k9MX1ebnFeaT1lXjNcXGNkb3RcXGZyYWM0blxcY2RvdCBxXFxjZG90XFxmcmFje3Febi0xfXtxLTF9JCwg15XWviRxXm49ZV40JC5cbiRcXGZyYWN7NC9ufXtlXns0L259LTF9XFx0bzEkINeV1r4kcVxcdG8xJCwg15XXnNeb158gJFNfblxcdG8gZV4zeyhlXjQtMSl9PWVeNy1lXjMkLlxu16DXmdeV15jXldefINec15nXmdeR16DXmdelOiAkXFxsZWZ0W2VeeFxccmlnaHRdXzNeNz1lXjctZV4zJC4iLCIy15giOiIkXFxkaXNwbGF5c3R5bGUgXFxpbnRfMV4zeygzLXgpfWR4K1xcaW50XzNeNHsoeC0zKX1keD0yK1xcZnJhYzEyPVxcZnJhYzUyJCIsIjLXlSI6IiRGKDEpPVxcZnJhY3sxNn0zJCwgJEYoMik9XFxmcmFjezIwfTMkLCAkRig0KT1cXGZyYWN7MTZ9MyQsICRGKDUpPVxcZnJhY3syMH0zJC5cbteX15nXldeR15kg15HWviRbMSwyXSQ6ICRcXGZyYWM0MyQuINep15zXmdec15kg15HWviRbMiw0XSQ6ICQtXFxmcmFjNDMkLCDXlNeV16TXm9eZ150uINeX15nXldeR15kg15HWviRbNCw1XSQ6ICRcXGZyYWM0MyQuINeU16HXm9eV150gKio0KiouIiwiMteZ15IiOiIkZHQ9XFxmcmFje2R4fXsyXFxzcXJ0IHh9JCwg15TXkteR15XXnNeV16ogMSDXlda+NDogJDJcXGludF8xXjRlXnRkdD0yeyhlXjQtZSl9JCIsIjLXmSI6IiRkeD0ydFxcLGR0JCwg15TXkteR15XXnNeV16ogMSDXlda+MzogJFxcaW50XzFeM1xcZnJhY3t0XjItMX17dF4zfTJ0XFwsZHQ9MlxcaW50XzFeM1xcbGVmdCgxLVxcZnJhYzF7dF4yfVxccmlnaHQpZHQ9MlxcbGVmdFt0K1xcZnJhYzF0XFxyaWdodF1fMV4zPTJcXGxlZnQoXFxmcmFjezEwfTMtMlxccmlnaHQpPVxcZnJhYzgzJCIsIjTXkSI6IteU15LXkdeV15zXldeqIDAg15XWvjM6ICRcXGludF8wXjNcXGZyYWN7MnR9e3QrNH1kdD0yXFxsZWZ0W3QtNFxcbG57KHQrNCl9XFxyaWdodF1fMF4zPTYtOFxcbG5cXGZyYWM3NCQiLCI015QiOiLXlNeS15HXldec15XXqiAwINeV1r4xOiAkXFxpbnRfMF4xXFxzcXJ0IHRcXCxkdD1cXGZyYWMyMyQiLCI015UiOiIkeD10XjMkLCAkZHg9M3ReMmR0JCwg15TXkteR15XXnNeV16ogMCDXlda+MjogJDNcXGludF8wXjJ0XjJlXnRkdD0zXFxsZWZ0W2VedCh0XjItMnQrMilcXHJpZ2h0XV8wXjI9M3soMmVeMi0yKX09NmVeMi02JCIsIjTXliI6IiRcXGRpc3BsYXlzdHlsZSBcXGludF8wXjFcXGZyYWN7MnR9e3soMnQrMSl9KHQrMil9ZHQ9XFxpbnRfMF4xXFxsZWZ0KFxcZnJhY3stMi8zfXsydCsxfStcXGZyYWN7NC8zfXt0KzJ9XFxyaWdodClkdCRcbiRcXGRpc3BsYXlzdHlsZSA9XFxsZWZ0Wy1cXGZyYWMxM1xcbG57KDJ0KzEpfStcXGZyYWM0M1xcbG57KHQrMil9XFxyaWdodF1fMF4xPS1cXGZyYWMxM1xcbG4zK1xcZnJhYzQzXFxsbjMtXFxmcmFjNDNcXGxuMj1cXGxuMy1cXGZyYWM0M1xcbG4yJCIsIjPXkSI6IiRcXGRpc3BsYXlzdHlsZSBcXGxlZnRbXFxmcmFje3heM30zXFxsbiB4XFxyaWdodF1fMV5lLVxcaW50XzFeZVxcZnJhY3t4XjJ9M2R4PVxcZnJhY3tlXjN9My1cXGZyYWN7ZV4zLTF9OT1cXGZyYWN7MmVeMysxfTkkIiwiM9eUIjoiJFxcZGlzcGxheXN0eWxlIFxcbGVmdFt4XFx0YW4geFxccmlnaHRdXzBee8+ALzR9LVxcaW50XzBee8+ALzR9XFx0YW4geFxcLGR4PVxcZnJhYyDPgDQrXFxsZWZ0W1xcbG5cXGNvcyB4XFxyaWdodF1fMF57z4AvNH09XFxmcmFjIM+ANCtcXGxuXFxmcmFje1xcc3FydDJ9Mj1cXGZyYWMgz4A0LVxcZnJhYzEyXFxsbjIkIiwiNteQIjoiJElfMD1cXGZyYWMgz4A0JC4gJElfMT1cXGxlZnRbLVxcbG5cXGNvcyB4XFxyaWdodF1fMF57z4AvNH09XFxmcmFjMTJcXGxuMiQuXG4kSV97bisyfStJX249XFxpbnRfMF57z4AvNH1cXHRhbl5ueChcXHRhbl4yeCsxKWR4PVxcaW50XzBee8+ALzR9XFx0YW5ebnhcXGNkb3RcXGZyYWN7ZHh9e1xcY29zXjJ4fSQuINei150gJHQ9XFx0YW4geCQ6ICRcXGludF8wXjF0Xm5kdD1cXGZyYWMxe24rMX0kLlxuJFxcZGlzcGxheXN0eWxlIElfe24rMn09XFxmcmFjMXtuKzF9LUlfbiQiLCI215EiOiIkXFxkaXNwbGF5c3R5bGUgSV85PVxcZnJhYzE4LVxcZnJhYzE2K1xcZnJhYzE0LVxcZnJhYzEyK0lfMT1cXGZyYWMxMlxcbG4yLVxcZnJhYzd7MjR9JFxuJFxcZGlzcGxheXN0eWxlIElfezEwfT1cXGZyYWMxOS1cXGZyYWMxNytcXGZyYWMxNS1cXGZyYWMxMysxLUlfMD1cXGZyYWN7MjYzfXszMTV9LVxcZnJhYyDPgDQkIiwiMTPXkCI6IiQyLVxcc3FydCB4PVxcc3FydHs0LXh9JC4g157Xotec15nXnSDXkdeo15nXkdeV16I6ICQ0LTRcXHNxcnQgeCt4PTQteCQsICR4PTJcXHNxcnQgeCQsICR4PTAkINeQ15UgNC5cbteR1r4yOiAkXFxzcXJ0Mj4yLVxcc3FydDIkLCDXldec15vXnyDXlNep15XXqNepINec157Xotec15QuXG4kXFxkaXNwbGF5c3R5bGUgXFxpbnRfMF40XFxsZWZ0KFxcc3FydHs0LXh9LTIrXFxzcXJ0IHhcXHJpZ2h0KWR4PVxcZnJhY3sxNn0zLTgrXFxmcmFjezE2fTM9XFxmcmFjODMkIiwiMTPXkiI6IiR4XjJ7KHgtMyl9LXsoeC0zKX09eyh4LTMpfSh4LTEpeyh4KzEpfSQuINeX15nXqteV15vXmdedICQtMSwxLDMkLlxuJEY9XFxmcmFje3heNH00LXheMy1cXGZyYWN7eF4yfTIrM3gkOiAkRnsoLTEpfT0tXFxmcmFjOTQkLCAkRigxKT1cXGZyYWM3NCQsICRGKDMpPS1cXGZyYWM5NCQuXG7Xkda+JFstMSwxXSQ6IDQuINeR1r4kWzEsM10kOiAkLTQkLCDXnteq15TXpNeaLiDXlNep15jXlyAqKjgqKi4iLCIxM9eWIjoi15zXpNeZICR5JDogJFxcaW50XzBee8+ALzJ9KDEtXFxzaW4geSlkeT1cXGZyYWMgz4AyLTEkLlxu15zXpNeZICR4JDogJFxcaW50XzBeMVxcYXJjc2luIHhcXCxkeD1cXGxlZnRbeFxcYXJjc2luIHgrXFxzcXJ0ezEteF4yfVxccmlnaHRdXzBeMT1cXGZyYWMgz4AyLTEkLiDXnNek15kgJHkkINen15wg15nXldeq16guIiwiMTPXmCI6IteX15nXqteV15o6ICR5XjI9MnkrOCQsICR5PS0yJCDXkNeVIDQuXG7XnNek15kgJHkkOiAkXFxpbnRfey0yfV40XFxsZWZ0KFxcZnJhY3t5KzR9Mi1cXGZyYWN7eV4yfTRcXHJpZ2h0KWR5PVxcbGVmdFtcXGZyYWN7eV4yfTQrMnktXFxmcmFje3leM317MTJ9XFxyaWdodF1fey0yfV40PVxcZnJhY3syMH0zK1xcZnJhYzczPTkkXG7XnNek15kgJHgkINem16jXmdeaINec16TXptecINeR1r4keD0xJDogJFxcaW50XzBeMTRcXHNxcnQgeFxcLGR4K1xcaW50XzFeNCgyXFxzcXJ0IHgtMngrNClkeD1cXGZyYWM4MytcXGZyYWN7MTl9Mz05JC4iLCIxM9eVIjoi15TXqdeZ16TXldeiICQzJCwg15TXntep15nXpyAkeT0zeC0xJC4g15fXmdeq15XXmiDXoNeV16HXozogJHheMy0zeCsyPXsoeC0xKX1eMlxcYWxsb3dicmVhayB7KHgrMil9JCwg15HWviQoLTIsLTcpJC5cbtec16TXmSAkeSQ6INeU157XqdeZ16cgJHg9XFxmcmFje3krMX0zJCDXnteZ157XmdefLCDXldeU16LXp9eV157XlCAkeD1cXHNxcnRbM117eS0xfSQg157Xqdee15DXnC4gJEY9XFxmcmFje3leMn02K1xcZnJhYyB5My1cXGZyYWMzNHsoeS0xKX1eezQvM30kLlxuMS4gJFxcZGlzcGxheXN0eWxlIFxcaW50XzBeMj1GKDIpLUYoMCk9XFxsZWZ0KFxcZnJhYzQzLVxcZnJhYzM0XFxyaWdodCkrXFxmcmFjMzQ9XFxmcmFjNDMkXG4yLiAkXFxkaXNwbGF5c3R5bGUgXFxpbnRfey03fV4wPUYoMCktRnsoLTcpfT0tXFxmcmFjMzQtXFxsZWZ0KFxcZnJhY3szNX02LTEyXFxyaWdodCk9XFxmcmFjezY1fXsxMn0kIiwiN9eRIjoiJFxcaW50X3stYX1eMGYoeClkeCQsINei150gJHQ9LXgkOiAkXFxpbnRfYV4wZnsoLXQpfSgtZHQpPVxcaW50XzBeYWZ7KC10KX1kdD0tXFxpbnRfMF5hZih0KWR0JFxu157Xl9eR16jXmdedINei150gJFxcaW50XzBeYWYoeClkeCQg15XXnten15HXnNeZ150gMC4iLCI315IyIjoi15TXnteV16DXlDog16jXpyDXl9eW16fXldeqINeQ15kg15bXldeS15nXldeqLCDXldec15vXnyDXkNeZINeW15XXkteZLiDXlNee15vXoNeUINeW15XXkteZLCDXldec15Ag157XqteQ16TXoSDXkda+JFstMSwxXSQgKNeb15kgJDE8XFxmcmFjIM+AMiQpLiDXlNee16DXlCDXkNeZINeW15XXkteZ16og15XXqNem15nXpNeULCDXldec15vXnyAwLiIsIjfXkjQiOiIkXFxsblxcZnJhY3sxLXh9ezEreH09LVxcbG5cXGZyYWN7MSt4fXsxLXh9JCwg15DXmSDXlteV15LXmdeqLCDXlda+JFxcY29zIHgkINeW15XXkteZ16ouINeU157Xm9ek15zXlCDXkNeZINeW15XXkteZ16osINeo16bXmdek15Qg15HXp9eY16IsINeV15zXm9efIDAuIiwiMTXXkCI6IiR2PjAkINeR1r4kWzAsMTBdJC4gJFxcaW50XzBeezEwfXsoMzAtMnQpfWR0PVxcbGVmdFszMHQtdF4yXFxyaWdodF1fMF57MTB9PTIwMCQg157XmNeoLiIsIjE115IiOiIkXFxpbnRfezEwfV57MjB9eygxMDAtM3QpfWR0PVxcbGVmdFsxMDB0LVxcZnJhYzMydF4yXFxyaWdodF1fezEwfV57MjB9PTE0MDAtODUwPTU1MCQg15zXmdeY16guIn0=';
 }
+{ // 79-hw-long.js
+// the long version of homework proofs, behind the button "הסבר מפורט, צעד צעד". "@ sheet.source", then one step in every line.
+COURSE.long=String.raw`
+@ t1.1א
+**צ״ל:** סכום של שני רציונליים הוא רציונלי.
+**תזכורת:** מספר רציונלי הוא $\frac ab$, כאשר $a,b$ שלמים ו־$b\ne0$.
+יהיו $x,y$ רציונליים. לכן אפשר לכתוב $x=\frac ab$ ו־$y=\frac cd$.
+מחברים במכנה משותף:
+$x+y=\frac{ad+bc}{bd}$
+המונה $ad+bc$ שלם, כי מכפלות וסכומים של שלמים הם שלמים.
+המכנה $bd$ שלם ולא 0, כי $b\ne0$ וגם $d\ne0$.
+לכן $x+y$ רציונלי. מ.ש.ל.
+@ t1.2א
+**צ״ל:** $\sqrt3$ אי רציונלי. מוכיחים בשלילה.
+נניח בשלילה ש־$\sqrt3$ רציונלי.
+אז $\sqrt3=\frac ab$, ואפשר לבחור שבר **מצומצם**: אין ל־$a$ ול־$b$ מחלק משותף.
+מעלים בריבוע: $3=\frac{a^2}{b^2}$
+$a^2=3b^2$
+לכן $a^2$ מתחלק ב־3.
+3 ראשוני, ולכן גם $a$ מתחלק ב־3. נכתוב $a=3k$.
+מציבים: $9k^2=3b^2$
+$b^2=3k^2$
+לכן $b^2$ מתחלק ב־3, ומכאן גם $b$.
+גם $a$ וגם $b$ מתחלקים ב־3. זו סתירה, כי השבר מצומצם.
+לכן $\sqrt3$ אי רציונלי. מ.ש.ל.
+@ t1.2ב
+**צ״ל:** $\sqrt6$ אי רציונלי. מוכיחים בשלילה.
+נניח $\sqrt6=\frac ab$, שבר מצומצם.
+מעלים בריבוע: $a^2=6b^2$
+$a^2$ זוגי, ולכן גם $a$ זוגי. נכתוב $a=2k$.
+מציבים: $4k^2=6b^2$
+מחלקים ב־2: $2k^2=3b^2$
+הצד השמאלי זוגי, ולכן $3b^2$ זוגי.
+3 אי זוגי, ולכן $b^2$ זוגי, ומכאן $b$ זוגי.
+שניהם זוגיים. סתירה, כי השבר מצומצם. מ.ש.ל.
+@ t1.2ד
+**צ״ל:** $\sqrt2+\sqrt7$ אי רציונלי. מוכיחים בשלילה.
+נניח ש־$q=\sqrt2+\sqrt7$ רציונלי.
+מעלים בריבוע: $q^2=2+2\sqrt{14}+7=9+2\sqrt{14}$
+מבודדים את השורש: $\sqrt{14}=\frac{q^2-9}2$
+בצד ימין יש רק רציונליים, ולכן $\sqrt{14}$ רציונלי.
+**נשאר להראות שזה לא ייתכן:** נניח $\sqrt{14}=\frac ab$ מצומצם.
+$a^2=14b^2$, ולכן $a$ זוגי. נכתוב $a=2k$.
+$4k^2=14b^2$, כלומר $2k^2=7b^2$.
+לכן $7b^2$ זוגי, ומכאן $b$ זוגי.
+שניהם זוגיים. סתירה. מ.ש.ל.
+@ t1.5א
+**הרעיון:** כדי להוכיח גבול, המרחק $|a_n-L|$ צריך להתקרב ל־0. בודקים מה קורה למרחק כש־$L=\frac12$, שהוא לא הגבול.
+מחשבים את המרחק:
+$\left|\frac{2n+1}{5n+2}-\frac12\right|$
+מכנה משותף: $\left|\frac{2(2n+1)-(5n+2)}{2(5n+2)}\right|$
+$=\left|\frac{4n+2-5n-2}{10n+4}\right|=\frac n{10n+4}$
+**איפה זה נכשל:** בהוכחה הנכונה, עם $\frac25$, ה־$n$ במונה מתבטל והמרחק שואף ל־0. כאן $n$ נשאר, והמרחק שואף ל־$\frac1{10}$.
+**בדיוק לפי ההגדרה:** מראים $\varepsilon$ אחד שאי אפשר להצליח איתו.
+$10n+4\le14n$ לכל $n\ge1$, ולכן $\frac n{10n+4}\ge\frac n{14n}=\frac1{14}$.
+נבחר $\varepsilon=0.05$, שקטן מ־$\frac1{14}\approx0.07$.
+אין אף $n$ שעבורו המרחק קטן מ־$\varepsilon$.
+לכן $\frac12$ אינו הגבול.
+@ t1.5ב
+מחשבים את המרחק מ־$\frac23$:
+$\left|\frac{n+5}{2n+3}-\frac23\right|=\left|\frac{3(n+5)-2(2n+3)}{3(2n+3)}\right|$
+$=\left|\frac{3n+15-4n-6}{6n+9}\right|=\frac{|9-n|}{6n+9}$
+ה־$n$ במונה לא התבטל. המרחק שואף ל־$\frac16$, ולא ל־0.
+**לפי ההגדרה:** נבחר $\varepsilon=0.1$.
+עבור $n\gt9$ המרחק הוא $\frac{n-9}{6n+9}$. מתי הוא גדול מ־0.1?
+$n-9\gt0.6n+0.9$
+$0.4n\gt9.9$
+$n\gt24.75$
+לכל $n\ge25$ המרחק גדול מ־$\varepsilon$. לכן אין $n_0$ שממנו והלאה הוא קטן מ־$\varepsilon$.
+לכן $\frac23$ אינו הגבול.
+@ t1.14
+**א.** כל איבר הוא שורש של 6 ועוד האיבר הקודם:
+$a_1=\sqrt6$, $a_{n+1}=\sqrt{6+a_n}$
+**ב. חסומה מלעיל ב־3.** באינדוקציה.
+**בסיס:** $a_1=\sqrt6\lt\sqrt9=3$.
+**הנחה:** $a_n\lt3$.
+**צעד:** $a_{n+1}=\sqrt{6+a_n}\lt\sqrt{6+3}=3$.
+**עולה.** צ״ל $a_{n+1}\gt a_n$. שני הצדדים חיוביים, ולכן מותר להשוות ריבועים:
+$a_{n+1}^2-a_n^2=6+a_n-a_n^2=(3-a_n)(2+a_n)$
+$a_n\lt3$, ולכן הסוגריים הראשונים חיוביים. $a_n\gt0$, ולכן גם השניים.
+המכפלה חיובית, ולכן $a_{n+1}\gt a_n$.
+**ג. מתכנסת:** סדרה עולה וחסומה מלעיל מתכנסת. נסמן את הגבול ב־$L$.
+גם $a_{n+1}\to L$, ולכן אפשר לעבור לגבול בנוסחה:
+$L=\sqrt{6+L}$
+$L^2-L-6=0$
+$(L-3)(L+2)=0$
+$L=3$ או $L=-2$.
+כל האיברים חיוביים, ולכן הגבול לא שלילי. **$L=3$**. מ.ש.ל.
+@ t1.15
+**א. צ״ל:** $a_n\ge2$. באינדוקציה.
+**בסיס:** $a_1=2$.
+**הנחה:** $a_n\ge2$.
+**צעד:** $\frac5{a_n}\le\frac52$, ולכן $a_{n+1}=6-\frac5{a_n}\ge6-\frac52=3.5\ge2$.
+**ב. צ״ל:** $a_n\lt5$. באינדוקציה.
+**בסיס:** $2\lt5$.
+**הנחה:** $a_n\lt5$. לפי א, $a_n$ חיובי.
+**צעד:** $\frac5{a_n}\gt1$, ולכן $a_{n+1}=6-\frac5{a_n}\lt6-1=5$.
+**ג. צ״ל:** $a_{n+1}-a_n\gt0$.
+$a_{n+1}-a_n=6-\frac5{a_n}-a_n=\frac{-a_n^2+6a_n-5}{a_n}$
+מפרקים את המונה: $=\frac{(a_n-1)(5-a_n)}{a_n}$
+$a_n\ge2$, ולכן $a_n-1\gt0$ וגם המכנה חיובי.
+$a_n\lt5$, ולכן $5-a_n\gt0$.
+הכול חיובי, ולכן הסדרה עולה.
+**ד.** עולה וחסומה מלעיל, ולכן מתכנסת. עוברים לגבול:
+$L=6-\frac5L$
+$L^2-6L+5=0$
+$L=1$ או $L=5$.
+כל האיברים לפחות 2, ולכן **$L=5$**.
+**אם $a_1=10$:** $10,\ 5.5,\ 5.09,\ldots$ יורדת ל־5.
+**אם $a_1=\frac12$:** $0.5,\ -4,\ 7.25,\ 5.31,\ldots$ ומשם יורדת ל־5.
+@ t1.16
+**הרעיון:** יורדת וחסומה מלרע, ולכן מתכנסת. את הגבול מוצאים מהנוסחה.
+**1. חסומה מלרע ב־4.** באינדוקציה, עם $a_{n+1}=8-\frac{24}{a_n+2}$.
+**בסיס:** $a_1=6\gt4$.
+**הנחה:** $a_n\gt4$.
+**צעד:** $a_n+2\gt6$, ולכן $\frac{24}{a_n+2}\lt4$.
+$a_{n+1}=8-\frac{24}{a_n+2}\gt8-4=4$
+**2. יורדת.** צ״ל $a_{n+1}-a_n\lt0$.
+$a_{n+1}-a_n=\frac{8a_n-8-a_n(a_n+2)}{a_n+2}=\frac{-a_n^2+6a_n-8}{a_n+2}$
+$=\frac{-(a_n-2)(a_n-4)}{a_n+2}$
+$a_n\gt4$, ולכן שלושת הסוגריים חיוביים. בגלל המינוס הכול שלילי.
+**3. הגבול.** יורדת וחסומה מלרע, ולכן מתכנסת ל־$L$.
+$L(L+2)=8(L-1)$
+$L^2-6L+8=0$
+$L=2$ או $L=4$.
+כל האיברים גדולים מ־4, ולכן הגבול לפחות 4. **$L=4$**. מ.ש.ל.
+@ t2.5טז*
+**נתון:** $g(x)\to+\infty$ ו־$f(x)\to l$ כאשר $x\to a$.
+**הרעיון:** משווים את $f$ למספר קבוע $q$ שנמצא בין $l$ ל־1. חזקה של קבוע אנחנו מכירים.
+**מקרה 1: $l\gt1$. צ״ל:** $f^g\to+\infty$.
+נבחר $q$ כך ש־$1\lt q\lt l$.
+$f(x)\to l$, ולכן קרוב ל־$a$ מתקיים $f(x)\gt q$.
+$g(x)\to+\infty$, ולכן קרוב ל־$a$ מתקיים $g(x)\gt0$.
+לכן $f(x)^{g(x)}\gt q^{g(x)}$.
+$q\gt1$ והמעריך שואף לאינסוף, ולכן $q^{g(x)}\to+\infty$.
+לכן גם $f(x)^{g(x)}\to+\infty$.
+**מקרה 2: $0\le l\lt1$. צ״ל:** $f^g\to0$.
+נבחר $q$ כך ש־$l\lt q\lt1$.
+קרוב ל־$a$ מתקיים $0\le f(x)\lt q$ וגם $g(x)\gt0$. ($f$ לא שלילית, אחרת החזקה לא מוגדרת.)
+לכן $0\le f(x)^{g(x)}\le q^{g(x)}$.
+$0\lt q\lt1$ והמעריך שואף לאינסוף, ולכן $q^{g(x)}\to0$.
+לפי סנדוויץ׳, $f(x)^{g(x)}\to0$. מ.ש.ל.
+@ t2.8א*
+**נתון:** $\displaystyle\lim_{x\to a}f(x)=l$. **צ״ל:** $\displaystyle\lim_{x\to0}f(x+a)=l$.
+**הרעיון:** מזיזים את הציר. $x$ קרוב ל־0 בדיוק כש־$x+a$ קרוב ל־$a$.
+יהי $\varepsilon\gt0$.
+לפי הנתון יש $\delta\gt0$, כך שאם $0\lt|y-a|\lt\delta$ אז $|f(y)-l|\lt\varepsilon$.
+נראה שאותו $\delta$ מתאים גם לגבול החדש.
+נניח $0\lt|x|\lt\delta$, ונסמן $y=x+a$.
+$y-a=x$, ולכן $0\lt|y-a|\lt\delta$.
+לכן $|f(y)-l|\lt\varepsilon$, כלומר $|f(x+a)-l|\lt\varepsilon$. מ.ש.ל.
+@ t2.8ב*
+**נתון:** $\displaystyle\lim_{x\to0}f(x)=l$ ו־$a\ne0$. **צ״ל:** $\displaystyle\lim_{x\to0}f(ax)=l$.
+יהי $\varepsilon\gt0$.
+לפי הנתון יש $\delta_1\gt0$, כך שאם $0\lt|y|\lt\delta_1$ אז $|f(y)-l|\lt\varepsilon$.
+נרצה להציב $y=ax$. לכן צריך $|ax|\lt\delta_1$, כלומר $|x|\lt\frac{\delta_1}{|a|}$.
+נבחר $\delta=\frac{\delta_1}{|a|}$. הוא חיובי, כי $a\ne0$.
+נניח $0\lt|x|\lt\delta$.
+$|ax|=|a||x|\lt|a|\cdot\frac{\delta_1}{|a|}=\delta_1$
+וגם $ax\ne0$.
+לכן $|f(ax)-l|\lt\varepsilon$. מ.ש.ל.
+@ t2.8ג
+**הרעיון:** כש־$x$ חיובי וקטן, $\frac1x$ גדול, ולהפך. לכן "קרוב ל־0 מימין" ו"גדול מאוד" הם אותו דבר, אחרי היפוך.
+**כיוון אחד. נתון:** $\displaystyle\lim_{x\to0^+}f(x)=l$.
+יהי $\varepsilon\gt0$. יש $\delta\gt0$ כך שאם $0\lt y\lt\delta$ אז $|f(y)-l|\lt\varepsilon$.
+נבחר $N=\frac1\delta$.
+אם $x\gt N$, אז $0\lt\frac1x\lt\delta$.
+מציבים $y=\frac1x$ ומקבלים $\left|f\left(\frac1x\right)-l\right|\lt\varepsilon$.
+**כיוון שני. נתון:** $\displaystyle\lim_{x\to+\infty}f\left(\frac1x\right)=l$.
+יהי $\varepsilon\gt0$. יש $N\gt0$ כך שאם $x\gt N$ אז $\left|f\left(\frac1x\right)-l\right|\lt\varepsilon$.
+נבחר $\delta=\frac1N$.
+אם $0\lt y\lt\delta$, נסמן $x=\frac1y$. אז $x\gt N$.
+$f(y)=f\left(\frac1x\right)$, ולכן $|f(y)-l|\lt\varepsilon$.
+**בצד השמאלי:** אותו טיעון. $-\delta\lt y\lt0$ אומר בדיוק $\frac1y\lt-\frac1\delta$, ולכן בוחרים $N=-\frac1\delta$. מ.ש.ל.
+@ t3.20א
+**נתון:** $f(-x)=f(x)$, ו־$\displaystyle\lim_{x\to+\infty}(f(x)-(mx+n))=0$.
+**התשובה:** האסימפטוטה ב־$-\infty$ היא $y=-mx+n$.
+**צ״ל:** $\displaystyle\lim_{x\to-\infty}(f(x)-(-mx+n))=0$.
+מציבים $x=-t$. כש־$x\to-\infty$, $t\to+\infty$.
+$f(x)-(-mx+n)=f(-t)-(mt+n)$
+$f$ זוגית, ולכן $f(-t)=f(t)$:
+$=f(t)-(mt+n)$
+לפי הנתון זה שואף ל־0. מ.ש.ל.
+@ t3.20ב
+**נתון:** $f(-x)=-f(x)$, ו־$\displaystyle\lim_{x\to+\infty}(f(x)-(mx+n))=0$.
+**התשובה:** האסימפטוטה ב־$-\infty$ היא $y=mx-n$.
+**צ״ל:** $\displaystyle\lim_{x\to-\infty}(f(x)-(mx-n))=0$.
+מציבים $x=-t$. כש־$x\to-\infty$, $t\to+\infty$.
+$f(x)-(mx-n)=f(-t)+mt+n$
+$f$ אי זוגית, ולכן $f(-t)=-f(t)$:
+$=-f(t)+mt+n=-\left(f(t)-(mt+n)\right)$
+לפי הנתון הסוגריים שואפים ל־0, ולכן הכול שואף ל־0. מ.ש.ל.
+@ t3.6א
+**צ״ל:** יש $c$ עם $P(c)=0$.
+**השיטה:** משפט ערך הביניים. צריך פונקציה רציפה, נקודה שבה היא חיובית ונקודה שבה היא שלילית.
+**1. רציפות:** $P$ פולינום, ולכן רציפה בכל ℝ.
+**2. נקודה חיובית:** $P(0)=7\gt0$.
+**3. נקודה שלילית:** מנסים מספרים שליליים.
+$P(-3)=(-3)^5-4(-3)^3+5(-3)^2+3(-3)+7$
+$=-243+108+45-9+7=-92\lt0$
+**סיום:** $P$ רציפה ב־$[-3,0]$, שלילית בקצה אחד וחיובית בשני.
+לפי ערך הביניים יש $c\in(-3,0)$ עם $P(c)=0$. מ.ש.ל.
+@ t3.6ב
+**נתון:** $P(x)=a_nx^n+\cdots+a_0$, $n$ אי זוגי ו־$a_n\gt0$.
+**צ״ל:** יש $c$ עם $P(c)=0$.
+**1. מה קורה רחוק:** ב־$\pm\infty$ החזקה הגבוהה קובעת.
+$x\to+\infty$: $x^n\to+\infty$, ולכן $P(x)\to+\infty$.
+$x\to-\infty$: $n$ אי זוגי, ולכן $x^n\to-\infty$, ומכאן $P(x)\to-\infty$.
+**2. מוצאים שתי נקודות:**
+$P\to+\infty$, ולכן יש $\beta$ עם $P(\beta)\gt0$.
+$P\to-\infty$, ולכן יש $\alpha$ עם $P(\alpha)\lt0$.
+**3. סיום:** $P$ פולינום ולכן רציפה בקטע שבין $\alpha$ ל־$\beta$.
+לפי ערך הביניים יש ביניהם $c$ עם $P(c)=0$. מ.ש.ל.
+@ t3.6ג
+**נתון:** $Q$ ממעלה זוגית, המקדם המוביל 1, ויש $\alpha$ עם $Q(\alpha)\lt0$.
+**צ״ל:** יש לפחות שני שורשים.
+**1. מה קורה רחוק:** $n$ זוגי, ולכן $x^n\to+\infty$ בשני הצדדים. לכן גם $Q\to+\infty$ בשני הצדדים.
+**2. נקודות חיוביות משני הצדדים של $\alpha$:**
+יש $\beta_1\lt\alpha$ עם $Q(\beta_1)\gt0$.
+יש $\beta_2\gt\alpha$ עם $Q(\beta_2)\gt0$.
+**3. ערך הביניים פעמיים:** $Q$ רציפה.
+ב־$[\beta_1,\alpha]$ הסימן מתחלף, ולכן יש שורש $c_1\in(\beta_1,\alpha)$.
+ב־$[\alpha,\beta_2]$ הסימן מתחלף, ולכן יש שורש $c_2\in(\alpha,\beta_2)$.
+$c_1\lt\alpha\lt c_2$, ולכן אלה שני שורשים שונים. מ.ש.ל.
+@ t3.7
+**צ״ל:** לכל $\gamma$ ממשי יש $c\in(a,b)$ עם $f(c)=\gamma$.
+**הבעיה:** הקטע פתוח, ומשפט ערך הביניים צריך קטע סגור. לכן מוצאים קטע סגור בפנים.
+יהי $\gamma\in ℝ$.
+$f\to-\infty$ כש־$x\to a^+$, ולכן יש $x_1$ קרוב ל־$a$ עם $f(x_1)\lt\gamma$.
+$f\to+\infty$ כש־$x\to b^-$, ולכן יש $x_2$ קרוב ל־$b$ עם $f(x_2)\gt\gamma$.
+הקטע הסגור שבין $x_1$ ל־$x_2$ נמצא כולו בתוך $(a,b)$, ולכן $f$ רציפה בו.
+$\gamma$ נמצא בין $f(x_1)$ ל־$f(x_2)$.
+לפי ערך הביניים יש $c$ ביניהם עם $f(c)=\gamma$. מ.ש.ל.
+@ t3.13ב
+**צ״ל:** יש $t\in[0,1]$ עם $f(t+1)=f(t)$.
+**הרעיון:** מעבירים אגף, ומחפשים אפס של פונקציה חדשה:
+$h(t)=f(t+1)-f(t)$
+**1. רציפות:** אם $t\in[0,1]$ אז גם $t$ וגם $t+1$ ב־$[0,2]$. $f$ רציפה שם, ולכן $h$ רציפה ב־$[0,1]$.
+**2. הקצוות:**
+$h(0)=f(1)-f(0)$
+$h(1)=f(2)-f(1)$
+נתון $f(2)=f(0)$, ולכן $h(1)=f(0)-f(1)=-h(0)$.
+**3. סיום:**
+אם $h(0)=0$, אז $t=0$ מתאים.
+אם $h(0)\ne0$, אז ל־$h(0)$ ול־$h(1)$ סימנים הפוכים. לפי ערך הביניים יש $t\in(0,1)$ עם $h(t)=0$.
+בשני המקרים $f(t+1)=f(t)$. מ.ש.ל.
+@ t3.13א
+**מתרגמים לפונקציה:** $f(t)$ היא הדרך, בק״מ, שעבר עד זמן $t$.
+$f(0)=0$, $f(2)=120$, ו־$f$ רציפה כי אי אפשר לקפוץ ממקום למקום.
+**מה מחפשים:** שעה שמתחילה ב־$t$ ובה עבר בדיוק 60: $f(t+1)-f(t)=60$.
+נגדיר $h(t)=f(t+1)-f(t)-60$ עבור $t\in[0,1]$. היא רציפה, ומחפשים לה אפס.
+**הקצוות:**
+$h(0)=f(1)-f(0)-60$
+$h(1)=f(2)-f(1)-60$
+מחברים, ו־$f(1)$ מצטמצם:
+$h(0)+h(1)=f(2)-f(0)-120=120-120=0$
+לכן $h(1)=-h(0)$.
+**סיום:** אם $h(0)=0$, השעה הראשונה מתאימה.
+אחרת הסימנים הפוכים, ולפי ערך הביניים יש $t\in(0,1)$ עם $h(t)=0$. מ.ש.ל.
+@ t3.13ג
+**מתרגמים לפונקציה:** $T(\theta)$ היא הטמפרטורה בזווית $\theta$ על הטבעת. היא רציפה.
+אחרי סיבוב שלם חוזרים לאותה נקודה: $T(\theta+2\pi)=T(\theta)$.
+**מה מחפשים:** הקצה השני של הקוטר הוא $\theta+\pi$. לכן מחפשים $T(\theta+\pi)=T(\theta)$.
+נגדיר $h(\theta)=T(\theta+\pi)-T(\theta)$ ב־$[0,\pi]$. היא רציפה.
+**הקצוות:**
+$h(0)=T(\pi)-T(0)$
+$h(\pi)=T(2\pi)-T(\pi)=T(0)-T(\pi)=-h(0)$
+**סיום:** אם $h(0)=0$, הקוטר שמתחיל ב־0 מתאים.
+אחרת הסימנים הפוכים, ולפי ערך הביניים יש $\theta$ עם $h(\theta)=0$. מ.ש.ל.
+@ t3.12
+**נתון:** $f$ רציפה ב־$[a,b]$, ולכל $x$: $a\le f(x)\le b$.
+**צ״ל:** יש $c$ עם $f(c)=c$.
+**הרעיון:** מעבירים אגף. $f(c)=c$ זה בדיוק אפס של:
+$h(x)=f(x)-x$
+**1. רציפות:** $h$ היא הפרש של רציפות, ולכן רציפה ב־$[a,b]$.
+**2. הקצוות:**
+$h(a)=f(a)-a\ge0$, כי $f(a)\ge a$.
+$h(b)=f(b)-b\le0$, כי $f(b)\le b$.
+**3. סיום:**
+אם $h(a)=0$, אז $c=a$. אם $h(b)=0$, אז $c=b$.
+אחרת $h(a)\gt0$ וגם $h(b)\lt0$. לפי ערך הביניים יש $c\in(a,b)$ עם $h(c)=0$, כלומר $f(c)=c$. מ.ש.ל.
+@ t3.15א
+**תזכורת:** רציפה מימין: הגבול מימין שווה ל־$f(x_0)$. רציפה: גם הגבול מימין וגם הגבול משמאל שווים ל־$f(x_0)$.
+**התשובה:** נכון. מוכיחים בשלילה.
+נניח בשלילה ש־$f$ כן רציפה משמאל ב־$x_0$.
+אז $\displaystyle\lim_{x\to x_0^-}f(x)=f(x_0)$.
+נתון שהיא רציפה מימין: $\displaystyle\lim_{x\to x_0^+}f(x)=f(x_0)$.
+שני הגבולות החד צדדיים שווים, ולכן $\displaystyle\lim_{x\to x_0}f(x)=f(x_0)$.
+כלומר $f$ רציפה ב־$x_0$. סתירה לנתון. מ.ש.ל.
+@ t3.15ב
+**התשובה:** נכון. מוכיחים בשלילה.
+נניח בשלילה שיש גבול ממשי $\displaystyle\lim_{x\to x_0}f(x)=L$.
+אז גם הגבול מימין שווה ל־$L$.
+$f$ רציפה מימין, ולכן הגבול מימין הוא $f(x_0)$.
+לכן $L=f(x_0)$.
+כלומר $\displaystyle\lim_{x\to x_0}f(x)=f(x_0)$, ו־$f$ רציפה ב־$x_0$. סתירה לנתון. מ.ש.ל.
+@ t3.11
+**א. נתון:** $f$ רציפה ב־$x_0$ ו־$f(x_0)\lt0$. **צ״ל:** יש סביבה שבה $f(x)\lt0$.
+**הרעיון:** בוחרים $\varepsilon$ ששווה למרחק של $f(x_0)$ מ־0. ככה הערכים לא מספיקים להגיע ל־0.
+נבחר $\varepsilon=-f(x_0)$. הוא חיובי, כי $f(x_0)$ שלילי.
+$f$ רציפה, ולכן יש $\delta\gt0$ כך שלכל $|x-x_0|\lt\delta$:
+$|f(x)-f(x_0)|\lt\varepsilon$
+בפרט $f(x)\lt f(x_0)+\varepsilon$.
+$f(x_0)+\varepsilon=f(x_0)-f(x_0)=0$
+לכן $f(x)\lt0$ בכל הסביבה.
+**ב. דוגמה נגדית:** בסביבה נקובה לא יודעים כלום על $x_0$ עצמו.
+$f(x)=-x^2$, $x_0=0$
+$f$ רציפה.
+לכל $x\ne0$: $f(x)\lt0$.
+אבל $f(0)=0$, וזה לא שלילי. מ.ש.ל.
+@ t5.12
+**מתרגמים לפונקציה:** $s(t)$ היא הדרך בק״מ, ו־$t$ הזמן בשעות. המהירות היא $s'(t)$.
+10 דקות הן $\frac16$ שעה.
+$s(0)=0$, $s\left(\frac16\right)=10$
+**תנאי לגרנז׳:** לגוף יש מהירות בכל רגע, ולכן $s$ גזירה, ומכאן גם רציפה.
+לפי לגרנז׳ יש $c\in\left(0,\frac16\right)$ עם:
+$s'(c)=\frac{s(\frac16)-s(0)}{\frac16-0}=\frac{10}{\frac16}=60$
+ברגע $c$ המהירות הייתה בדיוק 60 קמ״ש. מ.ש.ל.
+@ t5.16
+**א. דוגמה.** $f$ לא חייבת להיות רציפה בקצוות, ולכן "שוברים" אותה בקצה הימני. בקטע $[0,1]$:
+$f(x)=x$ עבור $0\le x\lt1$
+$f(1)=0$
+ב־$(0,1)$ היא רציפה וגזירה, ו־$f'(x)=1\gt0$.
+אבל $f(0.5)=0.5\gt0=f(1)$. לכן היא לא עולה ב־$[0,1]$.
+**ב. צ״ל:** אם $x\lt y$ ב־$[a,b]$ אז $f(x)\lt f(y)$.
+יהיו $x\lt y$ ב־$[a,b]$.
+$f$ רציפה ב־$[x,y]$ וגזירה ב־$(x,y)$, ולכן מותר להשתמש בלגרנז׳ בקטע הזה.
+יש $c\in(x,y)$ עם $f'(c)=\frac{f(y)-f(x)}{y-x}$.
+$f(y)-f(x)=f'(c)(y-x)$
+$f'(c)\gt0$ לפי הנתון, ו־$y-x\gt0$.
+לכן $f(y)-f(x)\gt0$, כלומר $f(x)\lt f(y)$. מ.ש.ל.
+@ t5.17ה*
+**1. $\sinh$ הפיכה**
+$(\sinh t)'=\cosh t=\frac{e^t+e^{-t}}2\gt0$ לכל $t$. לכן היא עולה ממש, ומכאן חח״ע.
+היא רציפה, והולכת מ־$-\infty$ עד $+\infty$. לכן הטווח הוא ℝ.
+**2. מוצאים את ההופכית**
+פותרים $t=\sinh y$ עבור $y$:
+$t=\frac{e^y-e^{-y}}2$
+נסמן $u=e^y$. אז $e^{-y}=\frac1u$.
+$2t=u-\frac1u$
+כופלים ב־$u$: $u^2-2tu-1=0$
+$u=\frac{2t\pm\sqrt{4t^2+4}}2=t\pm\sqrt{t^2+1}$
+$u=e^y$ חיובי. $\sqrt{t^2+1}\gt|t|$, ולכן עם מינוס יוצא שלילי. נשאר רק הפלוס.
+$e^y=t+\sqrt{t^2+1}$
+$y=\ln\left(t+\sqrt{t^2+1}\right)$ מ.ש.ל.
+@ t5.17ו*
+**דרך קצרה: נגזרת של הופכית**
+נסמן $y=\text{arcsinh}\,t$, כלומר $\sinh y=t$.
+$y'=\frac1{(\sinh y)'}=\frac1{\cosh y}$
+לפי סעיף ג, $\cosh^2y-\sinh^2y=1$. $\cosh$ חיובית, ולכן $\cosh y=\sqrt{1+\sinh^2y}$.
+$\sinh y=t$, ולכן:
+$y'=\frac1{\sqrt{1+t^2}}$
+**דרך ישירה: גוזרים את הנוסחה**
+$y=\ln\left(t+\sqrt{t^2+1}\right)$
+$y'=\frac{1+\frac t{\sqrt{t^2+1}}}{t+\sqrt{t^2+1}}$
+מכנה משותף במונה: $1+\frac t{\sqrt{t^2+1}}=\frac{\sqrt{t^2+1}+t}{\sqrt{t^2+1}}$
+המונה הזה מצטמצם עם המכנה, ונשאר $\frac1{\sqrt{t^2+1}}$. מ.ש.ל.
+@ t7.7א
+**נתון:** $f(-x)=f(x)$. **צ״ל:** $\int_{-a}^af(x)dx=2\int_0^af(x)dx$.
+**1. מפצלים ב־0:**
+$\int_{-a}^af(x)dx=\int_{-a}^0f(x)dx+\int_0^af(x)dx$
+**2. בחלק הראשון מציבים $t=-x$:**
+$x=-t$, ולכן $dx=-dt$.
+$x=-a$ נותן $t=a$. $x=0$ נותן $t=0$.
+$\int_{-a}^0f(x)dx=\int_a^0f(-t)(-dt)$
+המינוס הופך את הגבולות: $=\int_0^af(-t)dt$
+$f$ זוגית: $=\int_0^af(t)dt$
+**3. מחברים:** שני החלקים שווים, ולכן הסכום הוא $2\int_0^af(x)dx$. מ.ש.ל.
+@ t7.7ב
+**נתון:** $f(-x)=-f(x)$. **צ״ל:** $\int_{-a}^af(x)dx=0$.
+**1. מפצלים ב־0:**
+$\int_{-a}^af(x)dx=\int_{-a}^0f(x)dx+\int_0^af(x)dx$
+**2. בחלק הראשון מציבים $t=-x$, $dx=-dt$:**
+$x=-a$ נותן $t=a$. $x=0$ נותן $t=0$.
+$\int_{-a}^0f(x)dx=\int_a^0f(-t)(-dt)=\int_0^af(-t)dt$
+$f$ אי זוגית: $=-\int_0^af(t)dt$
+**3. מחברים:**
+$-\int_0^af(t)dt+\int_0^af(x)dx=0$
+השם של המשתנה לא משנה את האינטגרל, ולכן הם מצטמצמים. מ.ש.ל.
+@ t7.8
+**נתון:** $f(x+T)=f(x)$. **צ״ל:** $\int_a^{a+T}f(x)dx$ זהה לכל $a$.
+**הרעיון:** נראה שהוא תמיד שווה ל־$\int_0^Tf(x)dx$, ושם אין $a$.
+**1. מפצלים ב־0 וב־$T$:**
+$\int_a^{a+T}f=\int_a^0f+\int_0^Tf+\int_T^{a+T}f$
+**2. באחרון מציבים $t=x-T$, $dt=dx$:**
+$x=T$ נותן $t=0$. $x=a+T$ נותן $t=a$.
+$\int_T^{a+T}f(x)dx=\int_0^af(t+T)dt$
+לפי המחזוריות: $=\int_0^af(t)dt$
+**3. מחברים:** $\int_a^0f+\int_0^af=0$, ולכן הראשון והאחרון מתבטלים.
+נשאר $\int_a^{a+T}f(x)dx=\int_0^Tf(x)dx$. מ.ש.ל.
+@ t7.10
+**א. למה הם קיימים:** ב־$[0,\frac\pi2]$ גם $\sin x$ וגם $\cos x$ ב־$[0,1]$, ושם $f$ רציפה. הרכבה של רציפות היא רציפה, ולכן אינטגרבילית.
+**למה הם שווים:** מציבים $t=\frac\pi2-x$.
+$x=\frac\pi2-t$, ולכן $dx=-dt$.
+$x=0$ נותן $t=\frac\pi2$. $x=\frac\pi2$ נותן $t=0$.
+$\sin x=\sin\left(\frac\pi2-t\right)=\cos t$
+$\int_0^{\pi/2}f(\sin x)dx=\int_{\pi/2}^0f(\cos t)(-dt)=\int_0^{\pi/2}f(\cos t)dt$
+זה בדיוק האינטגרל השני.
+**ב.** בוחרים $f(u)=u^2$. לפי א, שני האינטגרלים שווים. נסמן אותם ב־$I$.
+$I+I=\int_0^{\pi/2}(\sin^2x+\cos^2x)dx=\int_0^{\pi/2}1dx=\frac\pi2$
+$I=\frac\pi4$
+@ t7.12א
+**נוסחת החלקים:** $\int uv'dx=uv-\int u'vdx$
+כאן יש רק פונקציה אחת, ולכן כותבים $f(x)=f(x)\cdot1$.
+$u=f(x)$, ולכן $u'=f'(x)$.
+$v'=1$, ולכן $v=x$.
+מציבים: $\int f(x)\cdot1dx=f(x)\cdot x-\int f'(x)\cdot xdx$
+$\int f(x)dx=xf(x)-\int xf'(x)dx$. מ.ש.ל.
+@ t7.12ב
+**הרעיון:** אינטגרציה בחלקים פעמיים, וכל פעם מעבירים נגזרת אחת מ־$g$ ל־$f$.
+**פעם ראשונה:** $u=f$, $v'=g''$, ולכן $u'=f'$, $v=g'$.
+$\int_0^afg''dx=\left[fg'\right]_0^a-\int_0^af'g'dx$
+$f(0)=0$, ולכן $\left[fg'\right]_0^a=f(a)g'(a)$.
+**פעם שנייה, על $\int_0^af'g'dx$:** $u=f'$, $v'=g'$, ולכן $u'=f''$, $v=g$.
+$\int_0^af'g'dx=\left[f'g\right]_0^a-\int_0^af''gdx$
+$g(0)=0$, ולכן $\left[f'g\right]_0^a=f'(a)g(a)$.
+**מחברים** (שימו לב למינוס לפני הסוגריים):
+$\int_0^afg''dx=f(a)g'(a)-\left(f'(a)g(a)-\int_0^af''gdx\right)$
+$=f(a)g'(a)-f'(a)g(a)+\int_0^af''gdx$. מ.ש.ל.
+@ t7.12ג+ד
+**ג.** לפי סעיף א, עם גבולות:
+$\int_a^bf(x)dx=\left[xf(x)\right]_a^b-\int_a^bxf'(x)dx$
+$\left[xf(x)\right]_a^b=bf(b)-af(a)$
+באינטגרל שנשאר מציבים $y=f(x)$:
+$dy=f'(x)dx$
+$x=g(y)$, כי $g$ ההופכית.
+$x=a$ נותן $y=f(a)$. $x=b$ נותן $y=f(b)$.
+$\int_a^bxf'(x)dx=\int_{f(a)}^{f(b)}g(y)dy$
+מציבים ומקבלים את הנוסחה. מ.ש.ל.
+**ד.** $f(x)=\ln x$, ולכן $g(y)=e^y$. $a=1$, $b=e$.
+$f(1)=0$, $f(e)=1$
+$\int_1^e\ln xdx=e\cdot1-1\cdot0-\int_0^1e^ydy$
+$=e-(e-1)=1$
+@ t7.14
+**הרעיון:** הסכום הוא שטח של מלבנים ברוחב 1. הפונקציה יורדת, ולכן כל מלבן גבוה מהגרף, והסכום גדול מהאינטגרל.
+**שלב כללי:** תהי $f$ יורדת ממש. לכל $x\in(i,i+1]$ מתקיים $f(x)\lt f(i)$.
+$\int_i^{i+1}f(x)dx\lt f(i)\cdot1$
+מחברים עבור $i=1,2,\ldots,n$:
+$f(1)+f(2)+\cdots+f(n)\gt\int_1^{n+1}f(x)dx$
+**א.** $f(x)=\frac1{\sqrt x}$ יורדת.
+$\int_1^{n+1}\frac{dx}{\sqrt x}=\left[2\sqrt x\right]_1^{n+1}=2(\sqrt{n+1}-1)$
+לכן $1+\frac1{\sqrt2}+\cdots+\frac1{\sqrt n}\gt2(\sqrt{n+1}-1)$.
+**ב.** $f(x)=\frac1x$ יורדת.
+$\int_1^{n+1}\frac{dx}x=\left[\ln x\right]_1^{n+1}=\ln(n+1)$
+לכן $1+\frac12+\cdots+\frac1n\gt\ln(n+1)$. מ.ש.ל.
+`;
+}
 { // 80-mc86.js
 // the 28 multiple-choice questions of 5786 (semester B is translated from the French version). the correct option is listed first; the page shuffles.
 const M=(id,e,n,T,t,p,o,hint,s,why)=>Q.push({id,e,r:'חלק ב׳, שאלה '+n,pts:10,T:T.split(' '),t,p,o,i:0,hint,s,...(why?{why}:{}),mc:1});
@@ -5775,6 +6228,10 @@ for(const[k,i,f]of[['base','dom','f_dom0'],['lim','lop','f_lop'],['seq','sand','
 // HW.push({id:'t3',n:3,t:'רציפות',file:'<drive id>',due:'2026-12-21T20:00',note:'',g:[{t,nw,in,see:'chapter.idea',p,q:[[src,must,chapters,text,hint,solution],…]}]})
 //   src = the number and letter in the sheet itself. must = 1 when it had to be handed in. nw = what is new here compared with the group before.
 // HWL = {t4:'<base64>'}: solutions of what still has to be handed in. They are shown right away. A sheet with lock:1 waits for the date in due, or for the button "כבר הגשתי".
+// a solution is read line by line: every sentence gets its own line. Formulas, tags and ready code stay as they are.
+const LN='<span class="nxl"></span>';
+function byLine(h){h=String(h||'');if(!h||/<(pre|table|svg)/.test(h))return h;const P=h.split(/(\$\$[\s\S]*?\$\$|\$[^$]*\$|<b>[\s\S]*?<\/b>|\*\*[^*]+\*\*|\([^()$<\n]*\)|<[^>]+>)/);
+return P.map((x,i)=>i%2?x:x.replace(/(.?)([.?!])[ \u00a0]+(?=(\S?))/g,(m,a,d,n,at)=>{const w=/(?:^|[\s(])([א-ת]|\d{1,2})$/.exec(x.slice(0,at)+a);const end=at+m.length>=x.length;return w||end&&/^<\/(p|li)/.test(P[i+1]||'')?m:a+d+LN})).join('')}
 function makeHW(A){const{G,save,rich,ic,app}=A,$=(s,e=document)=>e.querySelector(s),$$=(s,e=document)=>[...e.querySelectorAll(s)];
 const dec=s=>JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(s),c=>c.charCodeAt()))),passed=s=>!s.due||Date.now()>+new Date(s.due);
 const day=d=>new Date(d).toLocaleDateString('he-IL',{day:'numeric',month:'numeric'});
@@ -5782,19 +6239,21 @@ const txt=s=>{s=String(s||'').trim();if(!s)return'';if(/^<(p|ul|ol|div|table)\b/
 // a formula piece that is wider than its box gets smaller, so nothing is cut on a phone
 const fit=el=>{$$('.katex',el).forEach(k=>{k.style.fontSize='';const b=k.closest('p,li,td,.hwq,.hwb,.hwi');if(!b||!b.clientWidth)return;const W=b.clientWidth-(b.matches('.hwb,.hwq,.hwi')?32:0);let m=0;$$('.base',k).forEach(x=>m=Math.max(m,x.getBoundingClientRect().width));if(m>W&&!k.closest('td'))k.style.setProperty('font-size',parseFloat(getComputedStyle(k).fontSize)*Math.max(.6,(W-2)/m)+'px','important')})};
 if(document.fonts&&document.fonts.addEventListener)document.fonts.addEventListener('loadingdone',()=>$$('.hwq,.hwi',app).forEach(fit));
+const LG={};for(const b of String(A.long||'').split(/\n@ /).slice(1)){const i=b.indexOf('\n');LG[b.slice(0,i).trim()]=b.slice(i+1)}
 const IT={};for(const s of HW){let un=null;if(typeof HWL!=='undefined'&&HWL[s.id])try{un=dec(HWL[s.id])}catch(e){}
-s.g.forEach((g,gi)=>{g.i=gi;g.s=s;g.q=g.q.map((q,i)=>{const[src,must,T,p,h,sol]=q,id=s.id+'.'+src;return IT[id]={id,src,must:!!must,T:String(T).split(' '),p,h,sol:sol||un&&un[src]||'',lk:!sol&&!!s.lock,g,s}})})}
+s.g.forEach((g,gi)=>{g.i=gi;g.s=s;g.q=g.q.map((q,i)=>{const[src,must,T,p,h,sol]=q,id=s.id+'.'+src;return IT[id]={id,src,must:!!must,T:String(T).split(' '),p,h,sol:byLine(sol||un&&un[src]||''),lk:!sol&&!!s.lock,g,s}})})}
 const ANY=HW.some(s=>s.g.some(g=>g.q.some(q=>q.must))),all=s=>s.g.flatMap(g=>g.q),D=()=>G('hw'),done=x=>D()[x.id]===1,again=x=>D()[x.id]===2,cnt=L=>L.filter(done).length;
 const open1=s=>!passed(s),sent=s=>!!G('hwsent')[s.id],shut=s=>s.lock&&!passed(s)&&!sent(s),sentB=s=>`<button class="main" data-sent="${s.id}">${ic('check')}${s.sent||'כבר הגשתי, לפתוח את הפתרונות'}</button>`,lockT=s=>s.why||`הפתרון המלא של שאלות להגשה ייפתח כאן אחרי שמגישים, או אחרי מועד ההגשה${s.soon?'. עוד לא פורסם מועד, אז בינתיים '+day(s.due):', '+day(s.due)}.`;
 const card=(x,where)=>`<div class="hwq" data-hw="${x.id}" id="hw-${x.id.replace(/[^\w\u0590-\u05ff]/g,'_')}"><div class="hwh"><b>${where?`תרגיל ${x.s.n}, `:''}${x.src.replace(/ -(?=\d)/g,' \u200e-')}</b>${ANY?`<span class="${x.must?'mu':''}">${x.must?'להגשה':'לא להגשה'}</span>`:''}<i>${done(x)?ic('check'):again(x)?ic('redo'):''}</i></div>${txt(x.p)}<div class="hp">${x.h?`<button data-b="h" aria-expanded="false">${ic('bulb')}רמז</button>`:''}<button data-b="s" aria-expanded="false">${ic('eye')}פתרון מלא</button></div><div class="hwb" aria-live="polite"></div></div>`;
 const intro=(g,where)=>`<div class="hwg"><h${where?3:2}>${where?'':g.i+1+'. '}${rich(g.t)}</h${where?3:2}>${g.nw?`<p class="nw"><b>מה חדש כאן:</b> ${rich(g.nw)}</p>`:''}<div class="hp">${g.in?`<button data-in="${g.s.id}.${g.i}" aria-expanded="false">${ic('book')}הקדמה קצרה</button>`:''}${g.see?`<a class="go" href="${A.href(g.see)}">${ic('play')}לשיעור: ${rich(A.name(g.see))}</a>`:''}</div><div class="hwi" aria-live="polite"></div>${g.p?txt(g.p):''}</div>`;
 // one listener for every place that shows exercises
 function wire(el){el.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const n=b.dataset.in;
+if(b.dataset.long){const o=b.getAttribute('aria-expanded')!=='true',d=b.nextElementSibling,x=IT[b.dataset.long],rd=A.read?x.T.map(A.read).filter(Boolean).join(''):'';b.setAttribute('aria-expanded',o);d.hidden=!o;if(o&&!d.firstChild){d.innerHTML=txt(LG[x.id])+(rd?`<details><summary>סיכומים של סטודנטים ומרצים על הנושא</summary>${rd}</details>`:'');fit(d)}return}
 if(b.dataset.sent){const q=b.closest('.hwq');G('hwsent')[b.dataset.sent]=1;save();const k=q&&$('[data-b="s"]',q);if(k){k.setAttribute('aria-expanded',false);k.click()}el.dispatchEvent(new Event('sent'));return}
 if(n){const[a,i]=n.split('.'),g=HW.find(s=>s.id===a).g[i],o=b.getAttribute('aria-expanded')!=='true',h=b.closest('.hwg').querySelector('.hwi');b.setAttribute('aria-expanded',o);h.innerHTML=o?txt(g.in):'';fit(h);A.figs&&A.figs(h);return}
 const c=b.closest('.hwq');if(!c)return;const x=IT[c.dataset.hw],k=b.dataset.b,box=$('.hwb',c);
 if(k){const o=b.getAttribute('aria-expanded')!=='true';$$('[data-b]',c).forEach(y=>y.setAttribute('aria-expanded',y===b&&o));box.className='hwb '+(o?k==='h'?'hintb':'sol':'');
-box.innerHTML=!o?'':k==='h'?txt(x.h):x.sol&&!(x.lk&&shut(x.s))?`${txt(x.sol)}<div class="row"><button class="yes main">${ic('check')}הצלחתי</button><button class="no">${ic('redo')}לחזור לזה</button></div>`:`<p>${x.s.due&&shut(x.s)?lockT(x.s)+(x.h?' בינתיים יש רמז.':''):'הפתרון עוד לא נכתב.'}</p>${x.lk&&shut(x.s)?`<div class="row">${sentB(x.s)}</div>`:''}`;fit(box);A.figs&&A.figs(box);return}
+box.innerHTML=!o?'':k==='h'?txt(x.h):x.sol&&!(x.lk&&shut(x.s))?`${txt(x.sol)}${LG[x.id]?`<button class="lgb" data-long="${x.id}" aria-expanded="false">${ic('eye')}הסבר מפורט, צעד צעד</button><div class="lg" hidden></div>`:''}<div class="row"><button class="yes main">${ic('check')}הצלחתי</button><button class="no">${ic('redo')}לחזור לזה</button></div>`:`<p>${x.s.due&&shut(x.s)?lockT(x.s)+(x.h?' בינתיים יש רמז.':''):'הפתרון עוד לא נכתב.'}</p>${x.lk&&shut(x.s)?`<div class="row">${sentB(x.s)}</div>`:''}`;fit(box);A.figs&&A.figs(box);return}
 if(b.matches('.yes,.no')){D()[x.id]=b.matches('.yes')?1:2;save();$('.hwh i',c).innerHTML=done(x)?ic('check'):ic('redo');$('.hwh i',c).className=done(x)?'good':'err';$$('[data-b]',c).forEach(y=>y.setAttribute('aria-expanded',false));box.className='hwb';box.innerHTML='';el.dispatchEvent(new Event('hw'))}})}
 function list(){const T=HW.flatMap(all),m=T.filter(x=>x.must);
 app.innerHTML=`<header class="band blue"><div><h1>שיעורי בית</h1><p style="margin-top:8px">התרגילים שאתם כבר מכירים, בסדר שקל ללמוד. בכל קבוצה כתוב מה חדש בה, ובכל שאלה יש רמז ופתרון מלא.</p>${cnt(T)?`<p>פתרת ${cnt(T)} מתוך ${T.length}.</p>`:''}</div></header><section class="band"><div><ul class="list hwl">${HW.map(s=>{const L=all(s),c=cnt(L);return`<li><a href="#hw-${s.id}"><b>${ic('pen')}תרגיל ${s.n}: ${s.t}</b><em>${c?c+'/'+L.length:''}</em><span>${L.length} סעיפים${L.some(x=>x.must)?`, ${L.every(x=>x.must)?'כולם':L.filter(x=>x.must).length+' מהם'} להגשה`:', לאימון'}.${open1(s)&&!s.why?` ${s.soon?'עוד לא נפתח להגשה.':'פתוח להגשה עד '+day(s.due)+'.'}`:''}</span></a></li>`}).join('')}</ul>${A.note?`<p class="tag">${A.note}</p>`:''}</div></section>`}
@@ -5910,7 +6369,7 @@ const same=(x,a)=>[].concat(a).some(t=>norm(x)===norm(t)||Math.abs(num(x)-num(t)
 function quiz(el,id,q,after){let s=QS(id);const ord=q.ord||(q.o||[]).map((_,i)=>i);
 function draw(){const f=over(id);el.innerHTML=`${para(q.p)}${q.fig?`<div data-fig="${q.fig}"></div>`:''}${q.o?`<div class="opts">${ord.map(i=>`<button data-o="${i}" ${f||(s.x||[]).includes(i)?'disabled':''} class="${f&&i===q.i?'main':(s.x||[]).includes(i)?'x':''}"><span>${rich(q.o[i])}</span></button>`).join('')}</div>`:`<form class="row"><input id="${id}-ans" aria-label="התשובה שלך" placeholder="..." value="${esc(s.d)}" ${f?'disabled':''} autocomplete="off" autocapitalize="off" spellcheck="false"><button class="main" ${f?'hidden':''}>בדיקה</button></form>`}
 <div aria-live="polite">${s.ok?`<p class="good">${ic('check')} נכון</p>`:f?'':s.n?`<p class="err">${ic('x')} עוד לא. ${s.x&&q.why&&q.why[s.x[s.x.length-1]]?rich(q.why[s.x[s.x.length-1]]):'נסה שוב.'}</p>`:''}${s.h&&!f?`<p class="hintb">${ic('bulb')} ${rich(q.hint)}</p>`:''}</div>
-${f?`<div class="sol">${s.ok||!q.o&&!q.a?'':`<p><b>התשובה: </b>${q.o?rich(q.o[q.i]):(v=>/[א-ת]/.test(v)?rich(v):`<bdi dir="ltr">${rich(v)}</bdi>`)(String([].concat(q.show||q.a)[0]))}</p>`}${q.s?para(q.s):''}${shl(q)}<button class="again">${ic('redo')}שוב</button></div>`:`<div class="row"><button class="hint" ${s.h||!q.hint?'hidden':''}>${ic('bulb')}רמז</button><button class="solve" ${(q.hint?s.h&&s.n>=s.h:s.n)?'':'hidden'}>${ic('eye')}פתרון</button></div>`}`;figs(el)}
+${f?`<div class="sol">${s.ok||!q.o&&!q.a?'':`<p><b>התשובה: </b>${q.o?rich(q.o[q.i]):(v=>/[א-ת]/.test(v)?rich(v):`<bdi dir="ltr">${rich(v)}</bdi>`)(String([].concat(q.show||q.a)[0]))}</p>`}${q.s?para(byLine(q.s)):''}${shl(q)}<button class="again">${ic('redo')}שוב</button></div>`:`<div class="row"><button class="hint" ${s.h||!q.hint?'hidden':''}>${ic('bulb')}רמז</button><button class="solve" ${(q.hint?s.h&&s.n>=s.h:s.n)?'':'hidden'}>${ic('eye')}פתרון</button></div>`}`;figs(el)}
 const judge=ok=>{if(ok){s.ok=1;did();if(!s.n)delete s.w}else s.n++;save();draw();after&&after()};
 el.onsubmit=e=>{e.preventDefault();s.d=$('input',el).value;if(s.d.trim())judge(same(s.d,q.a))};el.oninput=e=>{if(e.target.id===id+'-ans'){s.d=e.target.value;save()}};
 el.onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.o){const i=+b.dataset.o;if(i!==q.i)(s.x=s.x||[]).push(i);judge(i===q.i)}else if(b.matches('.hint')){s.h=s.n+1;save();draw()}else if(b.matches('.solve')){s.end=1;save();draw();after&&after()}else if(b.matches('.again')){const w=isWrong(s);s=S[id]={d:'',n:0};if(w)s.w=1;save();draw();after&&after()}};draw()}
@@ -5920,7 +6379,7 @@ function written(el,id,q,after){let s=QS(id),open='';const H=q.help||{};
 const tabs=L=>{L=L.filter(x=>H[x[0]]||x[0]==='f'&&q.fs);return L.length?`<div class="hp">${L.map(([k,i,t])=>`<button data-hp="${k}" aria-expanded="${open===k}">${ic(i)}${t}</button>`).join('')}</div><div class="hpb" aria-live="polite">${open?panel[open]():''}</div>`:''};
 const list=a=>Array.isArray(a)?`<ul>${a.map(x=>`<li>${rich(x)}</li>`).join('')}</ul>`:para(a),pts=()=>H.g.reduce((n,[p],i)=>n+((s.g||[]).includes(i)?p:0),0);
 const panel={a:()=>list(H.a),b:()=>para(H.b),k:()=>list(H.k),f:()=>shl(q),g:()=>`<p>מסמנים מה יש אצלך:</p>${H.g.map(([p,t],i)=>`<label><input type="checkbox" data-g="${i}" ${(s.g||[]).includes(i)?'checked':''}><span>${rich(t)}</span><b>${p}%</b></label>`).join('')}<p class="sum">בערך <b>${pts()}%</b> מהשאלה</p><p class="tag">${H.gv?'לפי המחוון של הקורס.':'החלוקה היא הערכה. אין מחוון רשמי.'}</p>`};
-const draw=()=>{el.innerHTML=`${para(q.p)}${q.fig?`<div data-fig="${q.fig}"></div>`:''}${s.end?`<div class="sol"><h3 style="margin-top:0">פתרון</h3>${para(q.sol)}${shl(q)}<p class="tag">${VER[q.ver]}</p>${tabs([['g','check','כמה נקודות הייתי מקבל?']])}<div class="row">${s.ok?`<span class="good">${ic('check')} הצלחת</span>`:`<button class="yes main">${ic('check')}הצלחתי</button>`}<button class="again">${ic('redo')}שוב</button></div></div>`:`${tabs([['a','paper',HL[0]],['b','bulb',HL[1]],['k','pen',HL[2]],['f','sum','מה יש בדף?']])}<button class="solve main">${ic('eye')}להשוות לפתרון</button>`}`;figs(el)};
+const draw=()=>{el.innerHTML=`${para(q.p)}${q.fig?`<div data-fig="${q.fig}"></div>`:''}${s.end?`<div class="sol"><h3 style="margin-top:0">פתרון</h3>${para(byLine(q.sol))}${shl(q)}<p class="tag">${VER[q.ver]}</p>${tabs([['g','check','כמה נקודות הייתי מקבל?']])}<div class="row">${s.ok?`<span class="good">${ic('check')} הצלחת</span>`:`<button class="yes main">${ic('check')}הצלחתי</button>`}<button class="again">${ic('redo')}שוב</button></div></div>`:`${tabs([['a','paper',HL[0]],['b','bulb',HL[1]],['k','pen',HL[2]],['f','sum','מה יש בדף?']])}<button class="solve main">${ic('eye')}להשוות לפתרון</button>`}`;figs(el)};
 el.onchange=e=>{const g=e.target.dataset.g;if(g===undefined)return;s.g=(s.g||[]).filter(x=>x!==+g);if(e.target.checked)s.g.push(+g);save();$('.sum b',el).textContent=pts()+'%'};
 el.onclick=e=>{const b=e.target.closest('button');if(!b)return;const k=b.dataset.hp;if(k){open=open===k?'':k;draw();$(`[data-hp="${k}"]`,el).focus({preventScroll:true});return}open='';if(b.matches('.solve'))s.end=1;else if(b.matches('.yes')){s.ok=1;did()}else s=S[id]={d:'',n:0};save();draw();after&&after()};draw()}
 const ask=(el,id,q,after)=>(q.sol?written:quiz)(el,id,q,after);
@@ -6015,7 +6474,7 @@ setAll('[data-z]',b=>b.onclick=()=>setZoom(+b.dataset.z));$('[data-fx]').onclick
 if(back&&last()){const L=last(),d=key==='x'&&L[2]&&$(`.ex[data-id="${L[2]}"]`);if(d){d.open=true;setTimeout(()=>d.scrollIntoView(),60)}else if(S.$y>.02)setTimeout(()=>scrollTo(0,S.$y*root.scrollHeight),60)}}
 
 // ---- homework: hw.js ----
-const HX=HW.length?makeHW({G,save,rich,ic,app,figs,note:COURSE.hwNote,href:k=>{const[c,x]=k.split('.');return'#'+c+'-l'+(x?'-'+x:'')},name:k=>{const[c,x]=k.split('.'),i=x&&CH[CX(c)].ideas.find(y=>y.id===x);return i?i.t:kname(c)}}):null;
+const HX=HW.length?makeHW({G,save,rich,ic,app,figs,note:COURSE.hwNote,long:COURSE.long,read:reading,href:k=>{const[c,x]=k.split('.');return'#'+c+'-l'+(x?'-'+x:'')},name:k=>{const[c,x]=k.split('.'),i=x&&CH[CX(c)].ideas.find(y=>y.id===x);return i?i.t:kname(c)}}):null;
 
 // ---- exams and mixed practice ----
 const bk=`<p style="margin:0"><a href="#tests">${ic('back')} מבחנים ותרגול</a></p>`,wrongs=()=>Q.filter(q=>isWrong(S['x'+q.id]));
@@ -6045,7 +6504,7 @@ function exam(id){const x=MOCK.find(m=>m.id===id);if(!x)return tests();const E=G
 const GQ=x.q.map(([q,p])=>[].concat(q).map((z,m)=>({q:Q.find(y=>y.id===z),p:[].concat(p)[m],j:n++}))),L=GQ.flat(),open=GQ.map(g=>g.some(y=>!y.q.o)),part=x.cap&&open.some(o=>!o),[pa,pb]=x.pickIn||[0,GQ.length],nOpen=x.pickIn?pb-pa:part?open.filter(Boolean).length:GQ.length,pick=x.pick||nOpen,choose=pick<nOpen,sel=g=>choose&&(!part||open[g])&&g>=pa&&g<pb;
 r.mc=r.mc||{};r.pt=r.pt||{};r.sel=r.sel||{};const on=g=>!sel(g)||!!r.sel[g],sum=g=>g.reduce((a,y)=>a+y.p,0);
 if(!r.start){app.innerHTML=`<header class="band blue"><div>${bk}<h1>${x.t}</h1></div></header><section class="band"><div><ul><li>${x.mins} דקות. השעון מתחיל כשלוחצים, וממשיך גם אם סוגרים את הדף.</li>${x.about&&(!choose||x.pickIn||x.about.length>70)?`<li>${rich(x.about)}</li>`:''}${choose?`<li>${part?'בחלק א׳ ':x.pickIn?`משאלות ${pa+1} עד ${pb} `:''}עונים על ${pick}${x.pickIn?'':` מתוך ${nOpen}`}. מסמנים על מה בחרת לענות.${x.pickIn&&!x.capIn?' השאר חובה.':''}</li>`:''}${part?`<li>בחלק ב׳ ${open.filter(o=>!o).length} שאלות אמריקאיות, עד ${x.cap} נקודות.</li>`:''}<li>${L.every(y=>y.q.o)?'מסמנים תשובה לכל שאלה. בסוף מקבלים ציון ורואים פתרונות.':'פותרים על דף. בסוף רואים פתרונות ונותנים לעצמך נקודות.'}</li></ul><p class="row"><button class="main" id="go">להתחיל</button>${go('sheet','דף הנוסחאות')}</p></div></section>`;$('#go').onclick=()=>{r.start=Date.now();save();exam(id);scrollTo(0,0)};return}
-const end=!!r.end,one=({q,p,j},many)=>`${many?`<p class="tag" style="margin-top:18px">${p} נקודות</p>`:''}${para(q.p)}${q.fig?`<div data-fig="${q.fig}"></div>`:''}${q.o?`<div class="opts">${(q.ord||q.o.map((_,m)=>m)).map(m=>`<button data-q="${j}" data-o="${m}" ${end?'disabled':''} class="${end&&m===q.i?'main':end&&r.mc[j]===m?'x':''}"><span>${rich(q.o[m])}</span></button>`).join('')}</div>`:''}${end?`<div class="sol">${q.o?`<p class="${r.mc[j]===q.i?'good':'err'}">${r.mc[j]===q.i?'נכון.':'לא נכון.'}</p>${para(q.s||'')}${shl(q)}`:`${para(q.sol||q.s||'')}${shl(q)}${q.help&&q.help.g?`<ul>${share(q.help.g,p).map(([c,t])=>`<li>${rich(t)} (${c})</li>`).join('')}</ul>`:''}<p class="row"><label for="pt${j}">כמה נקודות מגיעות לך, מתוך ${p}?</label><input type="number" min="0" max="${p}" id="pt${j}" data-p="${j}" value="${r.pt[j]??''}" style="width:90px"></p>`}</div>`:''}`;
+const end=!!r.end,one=({q,p,j},many)=>`${many?`<p class="tag" style="margin-top:18px">${p} נקודות</p>`:''}${para(q.p)}${q.fig?`<div data-fig="${q.fig}"></div>`:''}${q.o?`<div class="opts">${(q.ord||q.o.map((_,m)=>m)).map(m=>`<button data-q="${j}" data-o="${m}" ${end?'disabled':''} class="${end&&m===q.i?'main':end&&r.mc[j]===m?'x':''}"><span>${rich(q.o[m])}</span></button>`).join('')}</div>`:''}${end?`<div class="sol">${q.o?`<p class="${r.mc[j]===q.i?'good':'err'}">${r.mc[j]===q.i?'נכון.':'לא נכון.'}</p>${para(byLine(q.s||''))}${shl(q)}`:`${para(byLine(q.sol||q.s||''))}${shl(q)}${q.help&&q.help.g?`<ul>${share(q.help.g,p).map(([c,t])=>`<li>${rich(t)} (${c})</li>`).join('')}</ul>`:''}<p class="row"><label for="pt${j}">כמה נקודות מגיעות לך, מתוך ${p}?</label><input type="number" min="0" max="${p}" id="pt${j}" data-p="${j}" value="${r.pt[j]??''}" style="width:90px"></p>`}</div>`:''}`;
 app.innerHTML=`<header class="band blue" style="padding-block:18px 20px"><div>${bk}<h1>${x.t}</h1>${end?'<p id="sc" style="margin-top:8px"></p>':''}</div></header><div class="xh"><span class="row" style="margin:0">${ic('timer')}<span class="tm" id="tm"></span></span>${end?'<button id="re">מבחן מחדש</button>':'<button class="main" id="sb2">הגשה</button>'}</div><section class="band"><div>${GQ.map((g,k)=>`${part&&(k===0||open[k]!==open[k-1])?`<h2 style="margin-top:34px">${open[k]?'חלק א׳: שאלות פתוחות':'חלק ב׳: שאלות אמריקאיות'}</h2>`:''}<div class="f"><h2>שאלה ${k+1} <span class="tag">(${sum(g)} נקודות)</span></h2>${sel(k)?`<p class="row"><input type="checkbox" id="sel${k}" data-sel="${k}" ${r.sel[k]?'checked':''}><label for="sel${k}">בחרתי לענות על השאלה הזאת</label></p>`:''}${g.map(y=>one(y,g.length>1)).join('')}</div>`).join('')}<p class="err" id="mx" role="alert"></p></div></section>`;figs(app);
 const tick=()=>{const l=Math.max(0,x.mins*60-Math.floor(((r.end||Date.now())-r.start)/1000));$('#tm').textContent=`${Math.floor(l/60)}:${String(l%60).padStart(2,'0')}`;$('#tm').classList.toggle('err',!l&&!end)};tick();
 const paint=()=>setAll('[data-q]',b=>{const o=r.mc[b.dataset.q]===+b.dataset.o;b.classList.toggle('pick',o);b.setAttribute('aria-pressed',o)});

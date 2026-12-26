@@ -132,6 +132,12 @@ input,textarea,select{font-size:16px;min-height:44px;padding:8px 12px;border:1.5
 .run{background:var(--sf)!important;border-style:dashed!important}.run mark{background:var(--yellow-t);color:inherit;border-radius:4px;padding:0 5px}
 h3[id^=sec]{scroll-margin-top:130px}
 
+.nxl{display:block;height:.4em}
+.lgb{margin:8px 0;min-height:42px}
+.lg{border-top:1px solid var(--line,#0002);margin-top:8px;padding-top:10px}
+.lg p{margin:0 0 7px}
+.lg details{margin-top:12px}
+
 /*HWC end*/
 </style><script src="/v/keep.js?69a343b0" defer></script></head><body>
 <nav id="nav" aria-label="ניווט ראשי"><a href="#home">פרקים</a><a href="#hw">ש״ב</a><a href="#tests">מבחנים</a><a href="#code">קוד</a><a href="#sheet">נוסחאות</a><a href="#track">מעקב</a><button id="th" type="button"></button></nav>
@@ -4809,6 +4815,10 @@ const HW=[{"id":"t2","n":2,"t":"קלט, פלט ואופרטורים","file":"1Fm
 // HW.push({id:'t3',n:3,t:'רציפות',file:'<drive id>',due:'2026-12-21T20:00',note:'',g:[{t,nw,in,see:'chapter.idea',p,q:[[src,must,chapters,text,hint,solution],…]}]})
 //   src = the number and letter in the sheet itself. must = 1 when it had to be handed in. nw = what is new here compared with the group before.
 // HWL = {t4:'<base64>'}: solutions of what still has to be handed in. They are shown right away. A sheet with lock:1 waits for the date in due, or for the button "כבר הגשתי".
+// a solution is read line by line: every sentence gets its own line. Formulas, tags and ready code stay as they are.
+const LN='<span class="nxl"></span>';
+function byLine(h){h=String(h||'');if(!h||/<(pre|table|svg)/.test(h))return h;const P=h.split(/(\$\$[\s\S]*?\$\$|\$[^$]*\$|<b>[\s\S]*?<\/b>|\*\*[^*]+\*\*|\([^()$<\n]*\)|<[^>]+>)/);
+return P.map((x,i)=>i%2?x:x.replace(/(.?)([.?!])[ \u00a0]+(?=(\S?))/g,(m,a,d,n,at)=>{const w=/(?:^|[\s(])([א-ת]|\d{1,2})$/.exec(x.slice(0,at)+a);const end=at+m.length>=x.length;return w||end&&/^<\/(p|li)/.test(P[i+1]||'')?m:a+d+LN})).join('')}
 function makeHW(A){const{G,save,rich,ic,app}=A,$=(s,e=document)=>e.querySelector(s),$$=(s,e=document)=>[...e.querySelectorAll(s)];
 const dec=s=>JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(s),c=>c.charCodeAt()))),passed=s=>!s.due||Date.now()>+new Date(s.due);
 const day=d=>new Date(d).toLocaleDateString('he-IL',{day:'numeric',month:'numeric'});
@@ -4816,19 +4826,21 @@ const txt=s=>{s=String(s||'').trim();if(!s)return'';if(/^<(p|ul|ol|div|table)\b/
 // a formula piece that is wider than its box gets smaller, so nothing is cut on a phone
 const fit=el=>{$$('.katex',el).forEach(k=>{k.style.fontSize='';const b=k.closest('p,li,td,.hwq,.hwb,.hwi');if(!b||!b.clientWidth)return;const W=b.clientWidth-(b.matches('.hwb,.hwq,.hwi')?32:0);let m=0;$$('.base',k).forEach(x=>m=Math.max(m,x.getBoundingClientRect().width));if(m>W&&!k.closest('td'))k.style.setProperty('font-size',parseFloat(getComputedStyle(k).fontSize)*Math.max(.6,(W-2)/m)+'px','important')})};
 if(document.fonts&&document.fonts.addEventListener)document.fonts.addEventListener('loadingdone',()=>$$('.hwq,.hwi',app).forEach(fit));
+const LG={};for(const b of String(A.long||'').split(/\n@ /).slice(1)){const i=b.indexOf('\n');LG[b.slice(0,i).trim()]=b.slice(i+1)}
 const IT={};for(const s of HW){let un=null;if(typeof HWL!=='undefined'&&HWL[s.id])try{un=dec(HWL[s.id])}catch(e){}
-s.g.forEach((g,gi)=>{g.i=gi;g.s=s;g.q=g.q.map((q,i)=>{const[src,must,T,p,h,sol]=q,id=s.id+'.'+src;return IT[id]={id,src,must:!!must,T:String(T).split(' '),p,h,sol:sol||un&&un[src]||'',lk:!sol&&!!s.lock,g,s}})})}
+s.g.forEach((g,gi)=>{g.i=gi;g.s=s;g.q=g.q.map((q,i)=>{const[src,must,T,p,h,sol]=q,id=s.id+'.'+src;return IT[id]={id,src,must:!!must,T:String(T).split(' '),p,h,sol:byLine(sol||un&&un[src]||''),lk:!sol&&!!s.lock,g,s}})})}
 const ANY=HW.some(s=>s.g.some(g=>g.q.some(q=>q.must))),all=s=>s.g.flatMap(g=>g.q),D=()=>G('hw'),done=x=>D()[x.id]===1,again=x=>D()[x.id]===2,cnt=L=>L.filter(done).length;
 const open1=s=>!passed(s),sent=s=>!!G('hwsent')[s.id],shut=s=>s.lock&&!passed(s)&&!sent(s),sentB=s=>`<button class="main" data-sent="${s.id}">${ic('check')}${s.sent||'כבר הגשתי, לפתוח את הפתרונות'}</button>`,lockT=s=>s.why||`הפתרון המלא של שאלות להגשה ייפתח כאן אחרי שמגישים, או אחרי מועד ההגשה${s.soon?'. עוד לא פורסם מועד, אז בינתיים '+day(s.due):', '+day(s.due)}.`;
 const card=(x,where)=>`<div class="hwq" data-hw="${x.id}" id="hw-${x.id.replace(/[^\w\u0590-\u05ff]/g,'_')}"><div class="hwh"><b>${where?`תרגיל ${x.s.n}, `:''}${x.src.replace(/ -(?=\d)/g,' \u200e-')}</b>${ANY?`<span class="${x.must?'mu':''}">${x.must?'להגשה':'לא להגשה'}</span>`:''}<i>${done(x)?ic('check'):again(x)?ic('redo'):''}</i></div>${txt(x.p)}<div class="hp">${x.h?`<button data-b="h" aria-expanded="false">${ic('bulb')}רמז</button>`:''}<button data-b="s" aria-expanded="false">${ic('eye')}פתרון מלא</button></div><div class="hwb" aria-live="polite"></div></div>`;
 const intro=(g,where)=>`<div class="hwg"><h${where?3:2}>${where?'':g.i+1+'. '}${rich(g.t)}</h${where?3:2}>${g.nw?`<p class="nw"><b>מה חדש כאן:</b> ${rich(g.nw)}</p>`:''}<div class="hp">${g.in?`<button data-in="${g.s.id}.${g.i}" aria-expanded="false">${ic('book')}הקדמה קצרה</button>`:''}${g.see?`<a class="go" href="${A.href(g.see)}">${ic('play')}לשיעור: ${rich(A.name(g.see))}</a>`:''}</div><div class="hwi" aria-live="polite"></div>${g.p?txt(g.p):''}</div>`;
 // one listener for every place that shows exercises
 function wire(el){el.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const n=b.dataset.in;
+if(b.dataset.long){const o=b.getAttribute('aria-expanded')!=='true',d=b.nextElementSibling,x=IT[b.dataset.long],rd=A.read?x.T.map(A.read).filter(Boolean).join(''):'';b.setAttribute('aria-expanded',o);d.hidden=!o;if(o&&!d.firstChild){d.innerHTML=txt(LG[x.id])+(rd?`<details><summary>סיכומים של סטודנטים ומרצים על הנושא</summary>${rd}</details>`:'');fit(d)}return}
 if(b.dataset.sent){const q=b.closest('.hwq');G('hwsent')[b.dataset.sent]=1;save();const k=q&&$('[data-b="s"]',q);if(k){k.setAttribute('aria-expanded',false);k.click()}el.dispatchEvent(new Event('sent'));return}
 if(n){const[a,i]=n.split('.'),g=HW.find(s=>s.id===a).g[i],o=b.getAttribute('aria-expanded')!=='true',h=b.closest('.hwg').querySelector('.hwi');b.setAttribute('aria-expanded',o);h.innerHTML=o?txt(g.in):'';fit(h);A.figs&&A.figs(h);return}
 const c=b.closest('.hwq');if(!c)return;const x=IT[c.dataset.hw],k=b.dataset.b,box=$('.hwb',c);
 if(k){const o=b.getAttribute('aria-expanded')!=='true';$$('[data-b]',c).forEach(y=>y.setAttribute('aria-expanded',y===b&&o));box.className='hwb '+(o?k==='h'?'hintb':'sol':'');
-box.innerHTML=!o?'':k==='h'?txt(x.h):x.sol&&!(x.lk&&shut(x.s))?`${txt(x.sol)}<div class="row"><button class="yes main">${ic('check')}הצלחתי</button><button class="no">${ic('redo')}לחזור לזה</button></div>`:`<p>${x.s.due&&shut(x.s)?lockT(x.s)+(x.h?' בינתיים יש רמז.':''):'הפתרון עוד לא נכתב.'}</p>${x.lk&&shut(x.s)?`<div class="row">${sentB(x.s)}</div>`:''}`;fit(box);A.figs&&A.figs(box);return}
+box.innerHTML=!o?'':k==='h'?txt(x.h):x.sol&&!(x.lk&&shut(x.s))?`${txt(x.sol)}${LG[x.id]?`<button class="lgb" data-long="${x.id}" aria-expanded="false">${ic('eye')}הסבר מפורט, צעד צעד</button><div class="lg" hidden></div>`:''}<div class="row"><button class="yes main">${ic('check')}הצלחתי</button><button class="no">${ic('redo')}לחזור לזה</button></div>`:`<p>${x.s.due&&shut(x.s)?lockT(x.s)+(x.h?' בינתיים יש רמז.':''):'הפתרון עוד לא נכתב.'}</p>${x.lk&&shut(x.s)?`<div class="row">${sentB(x.s)}</div>`:''}`;fit(box);A.figs&&A.figs(box);return}
 if(b.matches('.yes,.no')){D()[x.id]=b.matches('.yes')?1:2;save();$('.hwh i',c).innerHTML=done(x)?ic('check'):ic('redo');$('.hwh i',c).className=done(x)?'good':'err';$$('[data-b]',c).forEach(y=>y.setAttribute('aria-expanded',false));box.className='hwb';box.innerHTML='';el.dispatchEvent(new Event('hw'))}})}
 function list(){const T=HW.flatMap(all),m=T.filter(x=>x.must);
 app.innerHTML=`<header class="band blue"><div><h1>שיעורי בית</h1><p style="margin-top:8px">התרגילים שאתם כבר מכירים, בסדר שקל ללמוד. בכל קבוצה כתוב מה חדש בה, ובכל שאלה יש רמז ופתרון מלא.</p>${cnt(T)?`<p>פתרת ${cnt(T)} מתוך ${T.length}.</p>`:''}</div></header><section class="band"><div><ul class="list hwl">${HW.map(s=>{const L=all(s),c=cnt(L);return`<li><a href="#hw-${s.id}"><b>${ic('pen')}תרגיל ${s.n}: ${s.t}</b><em>${c?c+'/'+L.length:''}</em><span>${L.length} סעיפים${L.some(x=>x.must)?`, ${L.every(x=>x.must)?'כולם':L.filter(x=>x.must).length+' מהם'} להגשה`:', לאימון'}.${open1(s)&&!s.why?` ${s.soon?'עוד לא נפתח להגשה.':'פתוח להגשה עד '+day(s.due)+'.'}`:''}</span></a></li>`}).join('')}</ul>${A.note?`<p class="tag">${A.note}</p>`:''}</div></section>`}
