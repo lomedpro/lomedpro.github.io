@@ -1198,6 +1198,47 @@ ${dr.pend()}
 @ 1ג ¦ coll work fric ¦ גם בקטע BC מקדם החיכוך $0.1$. ¦ לאורך המישור הנורמל קטן יותר, והדרך היא $h/\sin60°$. ¦
 `);
 }
+{ // 77-hw-say.js
+// homework 2 to 6: one or two sentences in words before a solution that is only numbers. "sheet source ¦ text"
+{const T=String.raw`
+t2 2ב ¦ נעצרה אומר שהמהירות 0. ההתחלה 30, ובכל שנייה יורדים 2.
+t2 2ג ¦ המהירות יורדת באופן אחיד, ולכן המרחק הוא המהירות הממוצעת כפול הזמן. הממוצעת היא חצי מ־30.
+t2 2ד ¦ שני שלבים. קודם מוצאים מה המהירות בתחילת הבלימה. אחר כך התאוצה: בכמה ירדה המהירות, חלקי הזמן.
+pqv 1 ¦ מתחילים מגובה 80 ומהירות 20 למעלה. מציבים כל זמן ב־$y=80+20t-5t^2$.
+pqv 2 ¦ בכל שנייה המהירות יורדת ב־10. מהירות שלילית אומרת שהגוף כבר בדרך למטה.
+pqv 3 ¦ בשיא הגוף נעצר לרגע. לכן מחפשים מתי המהירות היא 0.
+pqv 4 ¦ מציבים את הזמן של השיא במשוואת הגובה.
+pqv 5 ¦ התנועה סימטרית: לרדת חזרה לאותו גובה לוקח בדיוק כמו לעלות.
+pqv 6 ¦ באותו גובה המהירות באותו גודל, רק בכיוון ההפוך.
+pqv 7 ¦ ברצפה הגובה הוא 0. זו משוואה ריבועית. לוקחים רק את הפתרון החיובי, כי זמן לא יכול להיות שלילי.
+pqv 8 ¦ מציבים את זמן הפגיעה במשוואת המהירות. המינוס אומר שהכיוון למטה.
+pqv 12 ¦ הגוף השני נעזב ממנוחה, ולכן המהירות היא 10 כפול הזמן שמצאנו.
+t3 1א ¦ נתונים מרחק וזווית, ורוצים $x$ ו־$y$. קוסינוס נותן את $x$, וסינוס את $y$. מעל 90 מעלות $x$ שלילי.
+t3 1ג ¦ הכיוון ההפוך: פיתגורס נותן את המרחק, וטנגנס את הזווית. $x$ שלילי, ולכן מוסיפים 180 למה שהמחשבון נותן.
+t3 2א ¦ מפרקים כל קטע לרכיבים: גודל כפול קוסינוס, וגודל כפול סינוס.
+t3 2ב ¦ וקטורים מחברים לפי רכיבים: $x$ עם $x$, ו־$y$ עם $y$.
+t3 2ג ¦ לחזור אומר ללכת את אותו וקטור הפוך. מחליפים סימן לשני הרכיבים, ואז מוצאים גודל וזווית.
+t3 3א ¦ העתק הוא תמיד **סוף פחות התחלה**, בכל רכיב לבד.
+t3 3ב ¦ גודל עם פיתגורס. לזווית: שני הרכיבים שליליים, ולכן הרביע השלישי, ומוסיפים 180.
+t3 3ג ¦ הכיוון ההפוך: שני הסימנים מתהפכים. האורך לא משתנה, והזווית זזה ב־180.
+t3 4א ¦ סוף פחות התחלה. במסך $y$ גדל כלפי **מטה**, ולכן שינוי שלילי אומר למעלה.
+t3 4ב ¦ הופכים רק את הסימן של $y$. ימינה ושמאלה לא השתנו.
+t3 4ג ¦ פיתגורס לאורך, וטנגנס לזווית. שני הרכיבים חיוביים, ולכן המחשבון צודק.
+t3 4ד ¦ לוקחים רק חלק מהחץ: 30 מתוך 150 הם חמישית. כופלים את הרכיבים בחמישית, ומוסיפים למקום של המשתמש.
+t3 5א ¦ פירוק רגיל לרכיבים. 150 מעלות ברביע השני, ולכן $x$ שלילי.
+t3 5ב ¦ מהירות לקרקע היא מהירות באוויר **ועוד** הרוח. לכן מהירות באוויר היא מה שרוצים, **פחות** הרוח.
+t3 5ג ¦ משווים את הגודל שצריך למקסימום שהרחפן מסוגל לו.
+t3 5ד ¦ כאן נתונה המהירות באוויר, ולכן מוסיפים לה את הרוח, רכיב רכיב.
+t6 1ב ¦ הנפילה קובעת את הזמן, והיא תלויה רק בגובה. אחר כך המרחק האופקי הוא מהירות קבועה כפול הזמן.
+t6 1ג ¦ המהירות האופקית לא השתנתה. את האנכית מחשבים: 10 כפול הזמן. מחברים בפיתגורס.
+t6 1ד ¦ בזמן הנפילה גם המשאית נסעה. היא באה לקראת הפצצה, ולכן מחברים את שני המרחקים.
+t6 2א ¦ נתונה המהירות הכוללת אחרי שנייה. האנכית ידועה, 10. האופקית היא הצלע השנייה במשולש.
+t6 2ב ¦ זמן הנפילה תלוי רק בגובה, ולא במהירות האופקית.
+t6 2ג ¦ הזווית היא היחס בין המהירות למטה למהירות הצידה ברגע הפגיעה.
+`.trim().split('\n');
+for(const l of T){const[a,x]=l.split(' ¦ '),i=a.indexOf(' '),s=HW.find(h=>h.id===a.slice(0,i)),k=a.slice(i+1),q=s.g.flatMap(g=>g.q).filter(q=>(q.src||q[0]||'').replace(/<[^>]+>/g,'')===k),f=q[0]&&(Array.isArray(q[0])?5:'sol');
+if(q.length!==1||!q[0][f]||!x)throw new Error('hw-say: '+a+' '+q.length);q[0][f]='<p><b>מה עושים:</b> '+x.replace(/\*\*(.+?)\*\*/g,'<b>$1</b>')+'</p>'+(/^\s*</.test(q[0][f])?'':'\n')+q[0][f]}}
+}
 { // 78-hw-lock.js
 // packed by hwlock.mjs: solutions that open after the date the sheet has to be handed in
 HWL.t7='eyIx15AiOiI8cD7Xqdec15XXqdeUINeb15XXl9eV16o6ICRtZz02MFxcLFxcdGV4dHtOfSQg15nXqdeoINec157XmNeULCAkTiQg157XkNeV16DXmiDXnNee15nXqdeV16ggKNeU15fXldem15Qg157Xnteg15UpLCDXlda+JEY9MTIwXFwsXFx0ZXh0e059JCDXkdee16LXnNeUINeU157Xmdep15XXqC4g15DXmdefINeX15nXm9eV15ouPC9wPiIsIjHXkSI6IjxwPiRXX0Y9MTIwXFxjZG90IDM9MzYwXFwsXFx0ZXh0e0p9JDwvcD48cD4kV19OPTAkLCDXm9eZINeU15XXkCDXnteQ15XXoNeaINec16rXoNeV16LXlC48L3A+PHA+15TXkteV15HXlDogJDNcXGNkb3QgXFxzaW4zMF57XFxjaXJjfT0xLjUkINee15jXqCwg15XXlNeZ15Ag16LXldec15QsINeV15zXm9efICRXX3ttZ309LTYwXFxjZG90IDEuNT0tOTBcXCxcXHRleHR7Sn0kLjwvcD4iLCIx15IiOiI8cD4kMzYwLTkwKzA9XFx0ZnJhYzEyIFxcY2RvdCA2XFxjZG90IHZeMiQ8L3A+PHA+JHZeMj05MCQg15XXnNeb158gJHY9OS40OVxcLFxcdGV4dHttL3N9JC48L3A+IiwiMdeTIjoiPHA+15TXm9eV15cgJEYkINeU15vXoNeZ16EgJDM2MFxcLFxcdGV4dHtKfSQsINeV15DXmdefINeX15nXm9eV15ouINeR16nXmdeQINeU15LXldeR15Qg15TXm9eV15wg15TXpNeaINec15DXoNeo15LXmdeZ16og15LXldeR15Q6PC9wPjxwPiQzNjA9NjBoJCwg15XXnNeb158gJGg9NiQg157XmNeoLjwvcD48cD48Yj7XkNeZ16TXlCDXoNeV16TXnNeZ1506PC9iPiDXnteV16bXkNeZ150g16jXpyDXkNeqINeU16rXldeh16TXqiDXkNeX16jXmSDXlNek16HXp9eqINeU15vXldeXICg0LjUg157XmNeoKSDXldep15XXm9eX15nXnSDXkNeqIDEuNSDXlNee15jXqNeZ150g15TXqNeQ16nXldeg15nXnS48L3A+IiwiMdeUIjoiPHA+15TXkNeg16jXkteZ15Qg16DXqdee16jXqiDXkdeZ16jXmdeT15Q6ICQzNjA9XFx0ZnJhYzEyIFxcY2RvdCA2XFxjZG90IHZeMiQsINeV15zXm9efICR2PVxcc3FydHsxMjB9PTEwLjk1XFwsXFx0ZXh0e20vc30kLjwvcD4iLCIy15AiOiI8cD4kMTY9XFx0ZnJhYzEyIFxcY2RvdCA0XFxjZG90IHZeMiQsINeV15zXm9efICR2PVxcc3FydDg9Mi44M1xcLFxcdGV4dHttL3N9JC48L3A+IiwiMteRIjoiPHA+15vXny4g15TXkNeg16jXkteZ15Qg15TXp9eZ16DXmNeZ16og15zXkCDXlNep16rXoNeq15QsINeV15zXm9efINeh15og15TXoteR15XXk9eUIDAuINeU15fXmdeb15XXmiDXotep15Qg16LXkdeV15PXlCDXqdec15nXnNeZ16osINeQ15Yg15fXmdeZ15Eg15zXlNeZ15XXqiDXm9eV15cg16DXldeh16Mg15HXm9eZ15XXldefINeU16rXoNeV16LXlCDXqdei16nXlCDXkNeV16rXlCDXoteR15XXk9eUINeX15nXldeR15nXqi48L3A+IiwiMteSIjoiPHA+15vXldeR15M6ICQ0MFxcLFxcdGV4dHtOfSQg15zXnteY15QuINeg15XXqNee15w6ICQ0MFxcLFxcdGV4dHtOfSQg15zXntei15zXlC4g15fXmdeb15XXmjogJDAuMVxcY2RvdCA0MD00XFwsXFx0ZXh0e059JCDXoNeS15Mg15TXqteg15XXoteULiDXlNeb15XXlyDXlNeg15XXodejOiAkNFxcLFxcdGV4dHtOfSQg15HXm9eZ15XXldefINeU16rXoNeV16LXlCwg15vXmSDXlNee15TXmdeo15XXqiDXp9eR15XXoteULjwvcD4iLCIy15MiOiI8cD7XlNep15nXoNeV15k6ICQ0MC0xNj0yNFxcLFxcdGV4dHtKfSQg15zXkNeV16jXmiAzMCDXnteY16guINeU15vXldeXINeU16nXp9eV15w6ICQyNC8zMD0wLjhcXCxcXHRleHR7Tn0kLjwvcD48cD4kRl8xLTQ9MC44JCwg15XXnNeb158gJEZfMT00LjhcXCxcXHRleHR7Tn0kLjwvcD4iLCIy15QiOiI8cD7XoNep15DXqNeVICQ0MFxcLFxcdGV4dHtKfSQsINeV15TXl9eZ15vXldeaINec15XXp9eXICQ0XFwsXFx0ZXh0e0p9JCDXkdeb15wg157XmNeoOiDXoteV15MgMTAg157XmNeoLjwvcD48cD4kNTArMTA9NjAkINee15jXqCDXnteq15fXmdec16og15TXqteg15XXoteULjwvcD4iLCIy15UiOiI8cD4kLTRcXGNkb3QgNjA9LTI0MFxcLFxcdGV4dHtKfSQuPC9wPiIsIjPXkCI6IjxwPiQxMCgxK3gpPTI1eF4yJDwvcD48cD4kMjV4XjItMTB4LTEwPTAkPC9wPjxwPiR4PVxcZnJhY3sxMCtcXHNxcnR7MTAwKzEwMDB9fXs1MH09MC44NjMkINee15jXqC48L3A+IiwiM9eRIjoiPHA+157XqteV15XXodek16og15DXoNeo15LXmdeUINen15nXoNeY15nXqiAkXFx0ZnJhYzEyIFxcY2RvdCAxXFxjZG90IDFeMj0wLjVcXCxcXHRleHR7Sn0kOjwvcD48cD4kMjV4XjItMTB4LTEwLjU9MCQ8L3A+PHA+JHg9XFxmcmFjezEwK1xcc3FydHsxMTUwfX17NTB9PTAuODc4JCDXnteY16guPC9wPiIsIjPXkiI6IjxwPteQ15XXqteUINeq16nXldeR15QsICQwLjg3OCQg157XmNeoLiDXlNeQ16DXqNeS15nXlCDXlNen15nXoNeY15nXqiDXnNeQINeq15zXldeZ15Qg15HXm9eZ15XXldefLiDXlNeS15XXoyDXoteV15zXlCDXp9em16osINeX15XXlteoINec15DXldeq15Qg16DXp9eV15PXlCDXotedICQxXFwsXFx0ZXh0e20vc30kINeb15zXpNeZINee15jXlCwg15XXntep150g15bXlCDXkdeT15nXldenINeh16LXmdejINeR17MuPC9wPiIsIjTXkCI6IjxwPiRcXHRmcmFjMTIgXFxjZG90IDJcXGNkb3QgNF4yPVxcdGZyYWMxMiBcXGNkb3QgNDBcXGNkb3QgeF4yJDwvcD48cD4kMTY9MjB4XjIkLCDXldec15vXnyAkeD0wLjg5NCQg157XmNeoLjwvcD4iLCI015EiOiI8cD7XlNeX15nXm9eV15ogJDAuMVxcY2RvdCAyMD0yXFwsXFx0ZXh0e059JCwg15zXkNeV16jXmiAkMSt4JCDXnteY16g6PC9wPjxwPiQxNi0yKDEreCk9MjB4XjIkPC9wPjxwPiQyMHheMisyeC0xND0wJDwvcD48cD4keD1cXGZyYWN7LTIrXFxzcXJ0ezQrMTEyMH19ezQwfT0wLjc4OCQg157XmNeoLjwvcD48cD48Yj7XkNeZ16TXlCDXoNeV16TXnNeZ1506PC9iPiDXnteX16nXkdeZ150g15fXmdeb15XXmiDXqNenINec15DXldeo15og15TXnteY16gg16nXnNek16DXmSDXlNen16TXmdelLjwvcD4iLCI115AiOiI8cD7XnNeQINec15DXldeo15og15vXldec15UuINeR157Xmdep15XXqCDXmdepINeX15nXm9eV15osINeV15TXldeQINee16fXmNeZ158g15DXqiDXlNeQ16DXqNeS15nXlC4g15HXnteh15nXnNeUINeU157XoteS15zXmdeqINeQ15nXnyDXl9eZ15vXldeaLCDXldeU16DXldeo157XnCDXnteQ15XXoNeaINec16rXoNeV16LXlCDXldec15Ag16LXldep15Qg16LXkdeV15PXlCwg15XXnNeb158g16nXnSDXlNeQ16DXqNeS15nXlCDXoNep157XqNeqLjwvcD4iLCI115EiOiI8cD7XkNeV16jXmiDXlNee15nXqdeV16g6ICRcXGZyYWN7MS4zNTd9e1xcc2luNjBee1xcY2lyY319PTEuNTY3JCDXnteY16guINeU15fXmdeb15XXmjogJDAuMlxcY2RvdCAxXFxjZG90IFxcY29zNjBee1xcY2lyY309MC4xXFwsXFx0ZXh0e059JC48L3A+PHA+JDEuMzU3LTAuMVxcY2RvdCAxLjU2Nz1cXHRmcmFjMTIgXFxjZG90IDAuMVxcY2RvdCB2XjIkPC9wPjxwPiR2XjI9MjQkINeV15zXm9efICR2PTQuOVxcLFxcdGV4dHttL3N9JC48L3A+IiwiNdeSIjoiPHA+16LXnNeZ15nXlCDXqdecICQyUj0wLjgkINee15jXqDogJHZfQ14yPTI0LTJcXGNkb3QgMTBcXGNkb3QgMC44PTgkLCDXldec15vXnyAkdl9DPTIuODNcXCxcXHRleHR7bS9zfSQuPC9wPjxwPteR15PXmden15Q6INeW15Qg15LXk9eV15wg157WviRcXHNxcnR7Z1J9PTIkLCDXkNeWINeU15XXkCDXkdeQ157XqiDXnteS15nXoiDXnNep150uPC9wPiIsIjXXkyI6IjxwPiRcXGRpc3BsYXlzdHlsZSBOLW1nPVxcZnJhY3ttdl4yfXtSfSQ8L3A+PHA+JE49MStcXGZyYWN7MC4xXFxjZG90IDI0fXswLjR9PTdcXCxcXHRleHR7Tn0kLCDXm9ec16TXmSDXntei15zXlC48L3A+IiwiNdeUIjoiPHA+JGE9XFxmcmFje3ZeMn17Un09XFxmcmFjezI0fXswLjR9PTYwXFwsXFx0ZXh0e20vc31eMlxcdGV4dHt9JCwg15vXnNek15kg157Xotec15QgKNec157XqNeb15YpLjwvcD4ifQ==';

@@ -1960,6 +1960,73 @@ $Z=X'Q_1'Q_2+XQ_1$`,'טבלה של 8 שורות: $Q_2,Q_1,X$.']]},
 
 COURSE.hwNote='השאלות הן מדפי התרגיל של הקורס. ההקדמות, הרמזים והפתרונות נכתבו כאן ונבדקו בחישוב, ואינם פתרון רשמי.';
 }
+{ // 77-hw-say.js
+// homework 1 to 6: one or two sentences in words before a solution that is only numbers. "sheet source ¦ text"
+{const{m}=COURSE.$,T=String.raw`
+t1 1 ¦ בבסיס 13 יש 13 ספרות: 0 עד 9, ואז A, B, C. כשנגמרות הספרות, מוסיפים 1 משמאל ומתחילים שוב מ־0.
+t1 3א ¦ לכל מקום יש משקל, חזקה של 2. מחברים רק את המשקלים שמתחת לאחדות.
+t1 3ד ¦ המשקלים הם חזקות של 3. כופלים כל ספרה במשקל שלה ומחברים.
+t1 3ב ¦ המשקלים הם חזקות של 8. אפס לא מוסיף כלום, אבל הוא דוחף את הספרות שמשמאלו למשקל גבוה יותר.
+t1 3ג ¦ קודם הופכים אותיות למספרים: A היא 10 ו־F היא 15. אחר כך כופלים בחזקות של 16.
+t1 3ה ¦ משמאל לנקודה חזקות רגילות של 16. מימין לנקודה המשקלים הם חלקי 16, ואז חלקי 256.
+t1 2 שורה 1 ¦ בינארי ל־8: קבוצות של 3 סיביות מהנקודה לשני הצדדים. ל־16: קבוצות של 4. ל־6 אין קיצור, ולכן עוברים דרך עשרוני.
+t1 2 שורה 3 ¦ מ־8 לבינארי: כל ספרה היא 3 סיביות. מהבינארי ל־16 מקבצים ב־4. לשאר הבסיסים עוברים דרך עשרוני.
+t1 2 שורה 4 ¦ את השלם מחלקים בבסיס ואוספים שאריות. את השבר כופלים בבסיס, ואוספים כל פעם את מה שיצא משמאל לנקודה.
+t1 2 שורה 5 ¦ מ־16 לבינארי: כל ספרה היא 4 סיביות. מהבינארי ל־8 מקבצים ב־3, החל מהנקודה.
+t1 5א ¦ $9=3^2$, ולכן כל **שתי** ספרות בבסיס 3 הן ספרה אחת בבסיס 9. מקבצים מימין.
+t1 5ב ¦ הכיוון ההפוך: כל ספרה בבסיס 9 נפתחת לשתי ספרות בבסיס 3.
+t1 5ג ¦ כל ספרה נפתחת ל**בדיוק** שתי ספרות, גם 0 ו־1. בסוף מוחקים אפסים מיותרים משמאל.
+t1 4ב ¦ כותבים כל מספר לפי הבסיס הנעלם $r$: "41" הוא $4r+1$, ו־"13" הוא $r+3$. נשארת משוואה רגילה.
+t1 4ו ¦ "41" הוא $4r+1$. שורש שלו הוא 5, ולכן הוא שווה 25.
+t1 4ה ¦ כותבים הכול לפי $r$. אחרי הנקודה המשקל הוא 1 חלקי $r$. בסוף $r$ לא יכול להיות 0, ולכן מחלקים בו.
+t1 6ב ¦ מנסים את שני הערכים של $Z$. בסיס חייב להיות מספר שלם וגדול מכל ספרה, ולכן רק אחד מתאים.
+t2 4א ¦ מחברים מימין. 1 ועוד 1 הם 10: כותבים 0 ומעבירים 1. עם נשא זה 11: כותבים 1 ומעבירים 1.
+t2 4ב ¦ מיישרים לימין ומחברים. נשא נוצר רק בטור שיש בו לפחות שתי אחדות. בסוף בודקים בעשרוני.
+t2 4ג ¦ המספר הקצר מתחיל מימין, ומשלימים לו אפסים משמאל. מחברים טור אחרי טור.
+t2 4ד ¦ אותו דבר. יש כאן כמה נשאים אחד אחרי השני, ולכן כותבים אותם מעל הטורים.
+t2 5א ¦ 0 פחות 1 לא הולך, ולכן לוקחים 1 מהטור הבא. הוא שווה שם 2. זו השאלה.
+t2 5ב ¦ צריך השאלה רק בטור שבו למעלה 0 ולמטה 1.
+t2 5ג ¦ בכל טור שיש בו למטה 1, יש גם למעלה 1. לכן לא צריך להשאיל.
+t2 5ד ¦ בטור הראשון 0 פחות 1, ולכן משאילים. ההשאלה גורמת גם לטור הבא להשאיל.
+t2 3: 13 ¦ מספר חיובי נכתב אותו דבר בכל השיטות: בינארי רגיל, ומשלימים אפסים ל־8 סיביות.
+t2 3: 57 ¦ חיובי, ולכן אותו דבר בשתי השיטות. מפרקים לחזקות של 2.
+t2 3: 63 ¦ חיובי, ולכן אותו דבר בשתי השיטות. 63 הוא אחד פחות מ־64, ולכן שש אחדות.
+t2 3: -12 ¦ כותבים את 12. גודל וסימן: שמים 1 בסיבית הראשונה. משלים ל־2: הופכים את כל הסיביות ומוסיפים 1.
+t2 3: -47 ¦ אותו דבר: כותבים את 47, ואז או סימן בלבד, או היפוך ועוד 1.
+t2 1 שורה 1 ¦ במשלים ל־2, כל הסיביות 1 זה תמיד $-1$. לחסר $-1$ זה להוסיף 1.
+t2 1 שורה 2 ¦ הסיבית השמאלית של $B$ היא 1, ולכן הוא שלילי. המשקל שלה הוא $-32$, והשאר רגיל.
+t2 1 שורה 3 ¦ $-15$: כותבים 15, הופכים ומוסיפים 1. חיסור של שלילי הוא חיבור.
+t2 2א ¦ קודם בודקים כמה סיביות צריך **לתוצאה**. עם 4 סיביות מגיעים רק ל־7, ולכן 5.
+t2 2ג ¦ 5 סיביות מגיעות רק ל־15, והתוצאה היא 18. לכן 6.
+t2 2ד ¦ $-32$ נכנס ב־6 סיביות, כי הטווח הוא $-32$ עד 31. חיסור הוא חיבור של המשלים.
+t2 6ד ¦ שני שליליים. גלישה הייתה קורית אילו התוצאה הייתה חיובית. כאן יצא שלילי, ולכן הכול בסדר. את הנשא האחרון זורקים.
+t3 1ב ¦ קודם בינארי. אחר כך: הסיבית השמאלית יורדת כמו שהיא, וכל סיבית אחרת היא XOR שלה עם השכנה משמאל.
+t3 1ג ¦ מגריי לבינארי: כל סיבית היא 1 אם עד אליה (כולל) היה מספר אי זוגי של אחדות. אחר כך לעשרוני.
+t3 7ב ¦ מרחק הוא מספר המקומות השונים. מילה שכולה אחדות שונה מכל מילה בדיוק במקומות שיש בה 0.
+t3 7ג ¦ מילה שכולה אפסים שונה מכל מילה בדיוק במקומות שיש בה 1.
+t4 5 ¦ כל איבר בסכום מדליק את השורות שבהן הוא 1. עוברים איבר איבר, ואז מאחדים. שאר השורות 0.
+t4 1א ¦ כלל הפילוג השני: סכום של מכפלה אפשר לפתוח לשני סוגריים. $X+X'$ הוא תמיד 1, ונעלם.
+t4 1ב ¦ פותחים סוגריים. $X$ כפול ההפך שלו הוא 0, ונעלם.
+t4 4: F1 ¦ פותחים סוגריים ומוחקים מה שהוא 0. נשארו שלושה איברים, ואחד מהם מיותר לפי משפט הקונצנזוס.
+t4 4: F2 ¦ דה מורגן מבחוץ: "לא" על סכום הופך למכפלה, ושני תגים מתבטלים. אחר כך פותחים סוגריים.
+t4 3 ¦ דואלי: מחליפים כפל בחיבור ולהפך, ולא נוגעים במשתנים. משלים: לוקחים את הדואלי, ומוסיפים תג לכל משתנה.
+t4 2 ¦ סכום הוא 0 רק אם כל איבר בו הוא 0. לכן המשוואה הראשונה נותנת שני ערכים מיד, ומציבים אותם בשאר.
+t5 1א ¦ פותחים את הסוגריים, ומוציאים $X$ החוצה. 1 ועוד כל דבר הוא 1, ולכן נשאר $X$ לבד.
+t5 1ב ¦ פותחים סוגריים. $X$ כפול עצמו הוא $X$. מוציאים אותו החוצה, ונשאר 1 ועוד משהו, שהוא 1.
+t5 2ד ¦ פותחים סוגריים עד שיש סכום של מכפלות. לכל מכפלה רושמים אילו שורות היא מדליקה. השאר הן האפסים של ה־POS.
+t5 2ג ¦ פותחים סוגריים, ורושמים לכל איבר את השורות שלו. מאחדים בלי לחזור פעמיים. מה שחסר הוא ה־POS.
+t5 4 שורה 1 ¦ $m$ הוא מקום של 1, ו־$M$ הוא מקום של 0. לכן $Σ$ מקבל את ה־$m$ ו־$Π$ את ה־$M$.
+t5 4 שורה 2 ¦ ב־$Σ$ כתובים האחדות. האפסים הם כל המספרים מ־0 עד 15 שלא מופיעים שם.
+t5 4 שורה 3 ¦ המספר הגדול ביותר הוא 7, ולכן יש 3 משתנים. מה שלא באחדות נמצא באפסים.
+t6 1א ¦ הולכים מהכניסות ליציאה, וכותבים ביטוי אחרי כל שער. מה שחוזר פעמיים מקבל שם קצר.
+t6 5א ¦ בכל שורה סופרים כמה אחדות יש. אי זוגי: ביט הזוגיות הוא 1. שתיים או יותר: הרוב הוא 1.
+t6 6ב ¦ ל־$f_1$ רושמים את השורות של ה־1. ל־$f_2$ את השורות של ה־0, ולכל אחת סוגריים: 0 בלי תג, 1 עם תג.
+t6 8א ¦ כל מספר הוא משבצת אחת. הסדר הוא 00, 01, 11, 10, ולכן המספרים קופצים. d הוא "לא אכפת".
+t6 10א ¦ פותחים בעזרת דה מורגן, ומאחדים. אחר כך רושמים את השורות, ומצמצמים במפה: אחדות ל־SOP ואפסים ל־POS.
+`.trim().split('\n');
+for(const l of T){const[a,x]=l.split(' ¦ '),i=a.indexOf(' '),s=HW.find(h=>h.id===a.slice(0,i)),k=a.slice(i+1),q=s.g.flatMap(g=>g.q).filter(q=>(q.src||q[0]||'').replace(/<[^>]+>/g,'')===k),f=q[0]&&(Array.isArray(q[0])?5:'sol');
+if(q.length!==1||!q[0][f]||!x)throw new Error('hw-say: '+a+' '+q.length);q[0][f]=m('**מה עושים:** '+x)+q[0][f]}}
+}
 { // 78-hw-lock.js
 // packed by hwlock.mjs from private/hw-open.js: solutions that open after the date the sheet has to be handed in
 HWL.t7='eyIxIjoiPHA+16LXldeR15PXmdedINei15wgJEYnPVxcU2lnbWEgKDYsXFxhbGxvd2JyZWFrIDcsXFxhbGxvd2JyZWFrIDE0LFxcYWxsb3dicmVhayAxNSxcXGFsbG93YnJlYWsgMTcsXFxhbGxvd2JyZWFrIDIxLFxcYWxsb3dicmVhayAyMyxcXGFsbG93YnJlYWsgMjUsXFxhbGxvd2JyZWFrIDI5LFxcYWxsb3dicmVhayAzMSkrZCgxLFxcYWxsb3dicmVhayA1LFxcYWxsb3dicmVhayA5LFxcYWxsb3dicmVhayAxMyxcXGFsbG93YnJlYWsgMTgsXFxhbGxvd2JyZWFrIDIyLFxcYWxsb3dicmVhayAzMCkkLjwvcD48cD7XkNeX16jXmSDXqdec15EgMSDXoNep15DXqNeVINeQ16jXkdei15QgUEk6PC9wPjx1bD48bGk+JGQnZSQ6IDEsIDUsIDksIDEzLCAxNywgMjEsIDI1LCAyOTwvbGk+PGxpPiRjZCQ6IDYsIDcsIDE0LCAxNSwgMjIsIDIzLCAzMCwgMzE8L2xpPjxsaT4kY2UkOiA1LCA3LCAxMywgMTUsIDIxLCAyMywgMjksIDMxPC9saT48bGk+JGFiJ2RlJyQ6IDE4LCAyMiAo15DXk9eZ16nXmdedINeR15zXkdeTKTwvbGk+PC91bD48cD4xNyDXqNenINeR1r4kZCdlJCwg15XWvjYg16jXpyDXkda+JGNkJC4g16nXoNeZ15TXnSDXl9eZ15XXoNeZ15nXnSDXldee15vXodeZ150g15TXm9eV15wuPC9wPjxwPiRGJz1kJ2UrY2QkLCDXldeT15Qg157Xldeo15LXnzogJEY9eyhkK2UnKX1cXGFsbG93YnJlYWsgeyhjJytkJyl9JDwvcD48cD48Yj7XkNeZ16TXlCDXoNeV16TXnNeZ1506PC9iPiDXm9eV16rXkdeZ150g15DXqiAkRickINeR16rXldeoINeU16rXqdeV15HXlCwg15XXqdeV15vXl9eZ150g15zXlNek15XXmi48L3A+IiwiMteQIjoiPHA+16nXnNeRIDEsINeX157XqSDXp9eR15XXpteV16og15zXpNeZINee16HXpNeoINeU15DXl9eT15XXqjogMCB8ICQxLFxcYWxsb3dicmVhayA4JCB8IDMsIDUsIDksIDEwLCAxMiB8IDExLCAxNC48L3A+PHA+15bXldeS15XXqjogKDAsMSkgJDAwMFxcdGV4dHstfSQgLCAoMCw4KSAkXFx0ZXh0ey19MDAwJCAsICgxLDMpICQwMFxcdGV4dHstfTEkICwgKDEsNSkgJDBcXHRleHR7LX0wMSQgLCAoMSw5KSAkXFx0ZXh0ey19MDAxJCAsICg4LDkpICQxMDBcXHRleHR7LX0kICwgKDgsMTApICQxMFxcdGV4dHstfTAkICwgKDgsMTIpICQxXFx0ZXh0ey19MDAkICwgKDMsMTEpICRcXHRleHR7LX0wMTEkICwgKDksMTEpICQxMFxcdGV4dHstfTEkICwgKDEwLDExKSAkMTAxXFx0ZXh0ey19JCAsICgxMCwxNCkgJDFcXHRleHR7LX0xMCQgLCAoMTIsMTQpICQxMVxcdGV4dHstfTAkPC9wPjxwPteo15HXmdei15nXldeqOiAoMCwxLDgsOSkgJFxcdGV4dHstfTAwXFx0ZXh0ey19JCAsICgxLDMsOSwxMSkgJFxcdGV4dHstfTBcXHRleHR7LX0xJCAsICg4LDksMTAsMTEpICQxMFxcdGV4dHstfVxcdGV4dHstfSQgLCAoOCwxMCwxMiwxNCkgJDFcXHRleHR7LX1cXHRleHR7LX0wJDwvcD48cD7XnNeQINeh15XXntefINeo16cg15TXlteV15IgKDEsNSkuPC9wPjxwPjxiPteX157Xmdep15QgUEk6PC9iPiAkWCdZJyQgLCAkWCdaJCAsICRXWCckICwgJFdaJyQgLCAkVydZJ1okPC9wPiIsIjLXkSI6IjxwPteU15jXldeo15nXnTogMCwgMSwgMywgNSwgOCwgMTAsIDExLCAxMi48L3A+PHA+MCDXqNenINeR1r4kWCdZJyQuIDMg16jXpyDXkda+JFgnWiQuIDUg16jXpyDXkda+JFcnWSdaJC4gMTIg16jXpyDXkda+JFdaJyQuPC9wPjxwPjxiPteQ16jXkdei15QgRVBJOjwvYj4gJFgnWSckICwgJFgnWiQgLCAkVydZJ1okICwgJFdaJyQuICgkV1gnJCDXnNeQINeX15nXldeg15kuKTwvcD4iLCIy15IiOiI8cD7XkNeo15HXoteqINeU15fXmdeV16DXmdeZ150g157Xm9eh15nXnSDXm9eR16gg15TXm9eV15w6IDEg15XWvjgg15HWviRYJ1knJCwgMTAg15HWviRXWickLCAxMSDXkda+JFgnWiQuPC9wPjxwPiRmPVgnWScrWCdaK1cnWSdaK1daJyQsINeR15nXmNeV15kg157Xmdeg15nXntec15kgPGI+15nXl9eZ15M8L2I+LjwvcD48cD48Yj7XkNeZ16TXlCDXoNeV16TXnNeZ1506PC9iPiDXnteV16HXmdek15nXnSDXktedINeQ16ogJFdYJyQg16jXpyDXm9eZINeU15XXkCDXqNeR15nXoteZ15nXlC48L3A+IiwiM9eQIjoiPHA+JHY9MCQ6INeb15wg15TXnteh16TXqNeZ150gMCDXoteTIDE1INeX15XXpSDXnta+NSwgNywgMTMsIDE1LCDXm9ec15XXnteoINeb15wg157XmSDXqda+JHgkINeV1r4keiQg16nXnNeVINec15Ag16nXoNeZ15TXnSAxLjwvcD48cD4kdj0xJDog16jXpyAyMSwgMjMsIDI5LCAzMSwg15vXnNeV157XqCAkeHo9MSQuPC9wPjxwPjxiPtep15zXldep15QgUEk6PC9iPiAkdid4JyQgLCAkdid6JyQgLCAkdnh6JDwvcD4iLCIz15EiOiI8cD4wINeV1r4xOiAxINeU15XXkCAkeCckINei150gJHo9MSQsINeo16cg15HWviR2J3gnJC4gNCDXqNenINeR1r4kdid6JyQuIDIxINeo16cg15HWviR2eHokLjwvcD48cD48Yj7Xqdec15XXqdeq150gRVBJLjwvYj48L3A+IiwiM9eSIjoiPHA+JEY9did4Jyt2J3onK3Z4eiQ8L3A+IiwiM9eTIjoiPHA+15DXpNeh15nXnTogJHYneHokICwgJHZ4JyQgLCAkdnonJDwvcD48cD4kRj17KHYreCcreicpfVxcYWxsb3dicmVhayB7KHYnK3gpfVxcYWxsb3dicmVhayB7KHYnK3opfSQ8L3A+IiwiM9eUIjoiPHA+JHYneCcrdid6Jz12Jyh4eiknJC4g157Xodee16DXmdedICRBPXh6JDo8L3A+PHA+JEY9didBJyt2QT12XFxvZG90IEEkPC9wPjxwPtep16DXmSDXqdei16jXmdedOiA8Yj5BTkQ8L2I+INec1r4keHokLCDXlS08Yj5YTk9SPC9iPiDXotedICR2JC4gKNeQ16TXqdeoINeS150gTkFORCDXldeQ15YgWE9SLik8L3A+In0=';

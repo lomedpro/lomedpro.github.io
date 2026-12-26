@@ -3171,6 +3171,175 @@ see: defint.riem
 @ 15 ה ¦ defint ¦ גוף נע 10 מטר תחת כוח $0.2(x-5)^2$ ניוטון. חשב את עבודת הכוח. ¦ עבודה = כוח כפול דרך, והכוח משתנה. ¦ $\int_0^{10}0.2(x-5)^2dx=0.2\left[\frac{(x-5)^3}3\right]_0^{10}=\frac{50}3≈16.7$ ג׳אול.
 `);
 }
+{ // 77-hw-say.js
+// homework 1 to 3: one or two sentences in words before a solution that is only formulas. "sheet source ¦ text"
+{const T=String.raw`
+t1 4ב ¦ מחסרים את הגבול ומכנסים לשבר אחד. החזקה השלילית מפריעה, ולכן כופלים למעלה ולמטה ב־$4^n$. נשאר שבר שקל לבדוק מתי הוא קטן.
+t1 4ג ¦ שבר קטן כשהמכנה גדול. דורשים שהמכנה יהיה מעל 2000, ופותרים עם לוגריתם.
+t1 3א ¦ צריך להראות: לכל מרחק $ε$, מאיזשהו מקום כולם קרובים יותר ממנו. מגדילים את השבר ל־$\frac1n$, כי אותו קל לבדוק.
+t1 3ב ¦ המכנה גדול מ־$n$, ולכן השבר קטן מ־$\frac1n$. אותו $n_0$ כמו בסעיף הקודם מספיק.
+t1 3ד ¦ רוצים להיפטר מה־5. מ־$n=2$ והלאה מה שבשורש גדול מ־$n^2$, ולכן השבר קטן מ־$\frac1n$.
+t1 3ה ¦ מחשבים את המרחק מהגבול. החלק עם $n$ במונה מתבטל, ונשאר מספר חלקי משהו שגדל.
+t1 3ו ¦ מכנה משותף. במונה $2n$ מתבטל ונשאר 7. מקטינים את המכנה ל־$4n$, ואז קל לבודד את $n$.
+t1 3ז ¦ $5^{-n}$ קטן מ־$ε$ בדיוק כאשר $5^n$ גדול מ־$\frac1ε$. מכאן לוגריתם נותן את $n_0$.
+t1 3ט ¦ מוחקים את ה־1 מהמכנה. השבר רק גדל, ועכשיו קל לבודד את $4^n$.
+t1 3ח ¦ אחרי שמחסרים 2 נשאר שבר עם $4^{-n}$ במונה. המכנה גדול מ־1, ולכן השבר קטן מהמונה לבדו.
+t1 7ב ¦ "שואף לאינסוף" אומר: לכל מספר $M$, מאיזשהו מקום כולם גדולים ממנו. פותרים $3^n>M$ עם לוגריתם.
+t1 7ד ¦ פותרים $\log_2n>M$: מעלים את 2 בחזקת שני הצדדים.
+t1 6ג ¦ כדי להראות שאין גבול, בוחרים שתי תת־סדרות ששואפות למספרים שונים. כאן: כל איבר שמיני, וכל איבר שמיני בהזזה של 4.
+t1 10א ¦ מונה ומכנה באותה חזקה. מחלקים את כולם ב־$n$, וכל מה שהוא מספר חלקי $n$ הולך ל־0.
+t1 10ב ¦ החזקה הגדולה היא $n^2$. מחלקים בה כל איבר, ונשארים רק המקדמים של $n^2$.
+t1 10ג ¦ מחלקים ב־$n^2$. גם 10000 חלקי $n^2$ הולך ל־0, כמה שהוא גדול בהתחלה.
+t1 10ה ¦ מחלקים ב־$n^2$, החזקה הגדולה במכנה. במונה הכול הולך ל־0, ובמכנה נשאר 2.
+t1 10ז ¦ מחלקים בגורם שגדל הכי מהר, $2^n$. נשאר $(\frac12)^n$, והוא הולך ל־0.
+t1 10ח ¦ מחלקים בבסיס הגדול, $3^n$. חזקה של מספר בין 0 ל־1 הולכת ל־0.
+t1 10ט ¦ מחלקים ב־$7^n$. כל שבר בחזקת $n$ הולך ל־0, ולכן המונה כולו הולך ל־0.
+t1 10יח ¦ שורש הוא חזקה קטנה מ־1. לכן $n$ הכי חזק, ומחלקים בו. כל השאר הולך ל־0.
+t1 10י ¦ מוציאים את החזקה הגדולה, $n^2$, מחוץ לסוגריים. בפנים נשאר מספר חיובי, ובחוץ אינסוף.
+t1 10יא ¦ יש כאן אינסוף פחות אינסוף, ולכן מוציאים את $n^2$ החוצה. עכשיו זה אינסוף כפול 4.
+t1 10יב ¦ מוציאים $n^2$ החוצה. הסוגריים הולכים למספר **שלילי**, ולכן הסימן מתהפך.
+t1 10טו ¦ מוציאים $n$ משני השורשים. בסוגריים נשאר מספר חיובי שאינו 0, ולכן לא צריך צמוד. כפול אינסוף, יוצא אינסוף.
+t1 10יד ¦ אינסוף פחות אינסוף עם שורש: כופלים ומחלקים ב**צמוד**. למעלה $n^2$ מתבטל ונשאר מספר, ולמטה אינסוף.
+t1 10יז ¦ כופלים ומחלקים בצמוד. למעלה $n^3$ מתבטל ונשאר 1, ולמטה אינסוף.
+t1 10יט ¦ כופלים בצמוד. $4n^2$ מתבטל. נשארת חזקה ראשונה למעלה ולמטה, ולכן מחלקים ב־$n$.
+t1 10כ ¦ אחרי הצמוד נשאר $\sqrt n$ למעלה. מחלקים בו את כולם, ולמטה נשאר $1+1$.
+t1 10טז ¦ המקדמים של $n^2$ שווים, ולכן חייבים צמוד. $3n^2$ מתבטל, ואחרי חילוק ב־$n$ נשארים מספרים.
+t1 10כא ¦ המונה לבד הוא אינסוף פחות אינסוף. צמוד מראה שהוא הולך ל־2. מספר חלקי אינסוף הוא 0.
+t1 10כג ¦ השורש גדל כמו $\sqrt3\,n$, ולא כמו $n$. לכן אין ביטול, ומספיק לחלק ב־$n$.
+t1 9א ¦ בוחרים את $b_n$ פשוטה, $-n$, ומתקנים את $a_n$ כך שהסכום יהיה מה שרוצים. המסקנה: אינסוף פחות אינסוף יכול להיות הכול.
+t1 9ב ¦ מי שמתקרבת ל־0 מהר יותר "מנצחת". $\frac1{n^2}$ מהירה מ־$\frac1n$. המסקנה: 0 חלקי 0 יכול להיות הכול.
+t1 18א ¦ הבסיס שואף ל־$\frac37$, אבל הוא משתנה. חוסמים אותו במספר **קבוע** שקטן מ־1, ואז החזקה הולכת ל־0.
+t1 19 ¦ הבסיס תמיד גדול מ־2. לכן הסדרה גדולה מ־$2^n$, שהולכת לאינסוף, ודוחפת אותה איתה.
+t1 20ב ¦ "קיימות" אומר: מספיקה דוגמה אחת. לוקחים שתי סדרות שמבטלות זו את זו.
+t1 20ד ¦ מספיקה דוגמה. סדרה שהולכת ל־0, כפול סדרה חסומה שקופצת, הולכת ל־0.
+t1 1א ¦ רציונלי הוא שבר של שלמים. מחברים שני שברים כאלה, ובודקים ששוב יצא שבר של שלמים.
+t1 1ב ¦ כופלים שני שברים של שלמים. גם המונה וגם המכנה נשארים שלמים.
+t1 1ג ¦ "כל שני" אומר שמספיקה דוגמה אחת כדי להפריך. מספר אי רציונלי והנגדי שלו נותנים 0.
+t1 1ד ¦ מספיקה דוגמה אחת להפריך: $\sqrt2$ כפול עצמו.
+t1 1ז ¦ "קיימים" אומר: מספיקה דוגמה אחת. חזקת חצי היא שורש, ו־$\sqrt2$ אי רציונלי.
+t1 2ג ¦ מניחים בשלילה שהוא כן רציונלי, ומבודדים את $\sqrt2$. הפרש של שני רציונליים הוא רציונלי, וזה לא ייתכן.
+t2 2ב ¦ באינסוף: אותה חזקה למעלה ולמטה, ולכן יחס המקדמים. ב־1: למעלה 3, ולמטה 0 שהוא חיובי משני הצדדים כי הוא בריבוע.
+t2 2ג ¦ המונה חזק יותר בחזקה אחת, ולכן השבר מתנהג כמו $x$. ב־1 המכנה הוא 0 חיובי והמונה 3.
+t2 2ד ¦ ב־1 יוצא 0 חלקי 0, ולכן מפרקים את המונה. $(x-1)^2$ מצטמצם לגמרי, ונשאר קו ישר.
+t2 2ה ¦ ב־1 גם המונה וגם המכנה מתאפסים, ולכן מצמצמים $x-1$. ב־2 רק המכנה מתאפס, ולכן בודקים כל צד לבד.
+t2 2ו ¦ ב־$-3$ יוצא 0 חלקי 0: מפרקים ומצמצמים $x+3$. ב־3 רק המכנה מתאפס, והסימן שונה בכל צד.
+t2 2ט ¦ ההצבה נותנת 0 חלקי 0, ויש שורש. כופלים בצמוד, מצמצמים $x$, ומציבים.
+t2 2י ¦ 0 חלקי 0 עם שורש: צמוד. במונה נשאר $x$ שמצטמצם עם המכנה, ואז מציבים 0.
+t2 2יג ¦ יש שורשים למעלה וגם למטה. כופלים בשני הצמודים, מפרקים, ומצמצמים את $x+3$ שגרם ל־0 חלקי 0.
+t2 2כ ¦ למעלה צמוד רגיל. למטה שורש שלישי, ולכן משתמשים בנוסחה של הפרש קוביות. בשניהם נשאר $2x$, והוא מצטמצם.
+t2 2כא4 ¦ מתייחסים ל־$a$ כמו למספר רגיל. צמוד במכנה, פירוק, צמצום של $x-a$, ואז מציבים $x=a$.
+t2 2טז ¦ מוציאים $x^2$ מהשורש. $x$ שלילי, ולכן $\sqrt{x^2}=-x$. מכאן בא המינוס בתשובה.
+t2 2יז ¦ מוציאים מהשורשים $|x|=-x$. נשאר מספר שאינו 0 בסוגריים, ולכן לא צריך צמוד. ה־$x$ מצטמצם.
+t2 2כג ¦ המנה של שני שורשים היא שורש אחד של המנה. בפנים $x$ הכי חזק, ומחלקים בו.
+t2 2יח ¦ אין כאן בעיה: אינסוף ועוד אינסוף הוא אינסוף. צמוד צריך רק כשיש **פחות**.
+t2 2יט ¦ אינסוף פחות אינסוף: צמוד. כשמוציאים $x$ מהשורשים יוצא $-x$, כי $x$ שלילי.
+t2 2יא ¦ $x$ שלילי, ולכן זה אינסוף **פחות** אינסוף. אחרי הצמוד נשאר 1 חלקי סכום של שני דברים גדולים.
+t2 2יב ¦ שוב אינסוף פחות אינסוף, כי $x$ שלילי. צמוד, ואז מוציאים $-x$ מהשורש ומצמצמים.
+t2 2כא1 ¦ פותחים סוגריים ומכפילים בצמוד. $x^2$ מתבטל. נשארת חזקה ראשונה למעלה ולמטה, ומחלקים ב־$x$.
+t2 2כא2 ¦ צמוד. $x^2$ מתבטל ונשאר $(a-b)x$. מחלקים ב־$x$, ולמטה נשאר $1+1$.
+t2 2כא3 ¦ ב־$+∞$ שניהם חיוביים, ואין מה לבטל. ב־$-∞$ ה־$x$ שלילי, ולכן זה אינסוף פחות אינסוף וצריך צמוד.
+t2 2טו ¦ מטפלים במונה לבד: צמוד מראה שהוא הולך למספר. המכנה הולך לאינסוף, ולכן הכול הולך ל־0.
+t2 2כד1 ¦ $\ln x$ משחק כאן את התפקיד של $x$. הוא הולך לאינסוף, ולכן מחלקים בו.
+t2 2כד2 ¦ ליד 0 מימין $\ln x$ הולך ל־$-∞$. גם אז 1 חלקי $\ln x$ הולך ל־0, ומחלקים כמו בסעיף הקודם.
+t2 3א ¦ הגבול המפורסם: $\frac{\sin u}u\to1$. לכל סינוס "בונים" מתחתיו את מה שבתוכו, ומתקנים במקדם.
+t2 3ב ¦ הגבול המפורסם: $\frac{1-\cos u}{u^2}\to\frac12$. בונים ריבוע מתחת לכל אחד. החצאים מצטמצמים.
+t2 3ג ¦ כותבים את הטנגנס כסינוס חלקי קוסינוס. הסינוסים נותנים $\frac43$, והקוסינוסים הולכים ל־1.
+t2 3ד ¦ מפצלים לשני שברים. כל אחד הוא סינוס חלקי סינוס, ולכן יחס המקדמים.
+t2 3ה ¦ $1-\cos$ קטן כמו $x^2$, וסינוס קטן כמו $x$. המונה קטן מהר יותר, ולכן התשובה 0.
+t2 3ו ¦ למעלה גודל של $x^2$, ולמטה $x$ כפול סינוס, גם $x^2$. לכן יוצא מספר. מחלקים את שניהם ב־$x^2$.
+t2 3ז ¦ למעלה ולמטה גודל של $x^2$. מחלקים בו, ומקבלים שני גבולות מפורסמים.
+t2 3ח ¦ מוציאים גורם משותף. הסינוס הולך ל־0, ומה שנשאר הולך למספר. 0 כפול מספר הוא 0.
+t2 3יד ¦ קודם נפטרים מהשורש עם צמוד. נשאר סינוס חלקי סינוס, כפול חצי.
+t2 3כ ¦ מוציאים $\sin x$ מהמונה ומצמצמים אחד. נשאר $1-\cos$ חלקי סינוס בריבוע, ומחלקים ב־$x^2$.
+t2 3כא ¦ כותבים הכול בסינוס וקוסינוס. הסינוסים נותנים את יחס המקדמים, והקוסינוסים הולכים ל־1.
+t2 3ט ¦ מחליפים משתנה: $t=\frac1x$ הולך ל־0. עכשיו זה גבול מפורסם רגיל.
+t2 3יא ¦ מה שבתוך הטנגנס הולך ל־0. מפרקים את המונה, ומופיע $x+2$ חלקי טנגנס שלו, שהולך ל־1.
+t2 3יב ¦ הנקודה אינה 0, ולכן מחליפים משתנה כך ש־$t$ ילך ל־0. זהות הופכת את הקוסינוס לסינוס.
+t2 3יג ¦ מחליפים משתנה כך ש־$t\to0$. הזהויות הופכות את השבר לסינוס בריבוע חלקי $1-\cos$, ומחלקים ב־$t^2$.
+t2 3יח ¦ מחליפים $t=x-π$. $\sin(3π+3t)=-\sin3t$, אבל $\sin(4π+4t)=\sin4t$. מכאן המינוס.
+t2 3כב ¦ זה אינסוף כפול 0. אחרי ההחלפה הטנגנס הראשון הופך ל־1 חלקי טנגנס, ומקבלים 0 חלקי 0 רגיל.
+t2 3יט ¦ כאן $x$ הולך לאינסוף, ולא ל־0. הסינוס תמיד בין $-1$ ל־1, וחלקי אינסוף זה 0.
+t2 3טו ¦ מחלקים ב־$x$. סינוס חסום חלקי אינסוף הוא 0, ולכן הוא לא משפיע.
+t2 3טז ¦ תמיד מתחילים בהצבה. המכנה אינו 0, ולכן פשוט מציבים וסיימנו.
+t2 3יז ¦ מציבים $π$: הסינוס מתאפס, והמכנה לא. יוצא מספר, וסיימנו.
+t2 4ז ¦ הסינוס קופץ בלי סוף, אבל נשאר בין $-1$ ל־1. כפול $x$ שהולך ל־0, הכול נלחץ ל־0.
+t2 4א ¦ הערך השלם שונה בכל צד של 0, ולכן בודקים כל צד לבד. בשניהם יוצא 0.
+t2 4ג ¦ ליד 0 מימין המספר קטן מ־1, ולכן הערך השלם שלו הוא 0 ממש. 0 כפול כל מספר הוא 0.
+t2 4ד ¦ ליד 0 משמאל המספר שלילי קטן, והערך השלם שלו הוא $-1$. נשאר מינוס 1 חלקי 0 שלילי, וזה $+∞$.
+t2 4ה ¦ הערך השלם של $w$ תמיד בין $w-1$ ל־$w$. כופלים את אי השוויון, ומקבלים סנדוויץ׳.
+t2 4ב ¦ הערך השלם של $w$ בין $w-1$ ל־$w$. כופלים ב־$x$. כש־$x$ שלילי הסימנים מתהפכים, ולכן בודקים כל צד.
+t2 5א ¦ הבסיס הולך ל־1 והחזקה לאינסוף: זה $e$. בונים בחזקה 1 חלקי מה שנוסף ל־1, ומתקנים.
+t2 5ב ¦ אותו דבר, ומה שנוסף ל־1 הוא $-2x$. המינוס עובר לחזקה של $e$.
+t2 5ג ¦ בונים $(1+\frac1t)^t$, ששואף ל־$e$. מה שנשאר בחזקה הוא התשובה.
+t2 5ד ¦ קיצור דרך: מה שנוסף ל־1, כפול החזקה. $-\frac7{4x}\cdot5x=-\frac{35}4$, וזו החזקה של $e$.
+t2 5ה ¦ מה שנוסף ל־1, כפול החזקה. $2x-1$ מצטמצם, ונשאר מספר.
+t2 5ו ¦ אותו רעיון עם אותיות: $\frac mx\cdot nx=mn$. צריך לבדוק לבד את $m=0$, כי אסור לחלק ב־0.
+t2 5ז ¦ מפצלים את החזקה: $x+1$ זה $x$ ועוד 1. החלק הראשון הוא הגבול המפורסם, והשני הולך ל־1.
+t2 5ח ¦ כותבים את הבסיס בתור 1 ועוד משהו קטן. כופלים את המשהו בחזקה, ומקבלים את החזקה של $e$.
+t2 5ט ¦ הבסיס הוא 1 **פחות** משהו קטן. המשהו כפול החזקה הולך ל־$-1$.
+t2 5י ¦ מחלקים כדי לקבל 1 ועוד $\frac4{2x+1}$. כופלים בחזקה, ומחשבים את הגבול.
+t2 5יא ¦ הבסיס הוא 1 פחות $\frac3{2x+6}$. כופלים בחזקה. ב־$-∞$ החישוב אותו דבר.
+t2 5יב ¦ הבסיס הוא 1 ועוד $\frac4{2x-1}$. כופלים בחזקה, ומחלקים ב־$x$.
+t2 5יג ¦ הבסיס הולך ל־2 ולא ל־1, ולכן זה לא $e$. מספר גדול מ־1 בחזקת אינסוף הוא אינסוף.
+t2 5טו ¦ הבסיס הולך למספר קטן מ־1, גם אם רק בקצת. בחזקת אינסוף הוא הולך ל־0.
+t2 5יח ¦ קודם בודקים לאן הולך הבסיס. הוא הולך למספר קטן מ־1, ולכן בחזקת אינסוף יוצא 0. אין כאן $e$.
+t2 5יט ¦ מציבים 0 בבסיס ומקבלים מספר קטן מ־1. החזקה הולכת ל־$+∞$, ולכן 0.
+t2 5כ ¦ אותו בסיס, אבל משמאל החזקה הולכת ל־$-∞$. חזקה שלילית הופכת את השבר, ויוצא אינסוף.
+t2 5כא ¦ מימין ל־1 המכנה הוא 0 **שלילי**. לכן החזקה הולכת ל־$-∞$, ו־2 בחזקה כזאת הולך ל־0.
+t2 5כב ¦ משמאל ל־1 המכנה הוא 0 **חיובי**. לכן החזקה הולכת ל־$+∞$, וכך גם התוצאה.
+t2 1א ¦ מחשבים את המרחק מהגבול, ומוצאים בתוכו את $|x-1|$. הוא מופיע כפול 4, ולכן בוחרים $δ=\frac ε4$.
+t2 1ב ¦ אותו דבר: המרחק הוא 3 כפול המרחק של $x$ מ־$-2$. לכן $δ=\frac ε3$.
+t2 1ג ¦ המרחק הוא 2 כפול $|x-3|$. המינוס נעלם בערך המוחלט. לכן $δ=\frac ε2$.
+t2 1טו ¦ מגדילים את הביטוי: מוחקים את המכנה, שגדול מ־1. נשאר $2^x-1$, ואותו קל להקטין עם לוגריתם.
+t2 1טז ¦ משמאל ל־0 החזקה קטנה מ־1. שוב מוחקים את המכנה, ומבודדים את $x$ עם לוגריתם.
+t2 1יח ¦ מימין ל־0, $\frac1x$ ענק וגם החזקה ענקית. מוחקים את ה־1 מהמכנה, ומבודדים את $x$.
+t2 1יט ¦ משמאל ל־0, $\frac1x$ הולך ל־$-∞$ ולכן החזקה הולכת ל־0. נשאר $\frac11$. את המרחק מ־1 חוסמים בחזקה עצמה.
+t2 1י ¦ צריך: לכל $M$, מאיזשהו מקום $\ln x>M$. הפעולה ההפוכה ל־$\ln$ היא $e$, ומכאן $N=e^M$.
+t2 1ט ¦ ליד 0 הלוגריתם יורד בלי סוף. פותרים $\ln x<M$ בעזרת $e$, ומקבלים את $δ$.
+t2 1ה ¦ פותרים $e^{\frac1x}>M$: מפעילים $\ln$, ואז הופכים את השבר. מותר כי הכול חיובי.
+t2 1ח ¦ כמו הסעיף עם $\frac1x$, אבל הריבוע חיובי משני הצדדים. לכן אפשר לטפל בשניהם יחד.
+t2 1ו ¦ כש־$x$ גדול, $\frac1x$ קרוב ל־0 והחזקה קרובה ל־1. מבודדים את $x$ עם $\ln$.
+t2 1ז ¦ כאן $\frac1x$ שלילי, ולכן החזקה קצת **פחות** מ־1. דורשים שתהיה מעל $1-ε$.
+t2 1יא ¦ $x^2$ ענק, ולכן גם הלוגריתם שלו, ו־1 חלקיו הולך ל־0. $x$ שלילי, ולכן $N$ שלילי.
+t2 1יג ¦ מחסרים את הגבול ומכנסים לשבר אחד. במונה נשאר 2, והמכנה הולך לאינסוף.
+t2 1יד ¦ ב־$-∞$ החזקה $2^x$ הולכת ל־0, ולכן נשאר 1. מוחקים את המכנה, שגדול מ־1, ומבודדים את $x$.
+t2 1יז ¦ $\frac1x$ הולך ל־0, החזקה ל־1, והשבר לחצי. את המרחק מחצי חוסמים ב־$2^{1/x}-1$.
+t2 6ב ¦ מכנה משותף הופך את הביטוי לסעיף א׳, כפול משהו שאפשר להציב בו $x=a$.
+t2 6ג ¦ זהות הופכת הפרש של סינוסים למכפלה. גורם אחד הוא הגבול המפורסם, ובשני מציבים $x=a$.
+t2 6ד ¦ אותה דרך עם הזהות של הפרש קוסינוסים. שימו לב למינוס.
+t2 6ה ¦ הפרש של טנגנסים הוא סינוס של ההפרש, חלקי שני קוסינוסים. הסינוס נותן 1, ובשאר מציבים.
+t2 6ו ¦ אותו דבר עם קוטנגנס. בזהות מופיע $a-x$ ולא $x-a$, ומכאן המינוס.
+t3 2ג ¦ מחשבים את הגבול ב־0 ומשווים לערך. סינוס חסום כפול 0 נותן 0, ולכן הכול תלוי ב־$A$.
+t3 2ה ¦ ליד 0 החזקה הולכת ל־$-∞$ משני הצדדים, ולכן הגבול 0. רציפה רק אם גם הערך הוא 0.
+t3 3א ¦ בכל תפר דורשים ששני הצדדים ייפגשו. שני תפרים נותנים שתי משוואות בשני נעלמים.
+t3 3ב ¦ משווים את שני הצדדים בכל תפר. מהראשון יוצא קשר בין $a$ ל־$b$, ומציבים אותו בשני.
+t3 3ד ¦ ב־0 צריך גבול מפורסם כדי לדעת מה מימין. משווים בכל תפר ופותרים. $a$ בריבוע נותן שני פתרונות.
+t3 8א ¦ פונקציה רציפה מאפשרת להכניס את הגבול פנימה: קודם מה שבפנים, ואז מציבים בחוץ.
+t3 8ב ¦ מחשבים את הגבול של מה שבתוך הלוגריתם. הלוגריתם רציף שם, ולכן מציבים.
+t3 8ג ¦ מתקדמים מבפנים החוצה. בכל שכבה הפונקציה רציפה, ולכן מציבים את מה שיצא.
+t3 8ד ¦ מכניסים את $\frac1t$ לתוך הלוגריתם בתור חזקה, ומופיע $e$. בחישוב מתקנים: כופלים ומחלקים ב־2.
+t3 9 1א ¦ מחליפים משתנה, וה־arcsin הופך לסינוס רגיל. מכאן הכול כמו בגבול המפורסם.
+t3 9 1ב ¦ גם $\frac{\arcsin u}u$ וגם $\frac{\tan u}u$ הולכים ל־1. נשאר יחס המקדמים.
+t3 9 2א ¦ מחליפים משתנה, וה־arctan הופך לטנגנס. בשני מפרקים, ומופיע $x+2$ חלקי arctan שלו.
+t3 9 2ב ¦ אינסוף כפול 0. $t=\frac3x$ הולך ל־0, ומקבלים מספר כפול הגבול שכבר הוכחנו.
+t3 10 ¦ בכל אחד שואלים: איזו זווית נותנת את המספר הזה? את התשובה קוראים מהגרף.
+t3 17ג ¦ מפרקים. מה שמצטמצם הוא חור, ומה שנשאר במכנה הוא אסימפטוטה אנכית. למשופעת: $m$ הוא הגבול של $\frac{f}x$, ו־$n$ של $f-mx$.
+t3 17ד ¦ אותם צעדים כמו בסעיף הקודם. ה־1 והמינוס משפיעים על $m$ ועל $n$, ולא על האנכית.
+t3 17ה ¦ בודקים כל צד לבד. ב־$+∞$ שניהם חיוביים. ב־$-∞$ זה אינסוף פחות אינסוף, וצמוד נותן 0.
+t3 17ח ¦ השורש מתנהג כמו $2|x|$, ולכן בכל צד $m$ אחר. את $n$ מוצאים עם צמוד.
+t3 17ו ¦ ב־$+∞$ הכול מתבטל כמעט, וצמוד נותן מספר: אסימפטוטה אופקית. ב־$-∞$ לא מתבטל, ומחשבים $m$ ו־$n$.
+t3 17ז ¦ השורש מתנהג כמו $3|x|$. לכן $m$ הוא $2-3$ בצד אחד ו־$2+3$ בשני. את $n$ מוצאים עם צמוד.
+t3 17ט ¦ מחלקים ב־$x$ ומכניסים אותו לשורש השלישי. ל־$n$ משתמשים בנוסחה של הפרש קוביות. זה ה"צמוד" של שורש שלישי.
+t3 17י ¦ אנכית: איפה המכנה מתאפס. אופקיות: ב־$+∞$ מחלקים ב־$e^x$, וב־$-∞$ פשוט $e^x\to0$.
+t3 17יא ¦ כמו הסעיף הקודם, עם $e^{2x}$. בשני הצדדים יוצא מספר אחר, ולכן שתי אופקיות.
+t3 20א ¦ פונקציה זוגית היא תמונת מראה סביב ציר $y$. גם הישר משתקף: השיפוע מתהפך, והגובה נשאר.
+t3 20ב ¦ פונקציה אי זוגית מסתובבת סביב הראשית. השיפוע נשאר, והגובה מתהפך.
+t3 14א ¦ עולה תמיד, אבל באמצע יש קפיצה למעלה. קפיצה לא מפריעה לעלות, ורק הורסת את הרציפות.
+t3 14ה ¦ קופצים מ־$-1$ ל־1 בלי לעבור ב־0. ברציפה זה לא היה אפשרי, לפי משפט ערך הביניים.
+`.trim().split('\n');
+for(const l of T){const[a,x]=l.split(' ¦ '),i=a.indexOf(' '),s=HW.find(h=>h.id===a.slice(0,i)),k=a.slice(i+1),q=s.g.flatMap(g=>g.q).filter(q=>(q.src||q[0]).replace(/<[^>]+>/g,'')===k);
+if(q.length!==1||!q[0][5]||!x)throw new Error('hw-say: '+a+' '+q.length);q[0][5]='**מה עושים:** '+x+'\n'+q[0][5]}}
+}
 { // 78-hw-lock.js
 // packed by hwlock.mjs: solutions that open after the date the sheet has to be handed in
 HWL.t4='eyIxMSI6Iioq15AuKiogJHjiiaAxJC4g15TXkteo16Mg16nXnCAkZyQg16LXldec15Qg157WviQtXFxmcmFjIM+AMiQg15zWviRcXGZyYWMgz4AyJC5cbioq15EuKiog15TXpNeg15nXnSAkdT1cXGZyYWN7MSt4fXsxLXh9JDogJHUnPVxcZnJhYzJ7eygxLXgpfV4yfSQsICQxK3VeMj1cXGZyYWN7MnsoMSt4XjIpfX17eygxLXgpfV4yfSQuINec15vXnyAkZicoeCk9XFxmcmFjMXsxK3heMn09ZycoeCkkLlxuKirXkivXky4qKiDXkden15jXoiAkeDwxJDogJGYoMCk9XFxmcmFjIM+ANCQg15XWviRnKDApPTAkLCDXldec15vXnyAkZih4KT1cXGFyY3RhbiB4K1xcZnJhYyDPgDQkLlxu15HXp9eY16IgJHg+MSQ6INeb16nWviR4XFx0byviiJ4kLCAkZlxcdG9cXGFyY3RhbnsoLTEpfT0tXFxmcmFjIM+ANCQg15XWviRnXFx0b1xcZnJhYyDPgDIkLCDXldec15vXnyAkZih4KT1cXGFyY3RhbiB4LVxcZnJhY3szz4B9NCQuXG7XkNeZINeQ16TXqdeoINec15vXqteV15Eg16fXkdeV16Ig15DXl9eTLCDXm9eZINeU157Xqdek15gg16DXm9eV158g16jXpyAqKteR16fXmNeiKiosINeV1r4keD0xJCDXl9eV16rXmiDXkNeqINeU16rXl9eV150g15zXqdeg15nXmdedLiIsIjEyIjoiJHU9XFxmcmFjIHh7MSt3fSQ6ICR1Jz1cXGZyYWN7eygxK3cpfStcXGZyYWN7eF4yfXd9e3soMSt3KX1eMn09XFxmcmFje3crd14yK3heMn17d3soMSt3KX1eMn09XFxmcmFjMXt3eygxK3cpfX0kXG4kXFxkaXNwbGF5c3R5bGUgMSt1XjI9XFxmcmFje3soMSt3KX1eMit4XjJ9e3soMSt3KX1eMn09XFxmcmFjezJ7KDErdyl9fXt7KDErdyl9XjJ9PVxcZnJhYzJ7MSt3fSRcbiRcXGRpc3BsYXlzdHlsZSBmJyh4KT1cXGZyYWN7dSd9ezErdV4yfT1cXGZyYWMxezJ3fT1cXGZyYWMxezJcXHNxcnR7MS14XjJ9fT1cXGxlZnQoXFxmcmFjMTJcXGFyY3NpbiB4XFxyaWdodCknJFxu15HWvjAg16nXqteZ15TXnyAwLCDXldec15vXnyAqKiRmKHgpPVxcZnJhYzEyXFxhcmNzaW4geCQqKi4iLCIxICgyKSI6IiRcXGRpc3BsYXlzdHlsZSBmKHgpLWYoeF8wKT1cXGZyYWN7M3soMnhfMC01KX0tM3soMngtNSl9fXt7KDJ4LTUpfSgyeF8wLTUpfT1cXGZyYWN7LTZ7KHgteF8wKX19e3soMngtNSl9KDJ4XzAtNSl9JFxu157Xl9ec16fXmdedINeR1r4keC14XzAkINeV16nXldeQ16TXmdedOiAkZicoeF8wKT1cXGZyYWN7LTZ9e3soMnhfMC01KX1eMn0kLlxuJGYnKDQpPS1cXGZyYWM2OT0tXFxmcmFjMjMkLCDXldec15vXnCAkeCQg15HXp9eY16IgJGYnKHgpPVxcZnJhY3stNn17eygyeC01KX1eMn0kLiIsIjEgKDQpIjoiJFxcZGlzcGxheXN0eWxlIFxcZnJhY3tcXHNxcnR7NS00eH0tXFxzcXJ0ezUtNHhfMH19e3gteF8wfT1cXGZyYWN7LTR7KHgteF8wKX19e3soeC14XzApfShcXHNxcnR7NS00eH0rXFxzcXJ0ezUtNHhfMH0pfVxcdG9cXGZyYWN7LTR9ezJcXHNxcnR7NS00eF8wfX0kXG4kZid7KC0xMSl9PVxcZnJhY3stMn17XFxzcXJ0ezQ5fX09LVxcZnJhYzI3JCwg15XWviRmJyh4KT1cXGZyYWN7LTJ9e1xcc3FydHs1LTR4fX0kLiIsIjEgKDUpIjoiJFxcZGlzcGxheXN0eWxlIFxcY290IHgtXFxjb3QgeF8wPVxcZnJhY3tcXHNpbnsoeF8wLXgpfX17XFxzaW4geFxcc2luIHhfMH0kXG4kXFxkaXNwbGF5c3R5bGUgLVxcZnJhY3tcXHNpbnsoeC14XzApfX17eC14XzB9XFxjZG90XFxmcmFjMXtcXHNpbiB4XFxzaW4geF8wfVxcdG8tXFxmcmFjMXtcXHNpbl4yeF8wfSRcbtec15vXnyAkZicoeCk9LVxcZnJhYzF7XFxzaW5eMnh9JC4iLCIyICg1KSI6IiRcXGRpc3BsYXlzdHlsZSBmJyh4KT1cXGZyYWN7XFx0YW4geH17Mlxcc3FydCB4fStcXGZyYWN7XFxzcXJ0IHh9e1xcY29zXjJ4fSQiLCIyICg4KSI6IiRcXGRpc3BsYXlzdHlsZSBmJyh4KT1cXGNvcyB4XFxjZG90XFxhcmNjb3MgeC1cXGZyYWN7XFxzaW4geH17XFxzcXJ0ezEteF4yfX0kIiwiMiAoMTEpIjoiJFxcZGlzcGxheXN0eWxlIGYnKHgpPS0yeGVeey14XjJ9K2Veey0yeH0tMnhlXnstMnh9PS0yeGVeey14XjJ9K3soMS0yeCl9ZV57LTJ4fSQiLCIyICgxNCkiOiIkXFxkaXNwbGF5c3R5bGUgZicoeCk9NVxcc2luXjQzeFxcY2RvdFxcY29zM3hcXGNkb3QzPTE1XFxzaW5eNDN4XFxjb3MzeCQiLCIyICgxNykiOiIkXFxkaXNwbGF5c3R5bGUgZicoeCk9LVxcc2luKFxcY290XFxzcXJ0IHgpXFxjZG90XFxsZWZ0KC1cXGZyYWMxe1xcc2luXjJcXHNxcnQgeH1cXHJpZ2h0KVxcY2RvdFxcZnJhYzF7Mlxcc3FydCB4fT1cXGZyYWN7XFxzaW4oXFxjb3RcXHNxcnQgeCl9ezJcXHNxcnQgeFxcLFxcc2luXjJcXHNxcnQgeH0kIiwiMiAoMTkpIjoiJFxcZGlzcGxheXN0eWxlIGYnKHgpPVxcZnJhYzF7Mlxcc3FydHtcXGNvcyhcXGNvdCB4KX19XFxjZG90KC1cXHNpbihcXGNvdCB4KSlcXGNkb3RcXGxlZnQoLVxcZnJhYzF7XFxzaW5eMnh9XFxyaWdodCkkXG4kXFxkaXNwbGF5c3R5bGUgPVxcZnJhY3tcXHNpbihcXGNvdCB4KX17Mlxcc2luXjJ4XFxzcXJ0e1xcY29zKFxcY290IHgpfX0kIiwiMiAoMjIpIjoiJDEtKFxcc3FydHsxLXheMn0pXjI9eF4yJCwg15XXnNeb158g16DXkteW16jXqiDXlNeX15XXpSDXlNeZ15AgJC1cXGZyYWMxe1xcc3FydHt4XjJ9fT0tXFxmcmFjMXt8eHx9JC5cbiRcXGRpc3BsYXlzdHlsZSBmJyh4KT0tXFxmcmFjMXt8eHx9XFxjZG90XFxmcmFjey14fXtcXHNxcnR7MS14XjJ9fT1cXGZyYWMgeHt8eHxcXHNxcnR7MS14XjJ9fSQiLCIyICgyNCkiOiIkdT1cXGZyYWN7XFxzcXJ0e3heMi0xfX14JDogJHUnPVxcZnJhY3tcXGZyYWN7eF4yfXtcXHNxcnR7eF4yLTF9fS1cXHNxcnR7eF4yLTF9fXt4XjJ9PVxcZnJhYzF7eF4yXFxzcXJ0e3heMi0xfX0kLCDXlda+JDEtdV4yPVxcZnJhYzF7eF4yfSQuXG4kXFxkaXNwbGF5c3R5bGUgZicoeCk9XFxmcmFje3UnfXtcXHNxcnR7MS11XjJ9fT1cXGZyYWN7fHh8fXt4XjJcXHNxcnR7eF4yLTF9fT1cXGZyYWMxe3x4fFxcc3FydHt4XjItMX19JCIsIjIgKDM2KSI6IiRcXGRpc3BsYXlzdHlsZSBmKHgpPWVee1xcY29zIHhcXGxuKFxcc2luIHgpfSRcbiRcXGRpc3BsYXlzdHlsZSBmJyh4KT0oXFxzaW4geClee1xcY29zIHh9XFxsZWZ0KC1cXHNpbiB4XFxsbihcXHNpbiB4KStcXGZyYWN7XFxjb3NeMnh9e1xcc2luIHh9XFxyaWdodCkkIiwiMiAoMzIpIjoiJFxcZGlzcGxheXN0eWxlIGYnKHgpPXheNGVeeFxcQmlnKDVcXGxvZ18yeFxcdGFuIHgreFxcbG9nXzJ4XFx0YW4geCtcXGZyYWN7XFx0YW4geH17XFxsbjJ9K1xcZnJhY3t4XFxsb2dfMnh9e1xcY29zXjJ4fVxcQmlnKSRcbteb15wg157Xl9eV15HXqCDXlNeV15Ag16DXkteW16jXqiDXqdecINeS15XXqNedINeQ15fXkzogJDV4XjQkLCAkZV54JCwgJFxcZnJhYzF7eFxcbG4yfSQsICRcXGZyYWMxe1xcY29zXjJ4fSQuIiwiM9eQIjoiJFxcZGlzcGxheXN0eWxlIGYnKHgpPTIxeygzeC01KX1eNlxcYWxsb3dicmVhayB7KDctMngpfV57MTJ9LTI0eygzeC01KX1eN1xcYWxsb3dicmVhayB7KDctMngpfV57MTF9JFxuJFxcZGlzcGxheXN0eWxlID0zeygzeC01KX1eNlxcYWxsb3dicmVhayB7KDctMngpfV57MTF9XFxsZWZ0KDd7KDctMngpfS04eygzeC01KX1cXHJpZ2h0KSRcbteU16HXldeS16jXmdeZ1506ICQ0OS0xNHgtMjR4KzQwPTg5LTM4eCQuINeS15bXmdeo15Qg15HXm9ecIOKEnS4iLCIz15IiOiLXoNeS15bXqNeqINeU157Xm9eg15Q6ICQtMnsoMS14KX0oMSt4KV4zKzN7KDEteCl9XjJcXGFsbG93YnJlYWsgeygxK3gpfV4yPXsoMS14KX0oMSt4KV4yeygxLTV4KX0kXG4kXFxkaXNwbGF5c3R5bGUgZicoeCk9XFxmcmFje3soMS14KX0oMSt4KS14eygxLTV4KX19e3soMS14KX1eM1xcYWxsb3dicmVhayB7KDEreCl9XjR9PVxcZnJhY3sxLXheMi14KzV4XjJ9e1xcbGRvdHN9PVxcZnJhY3s0eF4yLXgrMX17eygxLXgpfV4zXFxhbGxvd2JyZWFrIHsoMSt4KX1eNH0kXG7XkteW15nXqNeUINeR15vXnCAkeOKJoMKxMSQuIiwiM9eUIjoiJFxcZGlzcGxheXN0eWxlIGYnKHgpPVxcZnJhYzF7MlxcY29zXjJcXGZyYWMgeDJ9K1xcZnJhYzF7Mlxcc2luXjJcXGZyYWMgeDJ9PVxcZnJhYzF7Mlxcc2luXjJcXGZyYWMgeDJcXGNvc14yXFxmcmFjIHgyfT1cXGZyYWMxe1xcZnJhYzEyXFxzaW5eMnh9PVxcZnJhYzJ7XFxzaW5eMnh9JFxuJGYnJyh4KT0tXFxmcmFjezRcXGNvcyB4fXtcXHNpbl4zeH0kLiDXkteW15nXqNeUINeR15vXnCAkeOKJoM+AayQuIiwiM9eWIjoiJFxcZGlzcGxheXN0eWxlIGYnKHgpPWVeey14fShTXFxzaW4geCtDXFxjb3MgeCkkXG7XlNee16fXk9edINep15wg16HXmdeg15XXoTogJFM9LVxcZnJhYzEyeygxLXheMil9LXgrXFxmcmFjMTJ7KDEreCl9XjI9eF4yJFxu15TXnten15PXnSDXqdecINen15XXodeZ16DXldehOiAkQz1cXGZyYWMxMnsoMSt4KX1eMitcXGZyYWMxMnsoMS14XjIpfS17KDEreCl9PTAkXG7XnNeb158gJGYnKHgpPXheMmVeey14fVxcc2luIHgkLCDXlda+JGYnJyh4KT14ZV57LXh9KDJcXHNpbiB4LXhcXHNpbiB4K3hcXGNvcyB4KSQuINeS15bXmdeo15Qg15HXm9ecIOKEnS4iLCIz15kiOiJhcmNzaW4g157XldeS15PXqCDXqNenINei15MgMSwg15DXkdecICQxK3heMuKJpTEkLiDXnNeb158g15TXqteX15XXnSDXlNeV15Ag15TXoNen15XXk9eUICR4PTAkINeR15zXkdeTLlxu15DXmdefINeh15HXmdeR15Qg16nXkdeUICRmJCDXnteV15LXk9eo16osINeV15zXm9efINeQ15kg15DXpNep16gg15zXk9eR16gg16LXnCDXoNeS15bXqNeqLiDXnNeQINeS15bXmdeo15Qg15HXkNejINeg16fXldeT15QuIiwiNNeRIjoi16jXpteZ16TXlDogJFxcZnJhY3tcXHNpbiB4fXhcXGNkb3RcXHNpbiB4XFx0bzA9ZigwKSQuXG7XkteW15nXqNeUOiAkXFxmcmFje1xcc2luXjJ4fXt4XjJ9XFx0bzEkLCDXldec15vXnyAkZicoMCk9MSQuXG4kZicoeCk9XFxmcmFjezJ4XFxzaW4geFxcY29zIHgtXFxzaW5eMnh9e3heMn09MlxcY2RvdFxcZnJhY3tcXHNpbiB4fXhcXGNvcyB4LVxcbGVmdChcXGZyYWN7XFxzaW4geH14XFxyaWdodCleMlxcdG8yLTE9MT1mJygwKSQuINeU16DXkteW16jXqiAqKteo16bXmdek15QqKiDXkda+MC4iLCI015MiOiLXqNem15nXpNeUOiDXl9eh15XXnSDXm9ek15XXnCAwLCDXlNeS15HXldecICQwPWYoMCkkLlxu15zXkCDXkteW15nXqNeUOiAkXFxmcmFje2YoeCktMH14PVxcc2luXFxmcmFjMXgkLCDXldeQ15nXnyDXnNeW15Qg15LXkdeV15wuINee16rXoNeT16DXkyDXkdec15kg16HXldejINeS150g157Xmdee15nXnyDXldeS150g157Xqdee15DXnCwg15XXnNeb158g15DXmdefINeQ16TXmdec15Ug16DXkteW16jXqiDXl9eTINem15PXk9eZ16ouIiwiNNeVIjoi16jXpteZ16TXlC4gJFxcZnJhY3tmKHgpfXg9eF4yXFxzaW5cXGZyYWMxeFxcdG8wJCwg15XXnNeb158gJGYnKDApPTAkLlxuJGYnKHgpPTN4XjJcXHNpblxcZnJhYzF4LXhcXGNvc1xcZnJhYzF4XFx0bzA9ZicoMCkkLiDXlNeg15LXlteo16ogKirXqNem15nXpNeUKiog15HWvjAuIiwiMiAoMzApIjoiJHg+MSQ6ICRmPVxcbG4geCQsICRmJz1cXGZyYWMxeCQuXG4keDwxJDogJGY9XFxsbnsoMi14KX0kLCAkZic9XFxmcmFjey0xfXsyLXh9PVxcZnJhYzF7eC0yfSQuXG7Xkda+MTog15TXoNeS15bXqNeqINee15nXnteZ158gMSwg15XXntep157XkNecICQtMSQuINec15Ag15LXlteZ16jXlCDXkda+MSAo15TXpNeV16DXp9em15nXlCDXm9efINeo16bXmdek15Qg16nXnSkuIiwiMiAoMjcpIjoiJHg+MSQg15DXlSAkeDwtMSQ6ICRmPXgrMSQsICRmJz0xJC5cbiQtMTx4PDEkOiAkZj0teyh4KzEpfSQsICRmJz0tMSQuXG7Xkda+JC0xJDog157Xqdee15DXnCAxLCDXnteZ157XmdefICQtMSQuINec15Ag15LXlteZ16jXlC4g15HWvjEg15TXpNeV16DXp9em15nXlCDXnNeQINee15XXkteT16jXqi4iLCIyICgyNSkiOiLXkdek16DXmdedOiAkMngtMyQsICQzeF4yLTR4JCwgJC00eCsxMiQuXG4keD0xJDog16jXpteZ16TXlCAoJC0yJCDXntep16DXmSDXlNem15PXk9eZ150pLiDXoNeS15bXqNeqINee15nXnteZ158gJDItMz0tMSQsINee16nXnteQ15wgJDMtND0tMSQuICoq15LXlteZ16jXlCoqLCAkZicoMSk9LTEkLlxuJHg9LTIkOiDXlNei16jXmiAkLTgtMjQrOT0tMjMkLCDXldee15nXnteZ158gJC04LTgtMT0tMTckLiDXnNeQINeo16bXmdek15QsINeV15zXm9efICoq15zXkCDXkteW15nXqNeUKiouIiwiNdeQIjoiJHg8MCQg15DXlSAkeD4zJDogJGg9eF4yLTN4JCwgJGgnPTJ4LTMkLiAkMDx4PDMkOiAkaCc9My0yeCQuXG7Xkda+MDog157Xqdee15DXnCAkLTMkLCDXnteZ157XmdefIDMuINeR1r4zOiDXntep157XkNecICQtMyQsINee15nXnteZ158gMy4gKirXnNeQINeS15bXmdeo15Qg15HWvjAg15XXkda+MyoqLCDXldeS15bXmdeo15Qg15HXm9ecINeU16nXkNeoLiIsIjXXkSI6IiR4PjMkOiAkaCc9M3heMi02eCQuICR4PDMkLCAkeOKJoDAkOiDXlNek16DXmdedINep15zXmdec15ksINeV15zXm9efICRoJz02eC0zeF4yJC5cbteR1r4wOiAkXFxmcmFje3x4XjMtM3heMnx9eD14fHgtM3xcXHRvMCQsINeV15zXm9efICoq15LXlteZ16jXlCoqINeV1r4kaCcoMCk9MCQgKNee16rXkNeZ150g15zXoNeV16HXl9eUKS5cbteR1r4zOiDXntep157XkNecICQtOSQsINee15nXnteZ158gOS4gKirXnNeQINeS15bXmdeo15QqKi4iLCIxNteQIjoiKirXqdeS15XXmS4qKiDXlNeS15HXldecINeR1r4zINeU15XXkCA3INeV15TXoteo15ogNS4g15zXkCDXqNem15nXpNeULCDXldec15vXnyAqKtec15Ag15LXlteZ16jXlCoqINeR1r4zLiBcItec15LXlteV16gg15DXqiA1XCIg15XXnNen15HXnCAwINeW15Ug15jXoteV16ouIiwiMTbXkSI6Iioq16nXkteV15kuKiogJDJcXGNkb3QzKzE9NyQsINeQ15YgJGYoeCk9MngrMSQg15zXm9ecICR4JCwg15XXnNeb158gJGYnKDMpPTIkINeV15zXkCAwLiIsIjE215IiOiIqKtep15LXldeZLioqINei15HXldeoICR44omgMyQ6ICRmKHgpPTJ4JCwg15XXlNeS15HXldecINeR1r4zINeU15XXkCA2LiDXlNei16jXmiDXlNeV15AgNCwg15XXnNeb158g15zXkCDXqNem15nXpNeUINeV15zXkCDXkteW15nXqNeUINeR1r4zLiIsIjbXkCI6IiRcXGRpc3BsYXlzdHlsZSAoZl57LTF9KScoNSk9XFxmcmFjMXtmJygzKX09LVxcZnJhYzEyJCIsIjbXkjIiOiIkZicoeCk9MStlXng+MCQg15zXm9ecICR4JCwg15XXnNeb158g16LXldec15Qg157XntepINeV15TXpNeZ15vXlC4g15TXkteR15XXnNeV16o6ICQt4oieJCDXlda+JCviiJ4kLCDXldec15vXnyDXqteX15XXnSDXlNeU15XXpNeb15nXqiDihJ0uXG4kZigxKT0xK2UkLiAkKGZeey0xfSkneyhlKzEpfT1cXGZyYWMxe2YnKDEpfT1cXGZyYWMxezErZX0kIiwiNteUMiI6IteU15TXldek15vXmdeqICRcXGxuIHkkLCDXldeg15LXlteo16rXlCAkXFxmcmFjMXniiaAwJC4g15zXm9efICRmJCDXkteW15nXqNeUINeV1r4kZicoeCk9XFxmcmFjMXsxL3l9PXk9ZV54JC4iLCI215Q0Ijoi15TXlNeV16TXm9eZ16ogJFxcdGFuIHkkLCDXldeg15LXlteo16rXlCAkXFxmcmFjMXtcXGNvc14yeX09MStcXHRhbl4yeeKJoDAkLlxuJFxcZGlzcGxheXN0eWxlIGYnKHgpPVxcZnJhYzF7MStcXHRhbl4yKFxcYXJjdGFuIHgpfT1cXGZyYWMxezEreF4yfSQiLCI315AiOiLXkteV15bXqNeZ1506ICQyeCs2eF4yeV41KzEweF4zeV40eScrZV57eV4yLTJ4fXsoMnl5Jy0yKX0rXFxmcmFjMXgrXFxmcmFje3knfXk9MCRcbiRcXGRpc3BsYXlzdHlsZSB5Jz1cXGZyYWN7MmVee3leMi0yeH0tMngtNnheMnleNS1cXGZyYWMxeH17MTB4XjN5XjQrMnllXnt5XjItMnh9K1xcZnJhYzF5fSQiLCI315EiOiLXkteV15bXqNeZ1506ICQzeF4yXFxjb3MoeF4yeSkteF4zXFxzaW4oeF4yeSkoMnh5K3heMnknKSRcbiRcXGRpc3BsYXlzdHlsZSA9LTN7KDEteHkpfV4yXFxhbGxvd2JyZWFrIHsoeSt4eScpfStcXGZyYWN7eV4yKzJ4eXknfXsxK3heMnleNH0kXG4kXFxkaXNwbGF5c3R5bGUgeSc9XFxmcmFjezJ4XjR5XFxzaW4oeF4yeSktM3heMlxcY29zKHheMnkpLTN5eygxLXh5KX1eMitcXGZyYWN7eV4yfXsxK3heMnleNH19ezN4eygxLXh5KX1eMi14XjVcXHNpbih4XjJ5KS1cXGZyYWN7Mnh5fXsxK3heMnleNH19JCIsIjjXkCI6IteS15XXlteo15nXnTogJDN7KHgrMnkpfV4yXFxhbGxvd2JyZWFrIHsoMSsyeScpfS02eFxcbG4geS1cXGZyYWN7M3heMnknfXkrMT0yeXknLTNlXnt7KHgrMil9eX0oeSt7KHgrMil9eScpJFxu157XpteZ15HXmdedICQoLTIsMSkkOiAkMC0wLTEyeScrMT0yeSctMyQsINeV15zXm9efICR5Jz1cXGZyYWM0ezE0fT1cXGZyYWMyNyQuXG7XlNee16nXmdenOiAkeS0xPVxcZnJhYzI3eyh4KzIpfSQsINeb15zXldee16ggJHk9XFxmcmFjMjd4K1xcZnJhY3sxMX03JC4iLCI515AiOiIkZigyYSk9XFxmcmFjezhhXjN9ezhhXjJ9PWEkLiAkZicoeCk9XFxmcmFjey0xNmFeM3h9e3soNGFeMit4XjIpfV4yfSQsICRmJygyYSk9XFxmcmFjey0zMmFeNH17NjRhXjR9PS1cXGZyYWMxMiQuXG7Xntep15nXpzogJHktYT0tXFxmcmFjMTJ7KHgtMmEpfSQsINeb15zXldee16ggKiokeT0tXFxmcmFjMTJ4KzJhJCoqLlxu16DXldeo157XnDog16nXmdek15XXoiAyLCAqKiR5PTJ4LTNhJCoqLiIsIjnXlCI6IiRjeF4zPXhcXGNkb3QgY3heMj0tXFxmcmFjezJ4fTMkLiDXnNeb158gJC1cXGZyYWN7Mnh9Mz0xLTJ4JCwg15XXnteb15DXnyAkeD1cXGZyYWMzNCQuXG4kXFxkaXNwbGF5c3R5bGUgYz1cXGZyYWN7LTJ9ezNcXGNkb3RcXGZyYWM5ezE2fX09XFxnbnstXFxmcmFjezMyfXsyN319JCIsIjnXkiI6IteR16DXp9eV15PXqiDXlNeX15nXqteV15o6ICRcXGZyYWN7XFxzaW4geH17XFxjb3MgeH09XFxjb3MgeCQsINeb15zXldee16ggJFxcY29zXjJ4PVxcc2luIHgkLlxu15TXqdeZ16TXldei15nXnTogJFxcZnJhYzF7XFxjb3NeMnh9PVxcZnJhYzF7XFxzaW4geH0kLCDXlda+JC1cXHNpbiB4JC4g15TXnteb16TXnNeUINep15zXlNedICQtMSQsINeV15zXm9efINeU15nXqdeo15nXnSDXnteQ15XXoNeb15nXnTogKiokOTDCsCQqKi4iLCIxNNeXIjoi15TXnteV16DXlCDXldeU157Xm9eg15Qg16nXldeQ16TXmdedINec1r4wLCDXnNeb158g15zXldek15nXmNecOiAkXFxmcmFjezErXFxjb3MgeH17Mi0zXFxjb3MgeH1cXHRvXFxmcmFjMnstMX09LTIkIiwiMTTXmdeRIjoi157Xl9ec16fXmdedINeR1r4keCQ6ICRcXGZyYWN7MStcXGZyYWN7XFxzaW4geH14fXsyLTNcXGNkb3RcXGZyYWN7XFxzaW4geH14fVxcdG9cXGZyYWN7MSswfXsyLTB9PVxcZnJhYzEyJCAo16HXoNeT15XXldeZ16XXsykuXG4qKtep15nXnSDXnNeROioqICRcXGZyYWN7MStcXGNvcyB4fXsyLTNcXGNvcyB4fSQg15DXmdefINec15Ug15LXkdeV15wg15HXkNeZ16DXodeV16MsINeV15zXm9efINec15XXpNeZ15jXnCDXnNeQINeg15XXqtefINeb15zXldedLiDXlteUINec15Ag15DXldee16gg16nXkNeZ158g15LXkdeV15wuIiwiMTTXmdeXIjoiJFxcZGlzcGxheXN0eWxlIFxcZnJhY3tcXHRhbiB4fXhcXGNkb3RcXGZyYWN7MS1cXGNvcyB4fXt4XjJ9XFx0bzFcXGNkb3RcXGZyYWMxMj1cXGZyYWMxMiQiLCIxNNeSIjoiJFxcZnJhY+KInuKIniQ6ICRcXGZyYWN7MlxcbG4geFxcY2RvdFxcZnJhYzF4fXtcXGZyYWMxM3heey0yLzN9fT1cXGZyYWN7NlxcbG4geH17eF57MS8zfX0kXG7XqdeV15EgJFxcZnJhY+KInuKIniQ6ICRcXGZyYWN7NlxcY2RvdFxcZnJhYzF4fXtcXGZyYWMxM3heey0yLzN9fT1cXGZyYWN7MTh9e3heezEvM319XFx0bzAkIiwiMTTXlSI6IiRcXGZyYWN7XFxsbiB4fXt4XnstMS8yfX0kLCDXqdeU15XXkCAkXFxmcmFjey3iiJ59eyviiJ59JC4g15zXldek15nXmNecOiAkXFxmcmFje1xcZnJhYzF4fXstXFxmcmFjMTJ4XnstMy8yfX09LTJcXHNxcnQgeFxcdG8wJCIsIjE015nXkiI6IiRlXntcXGxuIHhcXGNkb3RcXGxuKFxcc2luIHgpfSQuINep16DXmSDXlNec15XXkteZ150g15zWviQt4oieJCwg15XXlNee15vXpNec15Qg15zWviQr4oieJC4g15TXkteR15XXnCAqKiQr4oieJCoqLiAo15DXmdefINem15XXqNeaINeR15zXldek15nXmNecLikiLCIxNNeY15YiOiIkXFxmcmFjMDAkLCDXnNeV16TXmdeY15w6ICRcXGZyYWN7XFxmcmFjey1cXGNvcyB4fXsxLVxcc2luIHh9fXsyeH0kLiDXlNee15XXoNeUINec1r4kLTEkINeV15TXnteb16DXlCDXnNa+JDBeKyQsINeV15zXm9efICQt4oieJC4g15TXkteR15XXnCAkZV57LeKInn09JCAqKjAqKi4iLCIxNdeQIjoiJFxcZnJhY3t7KHgtMSl9KHgtMil9e3h7KHgtMil9XFxsbnx4fH09XFxmcmFje3gtMX17eFxcbG58eHx9JCDXoteR15XXqCAkeOKJoDIkLlxuJHg9MiQ6ICRcXGZyYWMxezJcXGxuMn0kLCAqKteh15zXmden15QqKi5cbiR4PTEkOiAkXFxmcmFje3gtMX17XFxsbiB4fVxcY2RvdFxcZnJhYzF4XFx0bzEkICjXnNeV16TXmdeY15wpLCAqKteh15zXmden15QqKi5cbiR4PS0xJDog15TXnteV16DXlCAkLTIkINeV15TXnteb16DXlCDXnNa+MCwgJMKx4oieJCwgKirXodeV15Ig16nXoNeZKiouXG4keD0wJDogJHhcXGxufHh8XFx0bzAkINeV15TXnteV16DXlCAkLTEkLCDXkNeZ16DXodeV16MsICoq16HXldeSINep16DXmSoqLiIsIjE115IiOiIkXFxkaXNwbGF5c3R5bGUgXFxsbnsoMSt4XjJlXngpfVxcY2RvdFxcZnJhYzF7MS1cXGNvcyBreH09XFxmcmFje1xcbG57KDEreF4yZV54KX19e3heMmVeeH1cXGNkb3QgZV54XFxjZG90XFxmcmFje3heMn17MS1cXGNvcyBreH1cXHRvMVxcY2RvdDFcXGNkb3RcXGZyYWMye2teMn0kXG7XlNeS15HXldecICoqJGVee1xcZnJhYzJ7a14yfX0kKiouIiwiMTXXkyI6Iioq157XkNeV16DXm9eqOioqINeR1r4kMV4rJDogJFxcbG4geFxcY2RvdFxcbG57KHgtMSl9PVxcZnJhY3tcXGxuIHh9e3gtMX1cXGNkb3QoeC0xKVxcbG57KHgtMSl9XFx0bzFcXGNkb3QwPTAkLiDXodeV16TXmSwg15XXnNeb158gKirXkNeZ158qKi5cbioq157XqdeV16TXoteqOioqICRtPVxcbGltXFxmcmFje1xcbG4geFxcbG57KHgtMSl9fXg9MCQgKNec15XXpNeZ15jXnCksINeQ15HXnCAkbj1cXGxpbSBmKHgpPSviiJ4kLiDXnNeb158gKirXkNeZ158qKi4ifQ==';
