@@ -5654,6 +5654,77 @@ area 1 ¦ קודם איפה הם נחתכים: 0 ו־1. בין לבין $x$ גד
 `.trim().split('\n');
 for(const l of T){const m=l.match(/^(\S+) (\d+) ¦ (.+)$/),c=m&&CH.find(c=>c.k===m[1]),d=c&&c.drills[m[2]];if(!d)throw new Error('drill-say: '+l);d.s='<p><b>מה עושים:</b> '+m[3].replace(/\*\*(.+?)\*\*/g,'<b>$1</b>')+'</p>'+d.s}}
 }
+{ // 99-figs2.js
+// graphs for the ideas that had none. each one has something to move and says what to look for
+{const E=Math.exp,L=Math.log,S=Math.sqrt,Z=x=>Math.abs(x)<1e-9;
+const sq=x=>x*x;
+Object.assign(FIG,{
+f_lop:{alt:'שני גרפים שעוברים דרך הראשית, ומתקרבים אליה',sliders:[{k:'x',l:'x',min:.05,max:1,step:.05,v:.8}],view:({x})=>[-.15*Math.max(.3,x),1.3*Math.max(.3,x),-.3*Math.max(.3,x),3.2*Math.max(.3,x)],
+ draw({x},g){const f=t=>Math.sin(3*t),h=t=>t*t+2*t;g.fn(f,'blue');g.fn(h,'purple');g.line(x,0,x,Math.max(f(x),h(x)),'mute',{dash:1});g.pt(x,f(x),'blue');g.pt(x,h(x),'purple')},
+ reads:({x})=>[['sin 3x',Math.sin(3*x),'blue'],['המכנה',x*x+2*x,'purple'],['היחס',Math.sin(3*x)/(x*x+2*x),'orange']],
+ say:({x})=>x<=.1?{ok:true,t:'מקרוב שני הגרפים נראים כמו ישרים. לכן היחס בין הגבהים הוא היחס בין השיפועים, $\\frac32$. זה כל לופיטל.'}:{t:'שניהם הולכים ל־0. הקטן את $x$. לאן הולך היחס ביניהם?'}},
+f_sand:{alt:'סדרה כלואה בין שתי סדרות',sliders:[{k:'n',l:'n',min:1,max:20,step:1,v:1}],view:[0,21,3.4,8.4],
+ draw({n},g){for(let k=1;k<=20;k++){g.pt(k,4,'blue',{r:3});g.pt(k,4*2**(1/k),'blue',{r:3})}for(let k=1;k<=20;k++)g.pt(k,(3**k+4**k)**(1/k),'orange',{r:k===n?7:3.5});g.line(n,4,n,4*2**(1/n),'green',{w:2})},
+ reads:({n})=>[['מלמטה',4,'blue'],['הסדרה שלנו',(3**n+4**n)**(1/n),'orange'],['מלמעלה',4*2**(1/n),'blue']],
+ say:({n})=>n>=15?{ok:true,t:'הרווח בין שתי הסדרות הכחולות כמעט נסגר. לכתומה אין לאן ללכת חוץ מ־4.'}:{t:'הכתומה תמיד בין שתי הכחולות. הגדל את $n$ וראה מה קורה לרווח.'}},
+f_joinc:{alt:'שני חלקים של פונקציה, והשני תלוי בפרמטר',sliders:[{k:'A',l:'A',min:-1,max:4,step:.5,v:3}],view:[-1.5,3,-1.5,5],
+ draw({A},g){g.fn(x=>x*x+1,'blue',{to:1});g.fn(x=>A*x,'orange',{from:1});g.pt(1,2,'blue');g.pt(1,A,A===2?'green':'orange',{hole:A!==2})},
+ reads:({A})=>[['משמאל ל־1',2,'blue'],['מימין ל־1',A,'orange']],
+ say:({A})=>A===2?{ok:true,t:'שני הצדדים נפגשים באותו גובה. רציפה.'}:{ok:false,t:'יש קפיצה. צריך ששני המספרים יהיו שווים, וזו המשוואה שכותבים במבחן.'}},
+f_susp:{alt:'פונקציה עם שתי נקודות חשודות, 5 ו־6',sliders:[{k:'x',l:'x',min:3,max:8,step:.1,v:4}],view:[2.5,8.5,-4.2,5.2],
+ draw({x},g){const f=t=>2/(3-3**(1/(t-5)));g.line(6,-9,6,9,'red',{dash:1,w:1.5});g.fn(f,'blue',{to:4.999});g.fn(f,'blue',{from:5.06,to:5.985});g.fn(f,'blue',{from:6.015});g.pt(5,2/3,'orange',{hole:1});g.pt(5,0,'orange',{hole:1});const q=Math.round(x*10)/10;if(q!==5&&q!==6)g.pt(x,Math.max(-4,Math.min(5,f(x))),'green')},
+ say:({x})=>{const q=Math.round(x*10)/10;return q===5?{ok:false,t:'$x=5$: המכנה בחזקה מתאפס. משמאל $\\frac23$, מימין 0. קפיצה.'}:q===6?{ok:false,t:'$x=6$: המכנה הגדול מתאפס. הגרף בורח לאינסוף.'}:{t:'כאן הפונקציה רגילה, ולכן רציפה. הזז את $x$ וחפש את שתי הנקודות הבעייתיות.'}}},
+f_inv:{alt:'פונקציה וההפוכה שלה, תמונת מראה סביב הישר y=x',sliders:[{k:'a',l:'a',min:-1,max:1.2,step:.1,v:.5}],view:[-2.6,3.6,-2.2,3.6],
+ draw({a},g){g.line(-9,-9,9,9,'mute',{dash:1,w:1.5});g.fn(E,'blue');g.fn(L,'purple',{from:.02});const b=E(a);g.slope(a,b,b,'orange');g.slope(b,a,1/b,'orange');g.line(a,b,b,a,'mute',{dash:1,w:1.5});g.pt(a,b,'blue');g.pt(b,a,'purple')},
+ reads:({a})=>[['השיפוע על הכחול',E(a),'blue'],['השיפוע על הסגול',1/E(a),'purple']],
+ say:()=>({t:'הסגולה היא ההפוכה: תמונת מראה סביב האלכסון. שני השיפועים תמיד 1 חלקי השני. לכן $(f^{-1})\'(b)=\\frac1{f\'(a)}$.'})},
+f_tanpar:{alt:'ישר קבוע והיפרבולה שתלויה בפרמטר',sliders:[{k:'c',l:'c',min:-2,max:1,step:.125,v:-2}],view:[-3.4,1.6,-3,5],
+ draw({c},g){g.line(-9,-15,9,21,'orange');g.fn(x=>c/x,'blue',{to:-.01});g.fn(x=>c/x,'blue',{from:.01});const D=9+8*c;if(D>=0)for(const s of Z(D)?[0]:[1,-1]){const x=(-3+s*S(D))/4;if(!Z(x))g.pt(x,2*x+3,Z(D)?'green':'red')}},
+ say:({c})=>{const D=9+8*c;return Z(D)?{ok:true,t:'נוגע בנקודה אחת: אותו גובה וגם אותו שיפוע. $c=-\\frac98$.'}:D>0?{ok:false,t:'הישר חותך את הגרף. זה לא משיק.'}:{ok:false,t:'הישר לא נוגע בגרף בכלל.'}}},
+f_cup:{alt:'גרף שמשנה את הכיוון שבו הוא מתכופף',sliders:[{k:'x',l:'x',min:-2,max:2,step:.1,v:-1}],view:[-2.6,2.6,-3.6,3.6],
+ draw({x},g){const f=t=>t**3-3*t;g.fn(f,'orange',{to:0});g.fn(f,'blue',{from:0});g.slope(x,f(x),3*x*x-3,'purple',{len:1.1});g.pt(x,f(x),'green');g.pt(0,0,'purple',{r:4})},
+ reads:({x})=>[['הנגזרת השנייה',6*x,x>0?'blue':x<0?'orange':'purple']],
+ say:({x})=>Z(x)?{ok:true,t:'כאן הסימן מתחלף: נקודת פיתול.'}:x<0?{t:'קעורה, כמו גשר. המשיק מעל הגרף.'}:{t:'קמורה, כמו קערה. המשיק מתחת לגרף.'}},
+f_absx:{alt:'פונקציה עם ערך מוחלט, ושפיץ בנקודת התפר',sliders:[{k:'x',l:'x',min:0,max:3,step:.1,v:.4}],view:[-.4,3.4,-1,9],
+ draw({x},g){const a=t=>t*E(2-t),b=t=>t*E(t-2);g.fn(a,'blue',{to:2});g.fn(b,'orange',{from:2});g.fn(a,'blue',{from:2,dash:1,w:1.5});g.fn(b,'orange',{to:2,dash:1,w:1.5});const q=x<=2,y=q?a(x):b(x);if(!Z(x-2))g.slope(x,y,q?(1-x)*E(2-x):(1+x)*E(x-2),'purple',{len:.6});g.pt(x,y,'green')},
+ say:({x})=>Z(x-2)?{ok:false,t:'נקודת התפר: יורדים ואז עולים. שפיץ, ומינימום מקומי, למרות שאין שם נגזרת.'}:Z(x-1)?{ok:true,t:'כאן הנגזרת 0. מקסימום מקומי.'}:x<2?{t:'משמאל ל־2 עובדים רק עם השורה הכחולה.'}:{t:'מימין ל־2 עובדים רק עם השורה הכתומה.'}},
+f_domx:{alt:'פונקציה עם אזור שבו היא לא מוגדרת',sliders:[{k:'x',l:'x',min:-4,max:3,step:.25,v:-2}],view:[-4.5,3.5,-7,7],
+ draw({x},g){const f=t=>t+2*L(1+1/t);g.band(-1,0,'red','x');g.fn(f,'blue',{to:-1.002});g.fn(f,'blue',{from:.002});const w=1+1/x;if(w>0&&isFinite(w))g.pt(x,f(x),'green');else g.pt(x,0,'red',{hole:1})},
+ reads:({x})=>[['בתוך ה־ln',Z(x)?'אין':1+1/x,!Z(x)&&1+1/x>0?'green':'red']],
+ say:({x})=>!Z(x)&&1+1/x>0?{ok:true,t:'חיובי, ולכן מותר.'}:{ok:false,t:Z(x)?'חלוקה באפס. אסור.':'לא חיובי, ולכן אין לוגריתם. באזור האדום אין פונקציה.'}},
+f_vert:{alt:'מונה עם פרמטר ומכנה שמתאפס ב־1',sliders:[{k:'c',l:'c במונה',min:-1,max:3,step:1,v:3}],view:[-3,5,-7,9],
+ draw({c},g){const f=x=>(x*x-c)/(x-1);if(c===1){g.fn(x=>x+1,'blue');g.pt(1,2,'orange',{hole:1})}else{g.line(1,-20,1,20,'red',{dash:1});g.fn(f,'blue',{to:.98});g.fn(f,'blue',{from:1.02})}},
+ reads:({c})=>[['המונה ב־1',1-c,c===1?'green':'red'],['המכנה ב־1',0,'mute']],
+ say:({c})=>c===1?{ok:true,t:'גם המונה מתאפס. $x-1$ מצטמצם ונשאר רק <b>חור</b>. אין אסימפטוטה.'}:{ok:false,t:'רק המכנה מתאפס. הגרף בורח לאינסוף, ולכן $x=1$ אסימפטוטה.'}},
+f_both:{alt:'שורש של פולינום ושני ישרים',sliders:[{k:'z',l:'זום החוצה',min:1,max:8,step:1,v:1}],view:({z})=>[-4*z,3*z,-1.2*z,8*z],
+ draw({z},g){g.line(-1,0,99,200,'orange',{dash:1});g.line(-1,0,-99,196,'purple',{dash:1});g.fn(x=>S(4*x*x+8*x+7),'blue')},
+ say:({z})=>z>=5?{ok:true,t:'מרחוק הגרף נראה כמו שני ישרים שונים: $y=2x+2$ מימין, ו־$y=-2x-2$ משמאל.'}:{t:'הזז את הזום. הגרף מתקרב לישר <b>אחר</b> בכל צד, ולכן בודקים את שניהם.'}},
+f_open:{alt:'1 חלקי x ליד אפס',sliders:[{k:'a',l:'כמה קרוב ל־0',min:.05,max:.9,step:.05,v:.6}],view:[0,1.25,0,21],
+ draw({a},g){g.fn(x=>1/x,'blue',{from:.02,to:1});g.pt(1,1,'green');g.pt(a,1/a,'orange')},
+ reads:({a})=>[['הערך הכי קטן, ב־1',1,'green'],['הערך כאן',1/a,'orange']],
+ say:({a})=>a<=.1?{ok:false,t:'תמיד אפשר להתקרב עוד ולקבל ערך גדול יותר. אין מקסימום.'}:{t:'0 לא שייך לקטע. התקרב אליו וראה מה קורה לערך.'}},
+f_ineq:{alt:'שני גרפים שיוצאים מאותה נקודה',sliders:[{k:'x',l:'x',min:1,max:3.2,step:.1,v:2}],view:[.6,3.6,-1.3,1.6],
+ draw({x},g){const A=L,B=t=>2*t-t*t/2-1.5;g.fn(A,'blue',{from:1});g.fn(B,'orange',{from:1});g.line(x,A(x),x,B(x),'purple',{w:4});g.pt(1,0,'green')},
+ reads:({x})=>[['ln x',L(x),'blue'],['הצד השני',2*x-x*x/2-1.5,'orange'],['ההפרש g',L(x)-2*x+x*x/2+1.5,'purple']],
+ say:({x})=>Z(x-1)?{t:'ב־1 שניהם שווים. ההפרש מתחיל מ־0.'}:{ok:true,t:'הקו הסגול הוא ההפרש $g$. הוא רק גדל ימינה, ולכן הכחול תמיד למעלה.'}},
+f_tail:{alt:'שטח מתחת לגרף עד b',sliders:[{k:'b',l:'b',min:.2,max:3,step:.1,v:.8}],view:[0,3.3,0,.5],
+ draw({b},g){const f=x=>x*E(-x*x);g.area(f,0,b,'blue');g.fn(f);g.line(b,0,b,f(b),'purple',{w:3})},
+ reads:({b})=>[['השטח עד b',Math.round((.5-.5*E(-b*b))*1e4)/1e4,'purple']],
+ say:({b})=>b>=2.4?{ok:true,t:'השטח כמעט לא משתנה יותר. הוא הולך ל־$\\frac12$: מתכנס.'}:{t:'הזז את $b$ ימינה, לכיוון אינסוף. האם השטח ממשיך לגדול בלי סוף?'}},
+f_strip:{alt:'שטח בין ישר לפרבולה, ופס אחד מתוכו',sliders:[{k:'x',l:'x',min:0,max:1,step:.05,v:.5}],view:[-.25,1.35,-.25,1.25],
+ draw({x},g){for(let i=1;i<60;i++)g.line(i/60,sq(i/60),i/60,i/60,'green-l',{w:3});g.fn(t=>t,'blue');g.fn(sq,'orange');g.line(x,x*x,x,x,'purple',{w:6});g.pt(0,0);g.pt(1,1)},
+ reads:({x})=>[['למעלה',x,'blue'],['למטה',x*x,'orange'],['אורך הפס',x-x*x,'purple']],
+ say:({x})=>x>0&&x<1?{ok:true,t:'אורך הפס הוא העליון פחות התחתון. האינטגרל מחבר את כל הפסים.'}:{t:'כאן הגרפים נפגשים, והפס באורך 0. אלה הגבולות של האינטגרל.'}},
+f_tanln:{alt:'לוגריתם, המשיק שלו שעובר בראשית, וציר x',sliders:[{k:'y',l:'y',min:0,max:1,step:.05,v:.4}],view:[-.4,3.4,-.7,1.5],
+ draw({y},g){const e=Math.E;for(let i=0;i<50;i++){const t=(i+.5)/50;g.line(e*t,t,E(t),t,'green-l',{w:3})}g.line(-9,-9/e,9,9/e,'orange');g.fn(L,'blue',{from:.02});g.line(e*y,y,E(y),y,'purple',{w:6});g.pt(e,1,'green')},
+ reads:({y})=>[['ימני: הלוגריתם',E(y),'blue'],['שמאלי: המשיק',Math.E*y,'orange'],['אורך הפס',E(y)-Math.E*y,'purple']],
+ say:({y})=>Z(y-1)?{t:'בגובה 1 הם נוגעים זה בזה. זה הגבול העליון.'}:{ok:true,t:'פס <b>שוכב</b>: ימני פחות שמאלי. מ־0 עד 1 זה אינטגרל אחד. לפי $x$ היו צריכים שניים.'}},
+f_dom0:{alt:'שורש של x פחות 2',sliders:[{k:'x',l:'x',min:-1,max:6,step:1,v:0}],view:[-1.6,6.6,-1,2.8],
+ draw({x},g){g.band(-9,2,'red','x');g.fn(t=>S(t-2),'blue',{from:2});g.pt(2,0,'blue',{r:4});x>=2?g.pt(x,S(x-2),'green'):g.pt(x,0,'red',{hole:1})},
+ reads:({x})=>[['מתחת לשורש',x-2,x>=2?'green':'red']],
+ say:({x})=>x>=2?{ok:true,t:'0 או חיובי, ולכן מותר. יש נקודה על הגרף.'}:{ok:false,t:'שורש של מספר שלילי. אסור, ולכן אין שם גרף.'}}});
+for(const[k,i,f]of[['base','dom','f_dom0'],['lim','lop','f_lop'],['seq','sand','f_sand'],['cont','where','f_susp'],['cont','param','f_joinc'],['deriv','rules','f_inv'],['tan','cond','f_tanpar'],['inv','second','f_cup'],['inv','abs','f_absx'],['inv','dom','f_domx'],['asy','vert','f_vert'],['asy','both','f_both'],['ext','open','f_open'],['eq','ineq','f_ineq'],['defint','imp','f_tail'],['area','up','f_strip'],['area','tanarea','f_tanln']]){const x=CH.find(c=>c.k===k).ideas.find(y=>y.id===i);if(!x||x.fig)throw new Error('fig: '+k+' '+i);x.fig=f}}
+}
 </script>
 <script>
 // Homework: the exercise sheets of the course, in the order that is easiest to learn. Used by the engine (and by courses/madmah).
