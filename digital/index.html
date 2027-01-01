@@ -184,13 +184,13 @@ button,.go,input,textarea,select{border-radius:6px}.map a{background:var(--card)
 <nav id="nav" aria-label="ניווט ראשי"><a href="#home">פרקים</a><a href="#hw">ש״ב</a><a href="#tests">מבחנים</a><a href="#when">מתי מה</a><a href="#sheet">נוסחאות</a><a href="#track">מעקב</a><button id="th" type="button"></button></nav>
 <style>#bld,#bldc{background:var(--yellow-t);color:var(--ink);padding:10px var(--pad);margin:0;border-bottom:1px solid var(--yellow-l,var(--line));font-size:16px;line-height:1.5}#bld[hidden],#bldc[hidden]{display:none}#bld summary{cursor:pointer;list-style:none;display:flex;gap:10px;align-items:center;min-height:28px}#bld summary::-webkit-details-marker{display:none}#bld svg,#bldc svg{width:22px;height:22px;flex:none;fill:none;stroke:var(--yellow);stroke-width:2;stroke-linejoin:round;stroke-linecap:round}#bld u{white-space:nowrap}#bld ul{margin:10px 0;padding-inline-start:20px;max-width:68ch}#bld li{margin-bottom:4px}#bld p{margin:0 0 4px}#bldc{display:flex;gap:10px;align-items:center}</style>
 <details id="bld"><summary><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 3h4l5 15H5zM3 21h18M8.3 9h7.4M6.6 14h10.8"/></svg><span><b>הדף עוד בבנייה.</b> אפשר כבר ללמוד ממנו. <u>מה חסר לנו?</u></span></summary><ul><li><b>סיכומים של החצי השני.</b> עד הבוחן יש סיכום טוב, ולחצי השני יש ספר ותרגולי כיתה. חסר סיכום של ההרצאות על דלגלגים, תכנון, מונים ואוגרים.</li><li><b>פתרונות מלאים לתשפ״ה ולתשפ״ו.</b> יש לנו רק שאלונים, ואת התשובות חישבנו לבד.</li><li><b>תרגילי בית שכבר נבדקו.</b> פתרנו לבד את כל 11 הדפים, ורוצים למה להשוות.</li><li><b>מה המרצה אמר על המבחן השנה.</b> פתוחות או סגורות, ומה לא ייכנס.</li></ul><p>יש לכם משהו מזה? <a href="https://drive.google.com/drive/folders/1O_u8S0NVGn6r_0FUyh9tzn5LWslk9Fl_" target="_blank" rel="noopener">להעלות קובץ</a> או <a href="/#c-ds">לכתוב לנו</a>.</p></details><p id="bldc" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 3h4l5 15H5zM3 21h18M8.3 9h7.4M6.6 14h10.8"/></svg><span></span></p>
-<main id="app"></main><script>{const T={"ff":"יש ספר ותרגולי כיתה. חסר סיכום של ההרצאות על דלגלגים.","design":"יש ספר ותרגולי כיתה. חסר סיכום של ההרצאות על תכנון.","count":"יש ספר ותרגולי כיתה. חסר סיכום של ההרצאות על מונים ואוגרים."},b=document.getElementById('bld'),c=document.getElementById('bldc'),f=()=>{const h=location.hash.slice(1),k=h.split('-')[0].replace(/^ch(?=\d$)/,'').replace(/^pointers2$/,'p');b.hidden=!/^(home|start)?$/.test(h);c.hidden=!T[k];c.lastChild.innerHTML='<b>הפרק הזה עוד בבנייה.</b> '+(T[k]||'')};addEventListener('hashchange',f);f()}</script>
+<main id="app"></main><script>{const T={"ff":"יש ספר, תרגולי כיתה ודף עזר של עמוד אחד. חסר סיכום של ההרצאות על דלגלגים.","design":"יש ספר ותרגולי כיתה. חסר סיכום של ההרצאות על תכנון.","count":"יש ספר ותרגולי כיתה. חסר סיכום של ההרצאות על מונים ואוגרים."},b=document.getElementById('bld'),c=document.getElementById('bldc'),f=()=>{const h=location.hash.slice(1),k=h.split('-')[0].replace(/^ch(?=\d$)/,'').replace(/^pointers2$/,'p');b.hidden=!/^(home|start)?$/.test(h);c.hidden=!T[k];c.lastChild.innerHTML='<b>הפרק הזה עוד בבנייה.</b> '+(T[k]||'')};addEventListener('hashchange',f);f()}</script>
 <script src="/v/katex/katex.min.js"></script>
 <script>
 const R=String.raw,COURSE={},CH=[],Q=[],FIG={},EXAMS={},SRC={},MOCK=[],SHEET=[],HW=[],HWL={};
 { // course.js
 Object.assign(COURSE,{
- id:'digital-lev-5787', title:'מערכות ספרתיות למבחן', short:'מערכות ספרתיות', exam:'2027-02-01', updated:'27.12.2026',
+ id:'digital-lev-5787', title:'מערכות ספרתיות למבחן', short:'מערכות ספרתיות', exam:'2027-02-01', updated:'1.1.2027',
  search:'Hebrew exam-prep page for the Digital Systems (digital logic) course at Machon Lev. From zero: number bases, two\'s complement, codes and Hamming, Boolean algebra, Karnaugh maps, Quine-McCluskey, multiplexers and decoders, adders, flip-flops, state machines, counters. Interactive Karnaugh map, state machine and flip-flop tools, and real past exam questions with checked answers.',
  freqN:20,
  freq:{base:19,sign:15,codes:12,dist:19,bool:13,full:15,canon:9,kmap:19,qm:11,comb:20,mux:18,adder:14,ff:6,fsm:18,design:14,analysis:16,count:8},
@@ -340,7 +340,7 @@ FIG.demux=app('מפלג',()=>({s:[1,0],d:1}),s=>{const k=s.s[0]*2+s.s[1],Y=j=>26
 }
 { // 08-files.js
 // where to read more. W = the course book of Shmuel Weinman, P = Dr. Tirza Hirst's slides, M = Miri, S and T = student summaries
-COURSE.by={L:'ליאל קבלן',E:'איתן, מההרצאות של נתי',W:'שמואל וינמן',P:'ד״ר תרצה הרסט',M:'מירי',S:'סיכום תש״פ',T:'סיכום "סוג 2"',C:'מצגות תרגולי הכיתה'};
+COURSE.by={L:'ליאל קבלן',E:'איתן, מההרצאות של נתי',W:'שמואל וינמן',P:'ד״ר תרצה הרסט',M:'מירי',S:'סיכום תש״פ',T:'סיכום "סוג 2"',C:'מצגות תרגולי הכיתה',D:'דף עזר של אלקטרוניקה, תשפ״ד'};
 COURSE.files={L1:['בסיסי ספירה ומספרים מכוונים','1I1ZubJ_nO3dPpWeCKn1Lg71ds4LNEMsH'],L2:['קודים, גילוי ותיקון שגיאות','1C-qHO2e--yvzw1muUhbUw67CaXdaQ7PI'],L3:['אלגברה בוליאנית, שערים וצורות ייצוג','1XB3ebiSBhiQhxPt0UlWwyE6TLW4bL4P5'],L4:['פישוט ומינימיזציה','11aHIq2POtLN1TfcCwGklJpJx41i5bCor'],E1:['מערכות צירופיות','1Q6d1ubZF1l8Sc93zGz9jsgRgT67t83IZ'],E2:['מערכות סדרתיות','1WkkMBieppysXg9KMCorixe-Sx076iCKC'],
 W01:['ספר הקורס, פרק 1: בסיסים ומשלים','19A8FzokKRs4va82fusw6LGLDkTulbJOl'],
 W02:['ספר הקורס, פרק 2: פעולות חשבון','1q_VkrzXrReVtcy6jlXfs5yKrzBZiIYfj'],
@@ -380,7 +380,8 @@ C07:['תרגול כיתה 7: שיטת הטבלה','10u1EPKZxjeWQWRjO3qcxr2pKF93z
 C08:['תרגול כיתה 8: מפענח, מרבב ומחברים','1f4ujsNgxy5qspCyA08Q5n7qrHURp-7Er'],
 C09:['תרגול כיתה 9: תכנון מערכת סדרתית','1ndjjyXZYuUKgv2mjJ55SE-oSZlFnmYjn'],
 C10:['תרגול כיתה 10: ניתוח מערכת סדרתית','1xnSeZc-mbu0fI6aLZyCxJElzkxHzPoze'],
-C11:['תרגול כיתה 11: מונים ואוגרים','1qHUKZm63JwfoMqzOQIhKDUeAt44XTmGh']};
+C11:['תרגול כיתה 11: מונים ואוגרים','1qHUKZm63JwfoMqzOQIhKDUeAt44XTmGh'],
+D01:['ארבעת הדלגלגים בעמוד אחד','1OnrZfNo5rLfShEXhZ832z2QPXXpEEGBa']};
 COURSE.readTitle='רוצה לקרוא עוד? אלה הכי טובים לפרק הזה';
 COURSE.read={
 base:[['M01','הכי ברור, מאפס, עמודים 2 עד 8'],['W01','מסודר ומודפס, עם טבלה של כל הבסיסים, עמודים 1 עד 8'],['L1','לחזרה: כל ההמרות וגם בסיס נעלם, בעמוד אחד'],['C01','תרגילים עם פתרון, ושאלות ממבחנים']],
@@ -395,7 +396,7 @@ qm:[['W07','ההסבר הכי מלא שיש, שתי דוגמאות, עמודים
 comb:[['W09','שלבי התכנון ומעגל ב־NAND בלבד, עמודים 78 עד 83'],['P06','דוגמאות']],
 mux:[['W09','אותה פונקציה בשתי הדרכים, עמודים 96 ו־97'],['P06','הדרך הישירה והדרך החסכונית'],['E1','מפענח, מרבב ומקודד בציורים, עמודים 16 עד 18'],['C08','15 שאלות ממבחנים, משקופית 18']],
 adder:[['W09','מחצי מחבר ועד נשא צפוי מראש, עמודים 84 עד 93'],['P07','משווים ומחברים'],['S01','עמודים 30 עד 33'],['C08','חצי מחבר ומחבר מלא, שקופיות 13 עד 17 ו־29 עד 32']],
-ff:[['P08','טבלה לכל דלגלג, ואיך בונים אחד מאחר'],['W10','ארבעת הדלגלגים, עמודים 108 עד 110'],['S01','עמודים 37 ו־38']],
+ff:[['D01','לחזרה: T, JK, SR ו־D, לכל אחד ציור וטבלה, בעמוד אחד'],['P08','טבלה לכל דלגלג, ואיך בונים אחד מאחר'],['W10','ארבעת הדלגלגים, עמודים 108 עד 110'],['S01','עמודים 37 ו־38']],
 fsm:[['P09','זיהוי רצפים'],['W10','מילי ומור, וצמצום מצבים מלא, עמודים 117 עד 123'],['E2','אותו רצף במילי ובמור, עם חפיפה ובלי, בעמוד אחד'],['C09','חמש מערכות, עם דיאגרמה מוכנה לכל אחת']],
 design:[['W11','תשעה שלבים, עם T, JK ו־D, עמודים 124 עד 146'],['P09','שש דוגמאות שלמות'],['T01','תכנון מונה מלא, עמודים 45 ו־46'],['C09','תכנון שלם עם D ועם JK']],
 analysis:[['W12','שישה שלבים ושתי דוגמאות, עמודים 147 עד 151'],['P10','שלושה מעגלים שלמים'],['T01','עמודים 47 ו־48'],['C10','שישה מעגלים, חלקם פתורים']],
@@ -2077,6 +2078,149 @@ HWL.t8='eyIyIjoiPGRpdiBjbGFzcz1cInR3XCI+PHRhYmxlIGNsYXNzPVwidHQgXCI+PHRoZWFkPjx0
 HWL.t9='eyIyIjoiPHA+JFFeeyp9PXhcXG9wbHVzIFEkOiDXlNeZ16bXmdeQ15Qg157XqteU16TXm9eqINeR15vXnCDXk9eV16TXpyDXqdeR15UgJHg9MSQuPC9wPjxwPtec15vXnyAkeiQg15DXldee16jXqiDXkNedINee16HXpNeoINeU15DXl9eT15XXqiDXqdeg15vXoNeh15Ug16LXkyDXoteb16nXmdeVINeU15XXkCA8Yj7XkNeZINeW15XXkteZPC9iPiAo15vXqdee16rXl9eZ15zXmdedINee1r4wKS4g15bXlCDXktedINee15Qg16nXoNen16jXkCDXnteV16DXlCDXnteV15PXldec15UgMi48L3A+PHA+15TXodeT16jXlCAkMSxcXGFsbG93YnJlYWsgMCxcXGFsbG93YnJlYWsgMSxcXGFsbG93YnJlYWsgMSQg16DXldeq16DXqiDXkNeX16jXmSDXm9ecINeT15XXpNenICQxLFxcYWxsb3dicmVhayAxLFxcYWxsb3dicmVhayAwLFxcYWxsb3dicmVhayAxJC48L3A+IiwiMdeQIjoiPGRpdiBjbGFzcz1cInR3XCI+PHRhYmxlIGNsYXNzPVwidHQgXCI+PHRoZWFkPjx0cj48dGg+eDwvdGg+PHRoPnk8L3RoPjx0aD4kSj14JDwvdGg+PHRoPiRLPXknJDwvdGg+PHRoPiRRX3tuKzF9JDwvdGg+PC90cj48L3RoZWFkPjx0Ym9keT48dHI+PHRkPjA8L3RkPjx0ZD4wPC90ZD48dGQ+MDwvdGQ+PHRkPjE8L3RkPjx0ZD4wPC90ZD48L3RyPjx0cj48dGQ+MDwvdGQ+PHRkPjE8L3RkPjx0ZD4wPC90ZD48dGQ+MDwvdGQ+PHRkPiRRX24kPC90ZD48L3RyPjx0cj48dGQ+MTwvdGQ+PHRkPjA8L3RkPjx0ZD4xPC90ZD48dGQ+MTwvdGQ+PHRkPiRcXG92ZXJsaW5le1Ffbn0kPC90ZD48L3RyPjx0cj48dGQ+MTwvdGQ+PHRkPjE8L3RkPjx0ZD4xPC90ZD48dGQ+MDwvdGQ+PHRkPjE8L3RkPjwvdHI+PC90Ym9keT48L3RhYmxlPjwvZGl2PjxwPteR157Xmdec15nXnTogMDAg157Xm9eR15QsIDAxINep15XXnteoLCAxMCDXlNeV16TXmiwgMTEg157Xk9ec15nXpy4g15TXotee15XXk9eUINep15wgJFxcb3ZlcmxpbmV7UV97bisxfX0kINeU15nXkCDXlNeU16TXmiDXqdecICRRX3tuKzF9JCDXkdeb15wg16nXldeo15QuPC9wPiIsIjHXkSI6IjxkaXYgY2xhc3M9XCJ0d1wiPjx0YWJsZSBjbGFzcz1cInR0IFwiPjx0aGVhZD48dHI+PHRoPiRRX24kPC90aD48dGg+JFFfe24rMX0kPC90aD48dGg+eDwvdGg+PHRoPnk8L3RoPjwvdHI+PC90aGVhZD48dGJvZHk+PHRyPjx0ZD4wPC90ZD48dGQ+MDwvdGQ+PHRkPjA8L3RkPjx0ZD5kPC90ZD48L3RyPjx0cj48dGQ+MDwvdGQ+PHRkPjE8L3RkPjx0ZD4xPC90ZD48dGQ+ZDwvdGQ+PC90cj48dHI+PHRkPjE8L3RkPjx0ZD4wPC90ZD48dGQ+ZDwvdGQ+PHRkPjA8L3RkPjwvdHI+PHRyPjx0ZD4xPC90ZD48dGQ+MTwvdGQ+PHRkPmQ8L3RkPjx0ZD4xPC90ZD48L3RyPjwvdGJvZHk+PC90YWJsZT48L2Rpdj48cD7XlNei157XldeT15Qg16nXnCAkeCQg15TXmdeQICRKJC4g15TXotee15XXk9eUINep15wgJHkkINeU15nXkCAkSyQg15TXpNeV15osINeb15kgJEs9eSckLjwvcD48cD48Yj7XkNeZ16TXlCDXoNeV16TXnNeZ1506PC9iPiDXntei16rXmden15nXnSDXkNeqICRLJCDXkdec15kg15zXlNek15XXmi48L3A+In0=';
 HWL.t10='eyIxIjoiPHA+15DXqNeR16LXlCDXntem15HXmdedOiBcItei15vXqdeZ15Ug157XkteZ16Ig15DXmdeg15PXp9ehINeQ15kg15bXldeS15lcIiAoQSkg15DXlSBcIteW15XXkteZXCIgKEIpLCDXldeR15vXnCDXkNeX15Mg15TXodeZ15HXmdeqINeU15DXmSDXlteV15LXmdeqINeU15DXl9eo15XXoNeUOiAwINeQ15UgMS4g157XqteX15nXnNeZ150g15HWvkEwLjwvcD48c3ZnIGNsYXNzPVwiZGcgc2RcIiB2aWV3Qm94PVwiMCAwIDM0MCAyMjVcIiBzdHlsZT1cIm1heC13aWR0aDo0MjVweFwiIHJvbGU9XCJpbWdcIiBhcmlhLWxhYmVsPVwi15PXmdeQ15LXqNee16og157XpteR15nXnVwiPjxkZWZzPjxtYXJrZXIgaWQ9XCJhMVwiIHZpZXdCb3g9XCIwIDAgMTAgMTBcIiByZWZYPVwiOFwiIHJlZlk9XCI1XCIgbWFya2VyVW5pdHM9XCJ1c2VyU3BhY2VPblVzZVwiIG1hcmtlcldpZHRoPVwiMTFcIiBtYXJrZXJIZWlnaHQ9XCIxMVwiIG9yaWVudD1cImF1dG9cIj48cGF0aCBkPVwiTTAgMEwxMCA1TDAgMTB6XCIgY2xhc3M9XCJhaCBcIi8+PC9tYXJrZXI+PG1hcmtlciBpZD1cImExYlwiIHZpZXdCb3g9XCIwIDAgMTAgMTBcIiByZWZYPVwiOFwiIHJlZlk9XCI1XCIgbWFya2VyVW5pdHM9XCJ1c2VyU3BhY2VPblVzZVwiIG1hcmtlcldpZHRoPVwiMTFcIiBtYXJrZXJIZWlnaHQ9XCIxMVwiIG9yaWVudD1cImF1dG9cIj48cGF0aCBkPVwiTTAgMEwxMCA1TDAgMTB6XCIgY2xhc3M9XCJhaCBvblwiLz48L21hcmtlcj48L2RlZnM+PHBhdGggZD1cIk05MC4zIDUwLjVRMTY1LjAgNzEuMCAyMzYuOSA1MS4zXCIgY2xhc3M9XCJlZCBcIiBtYXJrZXItZW5kPVwidXJsKCNhMSlcIi8+PHRleHQgeD1cIjE2NS4wXCIgeT1cIjczLjBcIiB0ZXh0LWFuY2hvcj1cIm1pZGRsZVwiIGNsYXNzPVwiZWwgXCI+MC8wPC90ZXh0PjxwYXRoIGQ9XCJNODQuMyA2MC40UTE1MS4xIDEzMi4xIDIzOC4wIDE3MC4zXCIgY2xhc3M9XCJlZCBcIiBtYXJrZXItZW5kPVwidXJsKCNhMSlcIi8+PHRleHQgeD1cIjE1MS43XCIgeT1cIjEzNS4yXCIgdGV4dC1hbmNob3I9XCJtaWRkbGVcIiBjbGFzcz1cImVsIFwiPjEvMDwvdGV4dD48cGF0aCBkPVwiTTg0LjMgMTY0LjZRMTUxLjEgOTIuOSAyMzguMCA1NC43XCIgY2xhc3M9XCJlZCBcIiBtYXJrZXItZW5kPVwidXJsKCNhMSlcIi8+PHRleHQgeD1cIjE1MS43XCIgeT1cIjk3LjhcIiB0ZXh0LWFuY2hvcj1cIm1pZGRsZVwiIGNsYXNzPVwiZWwgXCI+MC8xPC90ZXh0PjxwYXRoIGQ9XCJNOTAuMyAxODUuNVExNjUuMCAyMDYuMCAyMzYuOSAxODYuM1wiIGNsYXNzPVwiZWQgXCIgbWFya2VyLWVuZD1cInVybCgjYTEpXCIvPjx0ZXh0IHg9XCIxNjUuMFwiIHk9XCIyMDguMFwiIHRleHQtYW5jaG9yPVwibWlkZGxlXCIgY2xhc3M9XCJlbCBcIj4xLzE8L3RleHQ+PHBhdGggZD1cIk0yMzkuNyAzOS41UTE2NS4wIDE5LjAgOTMuMSAzOC43XCIgY2xhc3M9XCJlZCBcIiBtYXJrZXItZW5kPVwidXJsKCNhMSlcIi8+PHRleHQgeD1cIjE2NS4wXCIgeT1cIjI1LjBcIiB0ZXh0LWFuY2hvcj1cIm1pZGRsZVwiIGNsYXNzPVwiZWwgXCI+MC8wLCAxLzE8L3RleHQ+PHBhdGggZD1cIk0yMzkuNyAxNzQuNVExNjUuMCAxNTQuMCA5My4xIDE3My43XCIgY2xhc3M9XCJlZCBcIiBtYXJrZXItZW5kPVwidXJsKCNhMSlcIi8+PHRleHQgeD1cIjE2NS4wXCIgeT1cIjE2MC4wXCIgdGV4dC1hbmNob3I9XCJtaWRkbGVcIiBjbGFzcz1cImVsIFwiPjAvMCwgMS8xPC90ZXh0PjxjaXJjbGUgY3g9XCI3MFwiIGN5PVwiNDVcIiByPVwiMjFcIiBjbGFzcz1cIm5kIFwiLz48dGV4dCB4PVwiNzBcIiB5PVwiNTBcIiB0ZXh0LWFuY2hvcj1cIm1pZGRsZVwiIGNsYXNzPVwibnRcIj5BMDwvdGV4dD48Y2lyY2xlIGN4PVwiMjYwXCIgY3k9XCI0NVwiIHI9XCIyMVwiIGNsYXNzPVwibmQgXCIvPjx0ZXh0IHg9XCIyNjBcIiB5PVwiNTBcIiB0ZXh0LWFuY2hvcj1cIm1pZGRsZVwiIGNsYXNzPVwibnRcIj5CMDwvdGV4dD48Y2lyY2xlIGN4PVwiNzBcIiBjeT1cIjE4MFwiIHI9XCIyMVwiIGNsYXNzPVwibmQgXCIvPjx0ZXh0IHg9XCI3MFwiIHk9XCIxODVcIiB0ZXh0LWFuY2hvcj1cIm1pZGRsZVwiIGNsYXNzPVwibnRcIj5BMTwvdGV4dD48Y2lyY2xlIGN4PVwiMjYwXCIgY3k9XCIxODBcIiByPVwiMjFcIiBjbGFzcz1cIm5kIFwiLz48dGV4dCB4PVwiMjYwXCIgeT1cIjE4NVwiIHRleHQtYW5jaG9yPVwibWlkZGxlXCIgY2xhc3M9XCJudFwiPkIxPC90ZXh0Pjwvc3ZnPjxwPteR1r5BINee15XXpteZ15DXmdedINeQ16og15TXodeZ15HXmdeqINeU16nXnteV16jXlCDXldep15XXnteo15nXnSDXkNeqINeU15fXk9ep15QuINeR1r5CINee15XXpteZ15DXmdedINeQ16og15TXp9ec15gg16LXptee15Ug15XXnNeQINee16nXoNeZ150g15DXqiDXnteUINep16nXnteV16guPC9wPjxwPteR15PXmden15Q6ICQwMDExMDEwJCDXoNeV16rXnyAkMDAwMTExMCQsINeb157XlSDXkdeT15XXktee15QuPC9wPiIsIjIiOiI8cD7XlNee16bXkSDXlNeV15A6INee15Qg15TXmdeZ16rXlCDXlNeh15nXkdeZ16og15TXkNeX16jXldeg15QsINeV15vXnteUINeh15nXkdeZ15XXqiDXnteq15fXnNek15XXqiDXmdepINeR16jXptejICgxLCAyLCAzLCDXkNeVIDQg15XXntei15zXlCkuPC9wPjxkaXYgY2xhc3M9XCJ0d1wiPjx0YWJsZSBjbGFzcz1cInR0IFwiPjx0aGVhZD48dHI+PHRoPtee16bXkTwvdGg+PHRoPtee15Qg16jXkNeZ16DXlTwvdGg+PHRoPten15zXmCAwPC90aD48dGg+16fXnNeYIDE8L3RoPjx0aD56PC90aD48L3RyPjwvdGhlYWQ+PHRib2R5Pjx0cj48dGQ+UzwvdGQ+PHRkPteb15zXldedPC90ZD48dGQ+QTE8L3RkPjx0ZD5CMTwvdGQ+PHRkPjA8L3RkPjwvdHI+PHRyPjx0ZD5BMTwvdGQ+PHRkPjA8L3RkPjx0ZD5BMTwvdGQ+PHRkPkIyPC90ZD48dGQ+MDwvdGQ+PC90cj48dHI+PHRkPkIxPC90ZD48dGQ+MTwvdGQ+PHRkPkEyPC90ZD48dGQ+QjE8L3RkPjx0ZD4wPC90ZD48L3RyPjx0cj48dGQ+QTI8L3RkPjx0ZD4xMDwvdGQ+PHRkPkExPC90ZD48dGQ+QjM8L3RkPjx0ZD4wPC90ZD48L3RyPjx0cj48dGQ+QjI8L3RkPjx0ZD4wMTwvdGQ+PHRkPkEzPC90ZD48dGQ+QjE8L3RkPjx0ZD4wPC90ZD48L3RyPjx0cj48dGQ+QTM8L3RkPjx0ZD4wMTA8L3RkPjx0ZD5BMTwvdGQ+PHRkPkI0PC90ZD48dGQ+MDwvdGQ+PC90cj48dHI+PHRkPkIzPC90ZD48dGQ+MTAxPC90ZD48dGQ+QTQ8L3RkPjx0ZD5CMTwvdGQ+PHRkPjA8L3RkPjwvdHI+PHRyPjx0ZD5BNDwvdGQ+PHRkPjEwMTA8L3RkPjx0ZD5BMTwvdGQ+PHRkPkI0PC90ZD48dGQ+MTwvdGQ+PC90cj48dHI+PHRkPkI0PC90ZD48dGQ+MDEwMTwvdGQ+PHRkPkE0PC90ZD48dGQ+QjE8L3RkPjx0ZD4xPC90ZD48L3RyPjwvdGJvZHk+PC90YWJsZT48L2Rpdj48cD7Xkda+QSDXlNeQ15fXqNeV16DXlCDXlNeZ15AgMCDXldeR1r5CINeU15nXkCAxLiDXkNeV16rXlCDXodeZ15HXmdeqINep15XXkTog15TXqNem16Mg16DXqdeR16gg15XXl9eV15bXqNeZ150g15zWvjEuPC9wPjxwPteU16jXptejINee157XqdeZ15og15LXnSDXkNeX16jXmSA0ICgkMDEwMTAkINee157XqdeZ15og15zXlNeV16bXmdeQIDEpLCDXldec15vXnyBBNCDXlda+QjQg16LXldeR16jXmdedINeW15Qg15zXlteULjwvcD4iLCIzIjoiPGRpdiBjbGFzcz1cInR3XCI+PHRhYmxlIGNsYXNzPVwidHQgXCI+PHRoZWFkPjx0cj48dGg+157XpteRPC90aD48dGg+MDA8L3RoPjx0aD4wMTwvdGg+PHRoPjEwPC90aD48dGg+MTE8L3RoPjx0aD4kWl8xWl8wJDwvdGg+PC90cj48L3RoZWFkPjx0Ym9keT48dHI+PHRkPlMwPC90ZD48dGQ+UzA8L3RkPjx0ZD5TMDwvdGQ+PHRkPlMxPC90ZD48dGQ+UzI8L3RkPjx0ZD4wMDwvdGQ+PC90cj48dHI+PHRkPlMxPC90ZD48dGQ+UzE8L3RkPjx0ZD5TMTwvdGQ+PHRkPlMwPC90ZD48dGQ+UzM8L3RkPjx0ZD4xMDwvdGQ+PC90cj48dHI+PHRkPlMyPC90ZD48dGQ+UzM8L3RkPjx0ZD5TMTwvdGQ+PHRkPlMyPC90ZD48dGQ+UzI8L3RkPjx0ZD4wMTwvdGQ+PC90cj48dHI+PHRkPlMzPC90ZD48dGQ+UzA8L3RkPjx0ZD5TMzwvdGQ+PHRkPlMzPC90ZD48dGQ+UzM8L3RkPjx0ZD4xMTwvdGQ+PC90cj48L3Rib2R5PjwvdGFibGU+PC9kaXY+PHA+15HXk9eZ16fXlDogNCDXntem15HXmdedINeb16TXldecIDQg16fXnNeY15nXnSwgMTYg16rXkNeZ150sINeV15DXoyDXkNeX15Mg15zXkCDXqNeZ16cuPC9wPiIsIjQiOiI8cD7Xntem15HXmdedOiBFICjXlteV15LXmSwg15LXnSDXkdeU16rXl9ec15QpINeV1r5PICjXkNeZINeW15XXkteZKS4g16LXldeR16jXmdedINeR15nXoNeZ15TXnSDXqNenINeb16nWviREPTEkLjwvcD48cD7Xp9eZ15PXldeTOiBFPTAsIE89MS48L3A+PGRpdiBjbGFzcz1cInR3XCI+PHRhYmxlIGNsYXNzPVwidHQgXCI+PHRoZWFkPjx0cj48dGg+JFEkPC90aD48dGg+JEQkPC90aD48dGg+JFFeeyp9JDwvdGg+PHRoPko8L3RoPjx0aD5LPC90aD48L3RyPjwvdGhlYWQ+PHRib2R5Pjx0cj48dGQ+MDwvdGQ+PHRkPjA8L3RkPjx0ZD4wPC90ZD48dGQ+MDwvdGQ+PHRkPmQ8L3RkPjwvdHI+PHRyPjx0ZD4wPC90ZD48dGQ+MTwvdGQ+PHRkPjE8L3RkPjx0ZD4xPC90ZD48dGQ+ZDwvdGQ+PC90cj48dHI+PHRkPjE8L3RkPjx0ZD4wPC90ZD48dGQ+MTwvdGQ+PHRkPmQ8L3RkPjx0ZD4wPC90ZD48L3RyPjx0cj48dGQ+MTwvdGQ+PHRkPjE8L3RkPjx0ZD4wPC90ZD48dGQ+ZDwvdGQ+PHRkPjE8L3RkPjwvdHI+PC90Ym9keT48L3RhYmxlPjwvZGl2PjxwPiRKPUs9RCQgLCAkUD1RJyQ8L3A+PHA+Sksg16LXnSDXqdeq15kg15vXoNeZ16HXldeqINee15fXldeR16jXldeqINeU15XXkCDXk9ec15LXnNeSIFQsINeV15zXm9efINeW15Qg15TXkteZ15XXoNeZOiDXnteq15TXpNeb15nXnSDXkdeb15wgMS48L3A+PHA+KCRQPVEnJCDXlNeZ15Ag15LXqNeh16og157XldeoOiDXlNek15zXmCDXnteq16LXk9eb158g15DXl9eo15kg15TXk9eV16TXpy4g15HXnteZ15zXmSwg16nXm9eV15zXnNeqINeS150g15DXqiDXlNeh15nXkdeZ16og16nXoNeb16DXodeqINei15vXqdeZ15U6ICRQPXsoUVxcb3BsdXMgRCl9JyQuKTwvcD4iLCI1IjoiPHA+15TXntem15HXmdedINeU150g15TXlNeq15fXnNeV16o6IEEg15vXnNeV150sIEIgXCIxXCIsIEMgXCIxMFwiLCBEIFwiMTFcIiwgRSBcIjEwMFwiLCBGIFwiMTAxXCIsIEcgXCIxMTBcIi48L3A+PGRpdiBjbGFzcz1cInR3XCI+PHRhYmxlIGNsYXNzPVwidHQgXCI+PHRoZWFkPjx0cj48dGg+157XpteRPC90aD48dGg+JHg9MCQ8L3RoPjx0aD4keD0xJDwvdGg+PC90cj48L3RoZWFkPjx0Ym9keT48dHI+PHRkPkEgMDAwPC90ZD48dGQ+QS8wPC90ZD48dGQ+Qi8wPC90ZD48L3RyPjx0cj48dGQ+QiAwMDE8L3RkPjx0ZD5DLzA8L3RkPjx0ZD5ELzA8L3RkPjwvdHI+PHRyPjx0ZD5DIDAxMDwvdGQ+PHRkPkUvMDwvdGQ+PHRkPkYvMDwvdGQ+PC90cj48dHI+PHRkPkQgMDExPC90ZD48dGQ+Ry8wPC90ZD48dGQ+RC8wPC90ZD48L3RyPjx0cj48dGQ+RSAxMDA8L3RkPjx0ZD5BLzA8L3RkPjx0ZD5BLzE8L3RkPjwvdHI+PHRyPjx0ZD5GIDEwMTwvdGQ+PHRkPkEvMTwvdGQ+PHRkPkQvMDwvdGQ+PC90cj48dHI+PHRkPkcgMTEwPC90ZD48dGQ+QS8xPC90ZD48dGQ+Ri8wPC90ZD48L3RyPjwvdGJvZHk+PC90YWJsZT48L2Rpdj48cD7XlNep15HXmdeo15XXqjog15HWvkQg16LXnSAxINeU16HXldejINei15PXmdeZ158gXCIxMVwiLiDXkda+RSDXotedIDAg15DXmdefINeh15XXoyDXqdei15XXlteoLiDXkda+RiDXotedIDEgKCQxMDExJCkg15TXodeV16MgXCIxMVwiLiDXkda+RyDXotedIDEgKCQxMTAxJCkg15TXodeV16MgXCIxMDFcIi48L3A+PHA+15TXp9eV15MgMTExINec15Ag16fXmdeZ150sINeQ15Yg15TXldeQINeQ15PXmdepLiDXotedIEQg15TXm9eg15nXodeUINeU15nXkCDXlNee16bXkSDXlNeR15A6PC9wPjxwPiREXzI9UV8yJ1FfMXgnK1FfMVFfMCd4JDwvcD48cD4kRF8xPVFfMidRXzArUV8weCQ8L3A+PHA+JERfMD1RXzIneCtRXzB4K1FfMXgkPC9wPjxwPiRaPVFfMlFfMSdRXzAneCtRXzJRXzB4JytRXzJRXzF4JyQ8L3A+IiwiNiI6IjxwPteW15XXm9eo15nXnSDXqNenINeQ150g15TWvlhPUi3XmdedINep15XXldeZ150uINee16bXkSBFICjXqdeV15XXmdedLCDXlNeU16rXl9ec15QpINeV157XpteRIE4gKNep15XXoNeZ150pLjwvcD48cD7XkNedICRtPW4kINec15Ag157Xqdeq16DXlCDXm9ec15XXnS4g15DXnSAkbVxcbmUgbiQg16LXldeR16jXmdedINec157XpteRINeU16nXoNeZLjwvcD48cD7Xp9eZ15PXldeTIEU9MCwgTj0xLiDXnteq15TXpNeb15nXnSDXm9ep1r4kbVxcb3BsdXMgbj0xJDogJEo9Sz1tXFxvcGx1cyBuJDwvcD48cD7XlNek15zXmCDXm9eV15zXnCDXkNeqINeU16fXnNeYINeU16DXldeb15fXmTogJHo9MSQg15DXnSDXkNeX16jXmSDXlNen15zXmCDXkNeg15fXoNeVINeR1r5FLCDXm9ec15XXnteoICR6PXsoUVxcb3BsdXMgbVxcb3BsdXMgbil9JyQ8L3A+PHA+15HXk9eZ16fXlCDXotedINeU15PXldeS157XlDogJG09MCxuPTEkINeR15TXqteX15zXlDog16LXldeR16jXmdedINec1r5OINeV1r4kej0wJC4g15DXl9eoINeb15ogJG09MCxuPTEkOiDXl9eV15bXqNeZ150g15zWvkUg15XWviR6PTEkLiDXnteq15DXmdedLjwvcD4iLCI3IjoiPHA+15bXldeb16jXmdedINeo16cg157XlCDXlNeZ15Qg15TXp9ec15ggPGI+15TXp9eV15PXnTwvYj4g16nXnCAkbSQuINee16bXkSAkUSQgPSDXlNa+JG0kINeU16fXldeT150sINeV15HXlNeq15fXnNeUIDAuPC9wPjxwPiR6PW57KG0rUSl9JDwvcD48cD7XlNee16bXkSDXlNeR15Ag15TXldeQICRtJC4g16LXnSBUOiDXnteq15TXpNeb15nXnSDXkNedICRtJCDXqdeV16DXlCDXnta+JFEkOiAkVD1tXFxvcGx1cyBRJDwvcD48ZGl2IGNsYXNzPVwidHdcIj48dGFibGUgY2xhc3M9XCJ0dCBcIj48dGhlYWQ+PHRyPjx0aD4kUSQ8L3RoPjx0aD4kbW49MDAkPC90aD48dGg+MDE8L3RoPjx0aD4xMDwvdGg+PHRoPjExPC90aD48L3RyPjwvdGhlYWQ+PHRib2R5Pjx0cj48dGQ+MDwvdGQ+PHRkPjAvMDwvdGQ+PHRkPjAvMDwvdGQ+PHRkPjEvMDwvdGQ+PHRkPjEvMTwvdGQ+PC90cj48dHI+PHRkPjE8L3RkPjx0ZD4wLzA8L3RkPjx0ZD4wLzE8L3RkPjx0ZD4xLzA8L3RkPjx0ZD4xLzE8L3RkPjwvdHI+PC90Ym9keT48L3RhYmxlPjwvZGl2PjxwPijXkdeb15wg16rXkDog15TXntem15Eg15TXkdeQL9eU16TXnNeYLik8L3A+In0=';
 HWL.t11='eyIxIjoiPGRpdiBjbGFzcz1cInR3XCI+PHRhYmxlIGNsYXNzPVwidHQgXCI+PHRoZWFkPjx0cj48dGg+JFFfMlFfMSQ8L3RoPjx0aD4keD0wJDog15TXkdeQL3o8L3RoPjx0aD4keD0xJDog15TXkdeQL3o8L3RoPjwvdHI+PC90aGVhZD48dGJvZHk+PHRyPjx0ZD4wMDwvdGQ+PHRkPjExLzA8L3RkPjx0ZD4xMC8wPC90ZD48L3RyPjx0cj48dGQ+MDE8L3RkPjx0ZD4xMS8wPC90ZD48dGQ+MTAvMTwvdGQ+PC90cj48dHI+PHRkPjEwPC90ZD48dGQ+MDAvMTwvdGQ+PHRkPjExLzA8L3RkPjwvdHI+PHRyPjx0ZD4xMTwvdGQ+PHRkPjEwLzA8L3RkPjx0ZD4wMC8xPC90ZD48L3RyPjwvdGJvZHk+PC90YWJsZT48L2Rpdj48c3ZnIGNsYXNzPVwiZGcgc2RcIiB2aWV3Qm94PVwiMCAwIDMzMCAyNzVcIiBzdHlsZT1cIm1heC13aWR0aDo0MTNweFwiIHJvbGU9XCJpbWdcIiBhcmlhLWxhYmVsPVwi15PXmdeQ15LXqNee16og157XpteR15nXnVwiPjxkZWZzPjxtYXJrZXIgaWQ9XCJhMlwiIHZpZXdCb3g9XCIwIDAgMTAgMTBcIiByZWZYPVwiOFwiIHJlZlk9XCI1XCIgbWFya2VyVW5pdHM9XCJ1c2VyU3BhY2VPblVzZVwiIG1hcmtlcldpZHRoPVwiMTFcIiBtYXJrZXJIZWlnaHQ9XCIxMVwiIG9yaWVudD1cImF1dG9cIj48cGF0aCBkPVwiTTAgMEwxMCA1TDAgMTB6XCIgY2xhc3M9XCJhaCBcIi8+PC9tYXJrZXI+PG1hcmtlciBpZD1cImEyYlwiIHZpZXdCb3g9XCIwIDAgMTAgMTBcIiByZWZYPVwiOFwiIHJlZlk9XCI1XCIgbWFya2VyVW5pdHM9XCJ1c2VyU3BhY2VPblVzZVwiIG1hcmtlcldpZHRoPVwiMTFcIiBtYXJrZXJIZWlnaHQ9XCIxMVwiIG9yaWVudD1cImF1dG9cIj48cGF0aCBkPVwiTTAgMEwxMCA1TDAgMTB6XCIgY2xhc3M9XCJhaCBvblwiLz48L21hcmtlcj48L2RlZnM+PHBhdGggZD1cIk0xNDguNSA0Ny45UTEwNy41IDgwLjAgNjguOSAxMTAuMlwiIGNsYXNzPVwiZWQgXCIgbWFya2VyLWVuZD1cInVybCgjYTIpXCIvPjx0ZXh0IHg9XCIxMDAuN1wiIHk9XCI3NS4zXCIgdGV4dC1hbmNob3I9XCJtaWRkbGVcIiBjbGFzcz1cImVsIFwiPjAvMDwvdGV4dD48cGF0aCBkPVwiTTE4MS41IDQ3LjlRMjIyLjUgODAuMCAyNjEuMSAxMTAuMlwiIGNsYXNzPVwiZWQgXCIgbWFya2VyLWVuZD1cInVybCgjYTIpXCIvPjx0ZXh0IHg9XCIyMTUuN1wiIHk9XCI5Mi43XCIgdGV4dC1hbmNob3I9XCJtaWRkbGVcIiBjbGFzcz1cImVsIFwiPjEvMTwvdGV4dD48cGF0aCBkPVwiTTcwLjUgMTI5LjZRMTY1LjAgMTUxLjAgMjU2LjYgMTMwLjNcIiBjbGFzcz1cImVkIFwiIG1hcmtlci1lbmQ9XCJ1cmwoI2EyKVwiLz48dGV4dCB4PVwiMTY1LjBcIiB5PVwiMTUzLjBcIiB0ZXh0LWFuY2hvcj1cIm1pZGRsZVwiIGNsYXNzPVwiZWwgXCI+MC8wPC90ZXh0PjxwYXRoIGQ9XCJNMjU5LjUgMTIwLjRRMTY1LjAgOTkuMCA3My40IDExOS43XCIgY2xhc3M9XCJlZCBcIiBtYXJrZXItZW5kPVwidXJsKCNhMilcIi8+PHRleHQgeD1cIjE2NS4wXCIgeT1cIjEwNS4wXCIgdGV4dC1hbmNob3I9XCJtaWRkbGVcIiBjbGFzcz1cImVsIFwiPjEvMDwvdGV4dD48cGF0aCBkPVwiTTU5LjYgMTQzLjdRODkuMSAyMDAuOSAxNDMuNyAyMjkuMFwiIGNsYXNzPVwiZWQgXCIgbWFya2VyLWVuZD1cInVybCgjYTIpXCIvPjx0ZXh0IHg9XCI5MC41XCIgeT1cIjIwMy41XCIgdGV4dC1hbmNob3I9XCJtaWRkbGVcIiBjbGFzcz1cImVsIFwiPjEvMTwvdGV4dD48cGF0aCBkPVwiTTE1NS40IDIyMS4zUTEyNS45IDE2NC4xIDcxLjMgMTM2LjBcIiBjbGFzcz1cImVkIFwiIG1hcmtlci1lbmQ9XCJ1cmwoI2EyKVwiLz48dGV4dCB4PVwiMTI0LjVcIiB5PVwiMTY5LjVcIiB0ZXh0LWFuY2hvcj1cIm1pZGRsZVwiIGNsYXNzPVwiZWwgXCI+MC8wPC90ZXh0PjxwYXRoIGQ9XCJNMjYxLjMgMTM0LjZRMjA0LjEgMTY0LjEgMTc2LjAgMjE4LjdcIiBjbGFzcz1cImVkIFwiIG1hcmtlci1lbmQ9XCJ1cmwoI2EyKVwiLz48dGV4dCB4PVwiMjA1LjVcIiB5PVwiMTY5LjVcIiB0ZXh0LWFuY2hvcj1cIm1pZGRsZVwiIGNsYXNzPVwiZWwgXCI+MC8xPC90ZXh0PjxwYXRoIGQ9XCJNMTgzLjcgMjMwLjRRMjQwLjkgMjAwLjkgMjY5LjAgMTQ2LjNcIiBjbGFzcz1cImVkIFwiIG1hcmtlci1lbmQ9XCJ1cmwoI2EyKVwiLz48dGV4dCB4PVwiMjM5LjVcIiB5PVwiMjAzLjVcIiB0ZXh0LWFuY2hvcj1cIm1pZGRsZVwiIGNsYXNzPVwiZWwgXCI+MS8wPC90ZXh0PjxjaXJjbGUgY3g9XCIxNjVcIiBjeT1cIjM1XCIgcj1cIjIxXCIgY2xhc3M9XCJuZCBcIi8+PHRleHQgeD1cIjE2NVwiIHk9XCI0MFwiIHRleHQtYW5jaG9yPVwibWlkZGxlXCIgY2xhc3M9XCJudFwiPjAxPC90ZXh0PjxjaXJjbGUgY3g9XCI1MFwiIGN5PVwiMTI1XCIgcj1cIjIxXCIgY2xhc3M9XCJuZCBcIi8+PHRleHQgeD1cIjUwXCIgeT1cIjEzMFwiIHRleHQtYW5jaG9yPVwibWlkZGxlXCIgY2xhc3M9XCJudFwiPjExPC90ZXh0PjxjaXJjbGUgY3g9XCIyODBcIiBjeT1cIjEyNVwiIHI9XCIyMVwiIGNsYXNzPVwibmQgXCIvPjx0ZXh0IHg9XCIyODBcIiB5PVwiMTMwXCIgdGV4dC1hbmNob3I9XCJtaWRkbGVcIiBjbGFzcz1cIm50XCI+MTA8L3RleHQ+PGNpcmNsZSBjeD1cIjE2NVwiIGN5PVwiMjQwXCIgcj1cIjIxXCIgY2xhc3M9XCJuZCBcIi8+PHRleHQgeD1cIjE2NVwiIHk9XCIyNDVcIiB0ZXh0LWFuY2hvcj1cIm1pZGRsZVwiIGNsYXNzPVwibnRcIj4wMDwvdGV4dD48L3N2Zz48cD7XqdeZ150g15zXkSDXqdeQ16Mg15fXpSDXnNeQINeg15vXoNehINec1r4wMS4g157XkteZ16LXmdedINeQ15zXmdeVINeo16cg15DXnSDXnteq15fXmdec15nXnSDXkdeVLjwvcD4iLCIyIjoiPHA+JFFeeyp9PUpRJytLJ1E9eHknK3h5PXgkLiDXlNeT15zXktec15Ig157Xqteg15TXkiDXm9ee15UgRDogJHkkINeU15XXkCA8Yj7XlNen15zXmCDXlNen15XXk9edPC9iPi48L3A+PHA+JHo9eFxcY2RvdCB5JCDXlNeV15AgMSDXm9ep15TXp9ec15gg15TXoNeV15vXl9eZIDEg15XXktedINeU16fXldeT150gMS48L3A+PHA+PGI+15TXntei16jXm9eqINee15bXlNeUIDExLCDXotedINeX16TXmdek15QuPC9iPiDXm9eZ15XXldefINep157XqteX15nXnNeZ150g15HWviR5PTEkLCDXlNeZ15Ag157Xqteg15TXkteqINeb15DXmdec15Ug15zXpNeg15kg15TXlNeq15fXnNeUINeg15vXoNehIDEsINeV15zXm9efINeb15HXqCDXlNa+MSDXlNeo15DXqdeV158g16DXldeq158gJHo9MSQuPC9wPiIsIjIgKNei157XldeTIDIpIjoiPHA+15DXqNeR16LXlCDXntem15HXmdedOiAwLCAxLCAyLCAzLiDXotecINeU15fXpTogQ291bnQsIFVEIC8g15TXnteh16TXqCDXlNeX15PXqS48L3A+PHN2ZyBjbGFzcz1cImRnIHNkXCIgdmlld0JveD1cIi03IDAgMzQ3IDI0NVwiIHN0eWxlPVwibWF4LXdpZHRoOjQzNHB4XCIgcm9sZT1cImltZ1wiIGFyaWEtbGFiZWw9XCLXk9eZ15DXkteo157XqiDXntem15HXmdedXCI+PGRlZnM+PG1hcmtlciBpZD1cImEzXCIgdmlld0JveD1cIjAgMCAxMCAxMFwiIHJlZlg9XCI4XCIgcmVmWT1cIjVcIiBtYXJrZXJVbml0cz1cInVzZXJTcGFjZU9uVXNlXCIgbWFya2VyV2lkdGg9XCIxMVwiIG1hcmtlckhlaWdodD1cIjExXCIgb3JpZW50PVwiYXV0b1wiPjxwYXRoIGQ9XCJNMCAwTDEwIDVMMCAxMHpcIiBjbGFzcz1cImFoIFwiLz48L21hcmtlcj48bWFya2VyIGlkPVwiYTNiXCIgdmlld0JveD1cIjAgMCAxMCAxMFwiIHJlZlg9XCI4XCIgcmVmWT1cIjVcIiBtYXJrZXJVbml0cz1cInVzZXJTcGFjZU9uVXNlXCIgbWFya2VyV2lkdGg9XCIxMVwiIG1hcmtlckhlaWdodD1cIjExXCIgb3JpZW50PVwiYXV0b1wiPjxwYXRoIGQ9XCJNMCAwTDEwIDVMMCAxMHpcIiBjbGFzcz1cImFoIG9uXCIvPjwvbWFya2VyPjwvZGVmcz48cGF0aCBkPVwiTTkwLjMgNjAuNVExNjUuMCA4MS4wIDIzNi45IDYxLjNcIiBjbGFzcz1cImVkIFwiIG1hcmtlci1lbmQ9XCJ1cmwoI2EzKVwiLz48dGV4dCB4PVwiMTY1LjBcIiB5PVwiODMuMFwiIHRleHQtYW5jaG9yPVwibWlkZGxlXCIgY2xhc3M9XCJlbCBcIj4xMC8xPC90ZXh0PjxwYXRoIGQ9XCJNMjUyLjIgNzQuNVEyMzQuMCAxMjAuMCAyNTEuMSAxNjIuN1wiIGNsYXNzPVwiZWQgXCIgbWFya2VyLWVuZD1cInVybCgjYTMpXCIvPjx0ZXh0IHg9XCIyMzYuMFwiIHk9XCIxMjQuMFwiIHRleHQtYW5jaG9yPVwibWlkZGxlXCIgY2xhc3M9XCJlbCBcIj4xMC8yPC90ZXh0PjxwYXRoIGQ9XCJNMjM5LjcgMTc5LjVRMTY1LjAgMTU5LjAgOTMuMSAxNzguN1wiIGNsYXNzPVwiZWQgXCIgbWFya2VyLWVuZD1cInVybCgjYTMpXCIvPjx0ZXh0IHg9XCIxNjUuMFwiIHk9XCIxNjUuMFwiIHRleHQtYW5jaG9yPVwibWlkZGxlXCIgY2xhc3M9XCJlbCBcIj4xMC8zPC90ZXh0PjxwYXRoIGQ9XCJNNzcuOCAxNjUuNVE5Ni4wIDEyMC4wIDc4LjkgNzcuM1wiIGNsYXNzPVwiZWQgXCIgbWFya2VyLWVuZD1cInVybCgjYTMpXCIvPjx0ZXh0IHg9XCI5NC4wXCIgeT1cIjEyNC4wXCIgdGV4dC1hbmNob3I9XCJtaWRkbGVcIiBjbGFzcz1cImVsIFwiPjEwLzA8L3RleHQ+PHBhdGggZD1cIk0yMzkuNyA0OS41UTE2NS4wIDI5LjAgOTMuMSA0OC43XCIgY2xhc3M9XCJlZCBcIiBtYXJrZXItZW5kPVwidXJsKCNhMylcIi8+PHRleHQgeD1cIjE2NS4wXCIgeT1cIjM1LjBcIiB0ZXh0LWFuY2hvcj1cIm1pZGRsZVwiIGNsYXNzPVwiZWwgXCI+MTEvMDwvdGV4dD48cGF0aCBkPVwiTTI2Ny44IDE2NS41UTI4Ni4wIDEyMC4wIDI2OC45IDc3LjNcIiBjbGFzcz1cImVkIFwiIG1hcmtlci1lbmQ9XCJ1cmwoI2EzKVwiLz48dGV4dCB4PVwiMjg0LjBcIiB5PVwiMTI0LjBcIiB0ZXh0LWFuY2hvcj1cIm1pZGRsZVwiIGNsYXNzPVwiZWwgXCI+MTEvMTwvdGV4dD48cGF0aCBkPVwiTTkwLjMgMTkwLjVRMTY1LjAgMjExLjAgMjM2LjkgMTkxLjNcIiBjbGFzcz1cImVkIFwiIG1hcmtlci1lbmQ9XCJ1cmwoI2EzKVwiLz48dGV4dCB4PVwiMTY1LjBcIiB5PVwiMjEzLjBcIiB0ZXh0LWFuY2hvcj1cIm1pZGRsZVwiIGNsYXNzPVwiZWwgXCI+MTEvMjwvdGV4dD48cGF0aCBkPVwiTTYyLjIgNzQuNVE0NC4wIDEyMC4wIDYxLjEgMTYyLjdcIiBjbGFzcz1cImVkIFwiIG1hcmtlci1lbmQ9XCJ1cmwoI2EzKVwiLz48dGV4dCB4PVwiNDYuMFwiIHk9XCIxMjQuMFwiIHRleHQtYW5jaG9yPVwibWlkZGxlXCIgY2xhc3M9XCJlbCBcIj4xMS8zPC90ZXh0PjxwYXRoIGQ9XCJNNDkuNCA1OS4yQzE1LjUgNzQuOSA0MS4xIDQuNyA1NS43IDM3LjBcIiBjbGFzcz1cImVkIFwiIG1hcmtlci1lbmQ9XCJ1cmwoI2EzKVwiLz48dGV4dCB4PVwiMTMuNjE4NDQyNzUyODQ1NDk2XCIgeT1cIjM4LjQ3ODc5MTQwMDQ1OTg4XCIgdGV4dC1hbmNob3I9XCJtaWRkbGVcIiBjbGFzcz1cImVsIFwiPjBkLzA8L3RleHQ+PHBhdGggZD1cIk0yNzMuMSAzOC42QzI4OC45IDQuNyAzMTQuNSA3NC45IDI4Mi41IDU5LjZcIiBjbGFzcz1cImVkIFwiIG1hcmtlci1lbmQ9XCJ1cmwoI2EzKVwiLz48dGV4dCB4PVwiMzE2LjM4MTU1NzI0NzE1NDVcIiB5PVwiMzguNDc4NzkxNDAwNDU5ODc2XCIgdGV4dC1hbmNob3I9XCJtaWRkbGVcIiBjbGFzcz1cImVsIFwiPjBkLzE8L3RleHQ+PHBhdGggZD1cIk0yODAuNiAxODAuOEMzMTQuNSAxNjUuMSAyODguOSAyMzUuMyAyNzQuMyAyMDMuMFwiIGNsYXNzPVwiZWQgXCIgbWFya2VyLWVuZD1cInVybCgjYTMpXCIvPjx0ZXh0IHg9XCIzMTYuMzgxNTU3MjQ3MTU0NVwiIHk9XCIyMDkuNTIxMjA4NTk5NTQwMTNcIiB0ZXh0LWFuY2hvcj1cIm1pZGRsZVwiIGNsYXNzPVwiZWwgXCI+MGQvMjwvdGV4dD48cGF0aCBkPVwiTTU2LjkgMjAxLjRDNDEuMSAyMzUuMyAxNS41IDE2NS4xIDQ3LjUgMTgwLjRcIiBjbGFzcz1cImVkIFwiIG1hcmtlci1lbmQ9XCJ1cmwoI2EzKVwiLz48dGV4dCB4PVwiMTMuNjE4NDQyNzUyODQ1NTAzXCIgeT1cIjIwOS41MjEyMDg1OTk1NDAxM1wiIHRleHQtYW5jaG9yPVwibWlkZGxlXCIgY2xhc3M9XCJlbCBcIj4wZC8zPC90ZXh0PjxjaXJjbGUgY3g9XCI3MFwiIGN5PVwiNTVcIiByPVwiMjFcIiBjbGFzcz1cIm5kIFwiLz48dGV4dCB4PVwiNzBcIiB5PVwiNjBcIiB0ZXh0LWFuY2hvcj1cIm1pZGRsZVwiIGNsYXNzPVwibnRcIj4wPC90ZXh0PjxjaXJjbGUgY3g9XCIyNjBcIiBjeT1cIjU1XCIgcj1cIjIxXCIgY2xhc3M9XCJuZCBcIi8+PHRleHQgeD1cIjI2MFwiIHk9XCI2MFwiIHRleHQtYW5jaG9yPVwibWlkZGxlXCIgY2xhc3M9XCJudFwiPjE8L3RleHQ+PGNpcmNsZSBjeD1cIjcwXCIgY3k9XCIxODVcIiByPVwiMjFcIiBjbGFzcz1cIm5kIFwiLz48dGV4dCB4PVwiNzBcIiB5PVwiMTkwXCIgdGV4dC1hbmNob3I9XCJtaWRkbGVcIiBjbGFzcz1cIm50XCI+MzwvdGV4dD48Y2lyY2xlIGN4PVwiMjYwXCIgY3k9XCIxODVcIiByPVwiMjFcIiBjbGFzcz1cIm5kIFwiLz48dGV4dCB4PVwiMjYwXCIgeT1cIjE5MFwiIHRleHQtYW5jaG9yPVwibWlkZGxlXCIgY2xhc3M9XCJudFwiPjI8L3RleHQ+PC9zdmc+PHA+JDEwJDog16HXldek16jXmdedINee16LXnNeULCDXldee1r4zINeX15XXlteo15nXnSDXnNa+MC4gJDExJDog16HXldek16jXmdedINee15jXlCwg15XXnta+MCDXoteV15HXqNeZ150g15zWvjMuICQwZCQ6INeg16nXkNeo15nXnSwg15XXnNeQINee16nXoNeUINee15QgVUQuPC9wPiJ9';
+}
+{ // 79-miluim.js
+// two practice sheets of Digital Systems for electronics, 5784, from the reserve-duty folder. only what our own sheets do not have
+// every answer was simulated: shabbat/miluim.py
+const{i,m,sd,ck}=COURSE.$,U=x=>x===undefined?x:m(x);
+const sh=o=>HW.push({...o,g:o.g.map(g=>({...g,t:i(g.t),nw:i(g.nw),in:m(g.in),p:U(g.p),q:g.q.map(([a,b,c,p,h,s])=>[a,b,c,m(p),U(h),U(s)])}))});
+const note='תרגיל מהקורס המקביל באלקטרוניקה, תשפ״ד. הוא לא להגשה אצלנו. הכנסנו רק שאלות שאין בדפים שלנו.';
+const ml=sd([['A',45,60],['B',165,60],['C',290,60],['D',228,180]],[['A','A','0/0',undefined,-90],['A','B','1/0'],['B','B','1/0',undefined,-90],['B','C','0/0',-18],['C','A','0/0',-76],['C','D','1/0',-20],['D','C','0/0',-20],['D','B','1/1',-16]],{w:340,h:215});
+const mr=sd([['A',45,60,0],['B',165,60,0],['C',290,60,0],['D',290,185,0],['E',110,185,1]],[['A','A','0',undefined,-90],['A','B','1'],['B','B','1',undefined,-90],['B','C','0',-18],['C','A','0',-62],['C','D','1',-18],['D','C','0',-18],['D','E','1'],['E','C','0',-16],['E','B','1']],{w:340,h:230});
+const cans=sd([['0',35,130],['1',125,130],['2',215,130],['3',305,130]],[['0','1','01/0'],['1','2','01/0'],['2','3','01/0'],['0','2','10/0',-90],['1','3','10/0',-90],['2','0','10/1',-90],['3','0','01/1, 10/1',-170]],{w:340,h:240});
+const cir=ck(330,230,[['nand',62,30],['w','20,12 48,12 48,23 62,23'],['w','20,37 62,37'],['t',16,16,'1','end'],['t',16,41,'A','end'],['w','100,30 110,30 110,62 58,62 58,82 88,82'],['xnor',88,90],['w','20,98 88,98'],['t',16,102,'B','end'],['dot',40,98],['w','40,98 40,138 82,138'],['or',80,145],['w','20,152 82,152'],['t',16,156,'C','end'],['dot',52,152],['w','52,152 52,193 82,193'],['nor',80,200],['w','20,207 82,207'],['t',16,211,'0','end'],['w','110,145 150,145 150,158 168,158'],['w','118,200 150,200 150,172 168,172'],['nand',168,165],['w','126,90 224,90 224,118 240,118'],['w','206,165 224,165 224,132 240,132'],['nand',240,125],['w','278,125 300,125'],['t',306,129,'F','start']]);
+sh({id:'mx',n:'נוסף 1',lb:'נוסף: מרבב',free:1,t:'מרבב ושערים',file:'1PF4npyOROWF7SxbHeGipgf4jDw2lriXE',note,g:[
+{t:'לקרוא מרבב',see:'mux.sel',nw:'מקבלים מרבב מוכן, ומגלים איזו פונקציה הוא עושה.',
+ in:`הבקרה בוחרת כניסה אחת. מה שכתוב באותה כניסה הוא מה שיוצא.
+לכן עוברים על הכניסות אחת אחת, ולכל אחת יש **שתי** שורות בטבלה: $w=0$ ו-$w=1$.`,
+ q:[['1',0,'mux',`מהי הפונקציה שאותה מממש המעגל? מרבב 8 ל-1. הבקרה היא $x,y,z$, כאשר $x$ היא ה-MSB. הכניסות:
+| $I_0$ | $I_1$ | $I_2$ | $I_3$ | $I_4$ | $I_5$ | $I_6$ | $I_7$ |
+| 0 | 1 | $w$ | $w'$ | 1 | $w$ | $w'$ | $w$ |
+כתבו אותה כסכום מינטרמים של $F(x,y,z,w)$.`,'כניסה מספר $k$ אחראית על השורות $2k$ ו-$2k+1$.',`**הרעיון:** הסיבית $w$ היא האחרונה. לכן הכניסה $I_k$ אחראית על שתי שורות: $2k$ (כש-$w=0$) ו-$2k+1$ (כש-$w=1$).
+| הכניסה | מה כתוב בה | מינטרמים |
+| $I_0$ | 0 | אין |
+| $I_1$ | 1 | 2, 3 |
+| $I_2$ | $w$ | 5 |
+| $I_3$ | $w'$ | 6 |
+| $I_4$ | 1 | 8, 9 |
+| $I_5$ | $w$ | 11 |
+| $I_6$ | $w'$ | 12 |
+| $I_7$ | $w$ | 15 |
+$F=Σ(2,3,5,6,8,9,11,12,15)$
+**איפה נופלים:** $w$ נותן את השורה **האי זוגית**, ו-$w'$ את הזוגית. קל להחליף.`]]},
+{t:'משערים למרבב',see:'mux.half',nw:'קודם מפשטים מעגל, ואז בונים אותו שוב עם מרבב.',
+ in:`עוברים על המעגל משמאל לימין, וכותבים על כל חוט מה יש בו.
+שער עם עיגול ביציאה הופך את הכול.`,
+ q:[['2',0,'mux comb',`נתון המעגל:
+${cir}
+- $P$ הוא NAND של $1$ ו-$A$.
+- $R$ הוא XNOR של $P$ ו-$B$.
+- $S$ הוא OR של $B$ ו-$C$.
+- $T$ הוא NOR של $C$ ו-$0$.
+- $V$ הוא NAND של $S$ ו-$T$.
+- $F$ הוא NAND של $R$ ו-$V$.
+א. בטאו את $F$ כפונקציה של $A,B,C$. ב. צמצמו. ג. ממשו בעזרת MUX.`,'NAND עם 1 הוא NOT. NOR עם 0 הוא NOT.',`**א. חוט אחרי חוט:**
+$P=(1·A)'=A'$
+$R=A'⊙B=A⊕B$
+$S=B+C$
+$T=(C+0)'=C'$
+$V=((B+C)C')'=(BC')'$
+$F=(R·V)'=R'+V'=(A⊕B)'+BC'$
+**ב. מצמצמים.** $(A⊕B)'$ הוא 1 כש-$A=B$:
+$F=AB+A'B'+BC'$
+המינטרמים: $F=Σ(0,1,2,6,7)$
+אפשר גם $F=AB+A'B'+A'C'$. שתי התשובות מינימליות.
+**ג. מרבב 8 ל-1:** $A,B,C$ בבקרה. בכניסות 0, 1, 2, 6, 7 שמים 1, ובשאר 0.
+**חסכוני יותר, מרבב 4 ל-1:** $A,B$ בבקרה.
+| $AB$ | 00 | 01 | 10 | 11 |
+| הכניסה | 1 | $C'$ | 0 | 1 |
+**איפה נופלים:** מפספסים את העיגול של ה-XNOR או של ה-NAND האחרון. מציבים שורה אחת לבדיקה: $A=B=C=0$ נותן $F=1$.`],
+['3',0,'mux',"המערכת מקבלת מספר של 3 ביטים $A,B,C$. כשמספר ה-1 במספר הוא בדיוק שניים, $F=1$. לדוגמה, $110$ נותן $F=1$. ממשו בעזרת מרבב 4 ל-1.",'$A,B$ בבקרה. בכל מקרה שואלים: כמה 1 כבר יש, ומה צריך להיות $C$?',`שמים את $A,B$ בבקרה, ושואלים מה חסר מ-$C$:
+| $AB$ | כמה 1 כבר יש | הכניסה |
+| 00 | אפס. גם עם $C$ לא נגיע לשניים | 0 |
+| 01 | אחד. צריך עוד אחד | $C$ |
+| 10 | אחד. צריך עוד אחד | $C$ |
+| 11 | שניים. אסור עוד אחד | $C'$ |
+**בדיקה:** המינטרמים הם $Σ(3,5,6)$: 011, 101, 110.`]]}]});
+sh({id:'mf',n:'נוסף 2',lb:'נוסף: מילי ומור',free:1,t:'תכנון: רצפים ומכונת פחיות',file:'1pmjjqBtrPmuZqH08yqSHSCwI0nIqJJOY',note,g:[
+{t:'לזהות רצף, בשתי השיטות',see:'fsm.mm',nw:'אותה שאלה פעמיים: פעם במילי ופעם במור. ככה רואים את ההבדל.',
+ in:`כל מצב הוא **ההתחלה של הרצף שכבר ראינו**.
+במילי הפלט על החץ, ולכן מספיק לזכור 3 סיביות. במור הפלט בתוך המצב, ולכן צריך עוד מצב אחד: "סיימתי".`,
+ q:[['1 מילי',0,'fsm design',"המערכת מקבלת ביטים בכניסה $x$, ומוציאה '1' כשמגיעה הסדרה 1011. יש חפיפה. בנו דיאגרמת מילי, טבלת מצבים וטבלת מעברים, וכתבו את משוואת המוצא.",'ארבעה מצבים: כלום, 1, 10, 101. אחרי שהרצף הושלם, איזה חלק ממנו יכול להתחיל רצף חדש?',`**1. המצבים:** $A$ כלום. $B$ ראינו 1. $C$ ראינו 10. $D$ ראינו 101.
+${ml}
+**2. טבלת מצבים.** בכל תא: המצב הבא, ואחריו הפלט.
+| המצב | $x=0$ | $x=1$ |
+| $A$ | $A/0$ | $B/0$ |
+| $B$ | $C/0$ | $B/0$ |
+| $C$ | $A/0$ | $D/0$ |
+| $D$ | $C/0$ | $B/1$ |
+**למה מ-$D$ חוזרים ל-$B$ ולא ל-$A$?** יש חפיפה. ה-1 האחרון של 1011 הוא גם התחלה של רצף חדש.
+**למה מ-$D$ עם 0 הולכים ל-$C$?** ראינו 1010, והסוף שלו הוא 10.
+**3. קודים:** $A=00$ , $B=01$ , $C=10$ , $D=11$ (הסדר: $y_1y_0$).
+| $y_1y_0$ | הבא, $x=0$ | הבא, $x=1$ | $Z$, $x=0$ | $Z$, $x=1$ |
+| 00 | 00 | 01 | 0 | 0 |
+| 01 | 10 | 01 | 0 | 0 |
+| 10 | 00 | 11 | 0 | 0 |
+| 11 | 10 | 01 | 0 | 1 |
+**4. המוצא:** יש רק 1 אחד בטבלה.
+$Z=y_1y_0x$
+**ואם מבקשים גם דלגלגי D:** $D_0=x$ , $D_1=y_0x'+y_1y_0'x$.`],
+['1 מור',0,'fsm design','אותה מערכת (1011, עם חפיפה), עכשיו בשיטת מור.','מוסיפים מצב חמישי: הרצף הושלם. ממנו ממשיכים כמו מ-$B$.',`**1. חמישה מצבים:** $A$ עד $D$ כמו קודם, ועוד $E$: ראינו 1011. הפלט כתוב ליד המצב.
+| המצב | $x=0$ | $x=1$ | $Z$ |
+| $A$ | $A$ | $B$ | 0 |
+| $B$ | $C$ | $B$ | 0 |
+| $C$ | $A$ | $D$ | 0 |
+| $D$ | $C$ | $E$ | 0 |
+| $E$ | $C$ | $B$ | 1 |
+${mr}
+**2. קודים.** חמישה מצבים דורשים 3 דלגלגים: $A=000$ , $B=001$ , $C=010$ , $D=011$ , $E=100$. הקודים 101, 110, 111 לא בשימוש, ולכן הם צירופים אדישים.
+| $y_2y_1y_0$ | הבא, $x=0$ | הבא, $x=1$ | $Z$ |
+| 000 | 000 | 001 | 0 |
+| 001 | 010 | 001 | 0 |
+| 010 | 000 | 011 | 0 |
+| 011 | 010 | 100 | 0 |
+| 100 | 010 | 001 | 1 |
+**3. המוצא:** רק ב-$E$ יש 1, ועם האדישים:
+$Z=y_2$
+במור **אין $x$ במשוואת המוצא**. זו בדיקה מהירה.
+קודים אחרים נותנים משוואה אחרת, וגם היא נכונה.`]]},
+{t:'שתי כניסות ביחד',see:'fsm.back',nw:'עכשיו על כל חץ יש שתי סיביות, ובלי חפיפה.',
+ in:`אותו רעיון. רק במקום "הגיע 1" אומרים "הגיע 11".
+בלי חפיפה: אחרי שהרצף הושלם מתחילים מאפס.`,
+ q:[['2',0,'fsm design',`למערכת שתי כניסות $X_1,X_2$. המוצא הוא '1' כשבשתי הכניסות, ביחד, מגיעה הסדרה 1010. בלי חפיפה. בנו דיאגרמת מילי ודיאגרמת מור, וכתבו את משוואת המוצא.`,'הסדרה בשתי הכניסות ביחד היא 11, 00, 11, 00. מה קורה כשמגיע 01 באמצע?',`**1. הרצף** הוא 11, אחריו 00, אחריו 11, אחריו 00.
+**המצבים:** $A$ כלום. $B$ ראינו 11. $C$ ראינו 11,00. $D$ ראינו 11,00,11.
+**2. מילי:**
+| המצב | 00 | 01 | 10 | 11 |
+| $A$ | $A/0$ | $A/0$ | $A/0$ | $B/0$ |
+| $B$ | $C/0$ | $A/0$ | $A/0$ | $B/0$ |
+| $C$ | $A/0$ | $A/0$ | $A/0$ | $D/0$ |
+| $D$ | $A/1$ | $A/0$ | $A/0$ | $B/0$ |
+01 או 10 הורסים הכול, וחוזרים ל-$A$.
+ב-$D$ עם 00 הרצף הושלם. אין חפיפה, ולכן ל-$A$.
+ב-$D$ עם 11 לא חוזרים ל-$A$: ה-11 הזה יכול להתחיל רצף חדש, ולכן ל-$B$.
+**3. המוצא,** עם $A=00$ , $B=01$ , $C=10$ , $D=11$:
+$Z=y_1y_0X_1'X_2'$
+**4. מור:** מוסיפים $E$, עם פלט 1. מ-$D$ עם 00 הולכים ל-$E$ במקום ל-$A$. מ-$E$ ממשיכים בדיוק כמו מ-$A$: עם 11 ל-$B$, ואחרת ל-$A$.
+עם הקוד $E=100$ המוצא הוא $Z=y_2$.`]]},
+{t:'מכונה מסיפור',see:'fsm.state',nw:'אין רצף. המצב הוא כמה כסף נכנס.',
+ in:`שואלים: **מה המכונה חייבת לזכור?** רק כמה שקלים יש בה. לא באיזה סדר הם נכנסו.`,
+ q:[['3',0,'fsm design',`מכונת פחיות. פחית עולה 4 ₪. המכונה מקבלת מטבעות של 1 ₪ או 2 ₪ בלבד, ואינה מחזירה עודף. הכניסות: 1 ₪ הוא $X_1X_2=01$, 2 ₪ הוא $X_1X_2=10$. אם לא שמו כלום, $X_1X_2=00$ והמכונה נשארת באותו מצב. המוצא $Z$ הוא הפחית שיוצאת. שמות המצבים $y_1y_0$ נקבעים לפי מספר השקלים שיש במכונה. מצאו לפי שיטת מילי את משוואת המוצא $Z$.`,'ארבעה מצבים: 0, 1, 2, 3 שקלים. הצירוף 11 לא קורה, ולכן הוא אדיש.',`**1. המצבים** הם כמות השקלים: $00$ , $01$ , $10$ , $11$.
+${cans}
+עם 00 נשארים באותו מצב, ולכן החצים האלה לא מצוירים.
+**2. טבלה.** בכל תא: כמה שקלים יהיו, ואחריהם הפלט.
+| יש במכונה | לא שמו (00) | 1 ₪ (01) | 2 ₪ (10) | 11 |
+| 0 | $0/0$ | $1/0$ | $2/0$ | אדיש |
+| 1 | $1/0$ | $2/0$ | $3/0$ | אדיש |
+| 2 | $2/0$ | $3/0$ | $0/1$ | אדיש |
+| 3 | $3/0$ | $0/1$ | $0/1$ | אדיש |
+ב-3 שקלים עם מטבע של 2 ₪ יש 5 שקלים. הפחית יוצאת, ואין עודף.
+**3. איפה $Z=1$?** יש 2 ושמו 2. יש 3 ושמו 1. יש 3 ושמו 2.
+**4. מפה, עם העמודה 11 אדישה:**
+- 2 ₪ נכנסו ויש 2 או 3 שקלים: $y_1X_1$
+- יש 3 ונכנס 1 ₪: $y_1y_0X_2$
+$Z=y_1X_1+y_1y_0X_2$
+**הערה:** אפשר להבין את השאלה גם כך שהשקל המיותר נשאר במכונה, ואז מ-3 עוברים ל-1. המוצא $Z$ יוצא אותו דבר. במבחן כותבים במפורש איך הבנתם.
+**איפה נופלים:** בונים מצב לכל סדר של מטבעות. 1 ואז 2, או 2 ואז 1, זה אותו מצב: 3 שקלים.`]]}]});
 }
 { // 80-bank.js
 Object.assign(SRC,{"x79b":["תשע״ט מועד ב׳",""],"x76b":["תשע״ו מועד ב׳",""],"x80b":["תש״פ מועד ב׳",""],"xt3":["תרגול 3",""],"x76a":["תשע״ו מועד א׳",""],"x77b":["תשע״ז מועד ב׳",""],"x83":["תשפ״ג מועד ב׳",""],"x85":["תשפ״ה מועד א׳",""]});
