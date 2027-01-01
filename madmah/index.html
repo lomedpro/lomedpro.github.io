@@ -113,7 +113,10 @@ input,textarea,select{font-size:16px;min-height:44px;padding:8px 12px;border:1.5
 #sync{font-size:15px;color:var(--mute)}
 /* first visit */
 .in{list-style:none;padding:0;margin:0;max-width:none;display:grid;gap:28px 64px}@media(min-width:800px){.in{grid-template-columns:1fr 1fr;gap:44px 64px}}
-.in li{margin:0}.in h2{margin-bottom:2px;font-size:21px}.in p{margin-bottom:12px}
+/* the popup with the short explanation */
+.pop{width:min(760px,calc(100vw - 24px));max-height:min(88dvh,820px);padding:0;border:0;border-radius:18px;background:var(--bg);color:var(--ink);box-shadow:0 18px 60px #0007;overflow:hidden}.pop[open]{display:flex;flex-direction:column}.pop::backdrop{background:#0009}:root:has(.pop[open]){overflow:hidden}
+.poph{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 18px;border-bottom:1px solid var(--line)}.poph h2{margin:0;outline:0}.popx{min-width:44px;min-height:44px;padding:0;font-size:18px}.popb{overflow:auto;padding:14px 18px 20px;overscroll-behavior:contain}.popf{display:flex;flex-wrap:wrap;gap:8px;padding:12px 18px;border-top:1px solid var(--line)}.popf .main{flex:1 1 120px;justify-content:center}.popb .in{gap:22px 36px}
+.in li{margin:0}.in h3{margin-bottom:2px;font-size:21px}.in p{margin-bottom:12px}
 .pc{max-width:400px;display:grid;gap:4px}.pc.m,.pc.s{grid-template-columns:repeat(5,minmax(0,1fr))}.pc.m span{height:40px;display:grid;place-items:center;border-radius:8px;background:var(--t);color:var(--h);font:700 16px Rubik,Arial,sans-serif}.pc.m .w{background:var(--green);color:var(--bg)}.pc.m .o{background:var(--h);color:var(--bg)}
 .pc.s span{min-height:58px;display:grid;place-items:center;align-content:center;gap:3px;border-radius:10px;background:var(--t);color:var(--h);font-size:13px;font-weight:700;animation:lit .45s backwards}.pc.s .ic{width:21px;height:21px}
 @keyframes lit{from{background:var(--sf);color:var(--mute)}}
@@ -6090,16 +6093,21 @@ const dstr=(d=new Date)=>d.toLocaleDateString('he-IL',{weekday:'long',day:'numer
 const left=n=>n>1?`נשארו <b>${n} ימים</b> למבחן.`:n===1?'המבחן <b>מחר</b>.':n===0?'המבחן <b>היום</b>. בהצלחה!':'תאריך המבחן עבר, אפשר לבחור חדש.';
 // ---- first visit: how it works, in one minute ----
 const fresh=()=>!S.$last&&!Object.keys(S).some(k=>k[0]!=='$');
-function start(){const a=CH.map((x,i)=>i).filter(i=>!CH[i].opt);
-app.innerHTML=`<header class="band blue"><div><h1>איך זה עובד</h1><p style="margin-top:8px">כל החומר למבחן במבוא למדמ״ח, במקום אחד.</p>
-<div class="row" style="margin:14px 0 0"><label for="dt" style="font-weight:700">מתי המבחן שלך?</label><input type="date" id="dt" value="${examDate()}"></div><p style="margin-top:8px">היום ${dstr()}. <span id="lf" aria-live="polite">${left(daysLeft())}</span></p></div></header>
-<section class="band"><div><ol class="in">
-<li><h2>1. בוחרים פרק</h2><p>הסימן ✓ אומר שסיימת. הפרק המודגש הוא איפה שעצרת.</p><div class="pc m" aria-hidden="true">${a.map(i=>`<span data-h="${GR.find(g=>g[2].includes(i))[1]}" class="${i<2?'w':i===2?'o':''}">${i<2?ic('check'):i+1}</span>`).join('')}</div></li>
-<li><h2>2. עוברים חמישה שלבים</h2><p>אותו סדר בכל פרק, ולכל שלב צבע משלו.</p><div class="pc s">${ST.map((x,i)=>`<span data-h="${x[3]}" style="animation-delay:${.5+i*.45}s">${ic(x[2])}${x[1]}</span>`).join('')}</div></li>
-<li><h2>3. עוצרים מתי שרוצים</h2><p>הדף זוכר. "להמשיך" מחזיר בדיוק לאותו מקום.</p><div class="pc g" aria-hidden="true"><b>עצרת כאן</b><div><i></i></div></div></li>
-<li><h2>4. לפני המבחן</h2><p>מתאמנים על מבחן שלם ועל מה שטעית בו.</p><div class="pc t"><a data-h="purple" href="#tests">${ic('timer')}מבחני דמה</a><a data-h="orange" href="#wrong">${ic('redo')}הטעויות שלי</a><a data-h="red" href="#traps">${ic('warn')}מלכודות</a></div></li></ol>
-<div class="next" style="margin-top:32px;padding-bottom:10px">${cont('main')}${go('level',ic('check')+'כבר למדתי חלק')}</div></div></section>`;
-const d=$('#dt');d.onchange=()=>{if(d.value){S.$date=d.value;save();$('#lf').innerHTML=left(daysLeft())}}}
+// the short explanation is a popup over the chapters: once on the first visit, and again from the button on the home page
+let pop=null;const shut=()=>{if(pop)pop.close()};
+function start(){if(pop)return;const a=CH.map((x,i)=>i).filter(i=>!CH[i].opt),d=pop=document.createElement('dialog');d.className='pop';d.setAttribute('aria-labelledby','poph');
+d.innerHTML=`<div class="poph"><h2 id="poph" tabindex="-1" autofocus>איך זה עובד</h2><button class="popx" aria-label="סגירה">✕</button></div>
+<div class="popb"><p class="row"><label for="dt" style="font-weight:700">מתי המבחן שלך?</label><input type="date" id="dt" value="${examDate()}"></p><p><span id="lf" aria-live="polite">${left(daysLeft())}</span></p>
+<ol class="in">
+<li><h3>1. בוחרים פרק</h3><p>הסימן ✓ אומר שסיימת. הפרק המודגש הוא איפה שעצרת.</p><div class="pc m" aria-hidden="true">${a.map(i=>`<span data-h="${GR.find(g=>g[2].includes(i))[1]}" class="${i<2?'w':i===2?'o':''}">${i<2?ic('check'):i+1}</span>`).join('')}</div></li>
+<li><h3>2. עוברים חמישה שלבים</h3><p>אותו סדר בכל פרק, ולכל שלב צבע משלו.</p><div class="pc s">${ST.map((x,i)=>`<span data-h="${x[3]}" style="animation-delay:${.5+i*.45}s">${ic(x[2])}${x[1]}</span>`).join('')}</div></li>
+<li><h3>3. עוצרים מתי שרוצים</h3><p>הדף זוכר. "להמשיך" מחזיר בדיוק לאותו מקום.</p><div class="pc g" aria-hidden="true"><b>עצרת כאן</b><div><i></i></div></div></li>
+<li><h3>4. לפני המבחן</h3><p>מתאמנים על מבחן שלם ועל מה שטעית בו.</p><div class="pc t"><a data-h="purple" href="#tests">${ic('timer')}מבחני דמה</a><a data-h="orange" href="#wrong">${ic('redo')}הטעויות שלי</a><a data-h="red" href="#traps">${ic('warn')}מלכודות</a></div></li></ol></div>
+<div class="popf"><button class="go main popok">הבנתי</button>${go('level',ic('check')+'כבר למדתי חלק')}</div>`;
+document.body.append(d);const t=$('#dt',d);t.onchange=()=>{if(t.value){S.$date=t.value;save();$('#lf',d).innerHTML=left(daysLeft());if($('.map'))home()}};
+$('.popx',d).onclick=$('.popok',d).onclick=shut;
+d.onclick=e=>{if(e.target===d||e.target.closest('a'))shut()};
+d.onclose=()=>{d.remove();pop=null;S.$seen=1;local();if(location.hash==='#start')history.replaceState(null,'','#home')};d.showModal()}
 const GR=[['חומר הבוחן','blue',[0,1,2,3,4]],['מערכים','teal',[5,6,7,8]],['מצביעים וזיכרון','purple',[9,10,11]],['מחרוזות, רקורסיה ורשומות','pink',[12,13,14]],['לסיום','orange',[15]]];
 const GL={basics:'int',ops:'&&',cond:'if',loops:'for',func:'f( )',1:'[ ]',2:'[ ][ ]',3:'find',4:'sort',5:'*p',6:'new',p:'**p',7:'"abc"',8:'f(n-1)',9:'struct',files:'.txt'};
 const nextCh=()=>CH.findIndex((x,i)=>!x.opt&&!doneCh(i));
@@ -6312,12 +6320,12 @@ app.innerHTML=`<header class="band blue"><div><h1>${short?'מסלול מקוצר
 const sat=$('#sat');if(sat)sat.onchange=()=>{S.$sat=sat.checked?1:0;save();plan()};const dt=$('#dt');if(dt)dt.onchange=()=>{if(dt.value){S.$date=dt.value;save();plan()}};setAll('[data-d]',x=>x.onchange=()=>{G('days')[x.dataset.d]=x.checked;save()});setAll('[data-lv]',b=>b.onclick=()=>{S.$lv=+b.dataset.lv;save();plan('fast')});setAll('[data-f]',b=>b.onclick=()=>{G('fast')[b.dataset.f]=G('fast')[b.dataset.f]?0:1;save();plan('fast')})}
 
 // ---- router ----
-const VIEWS={home:['home',home],start:['home',start,'איך זה עובד'],hw:['hw',a=>HX.view(a),'שיעורי בית'],level:['home',level,'מה אני כבר יודע'],tests:['tests',tests,'מבחני דמה'],exam:['tests',a=>exam(a),'מבחן עם שעון'],drill:['tests',drill,'תרגול מעורב'],labs:['tests',labs,'המעבדות של השנה'],byexam:['tests',byexam,'לפי מבחן'],wrong:['tests',()=>{const w=wrongs();sub('השאלות שטעיתי בהן',w.length?'לחץ "לנסות שוב". מי שפותר בניסיון הראשון, השאלה יוצאת מהרשימה.':'');if(w.length)qlist($('#sb'),w);else $('#sb').innerHTML='<p>אין כאן שאלות כרגע.</p>'+go('drill','ל־10 שאלות אקראיות','main')},'השאלות שטעיתי בהן'],cards:['tests',()=>{sub('כרטיסיות','');deck($('#sb'),FR.Q.filter(q=>q.k!=='files'))},'כרטיסיות'],final:['tests',final,FIN.t],traps:['tests',traps,'כל המלכודות'],code:['code',code,'כתיבת קוד'],sheet:['sheet',sheet,'דף נוסחאות'],track:['track',track,'המעקב שלי'],plan:['track',()=>plan(),'תוכנית לפי ימים'],fast:['track',()=>plan('fast'),'מסלול מקוצר']};
-function route(keep){if(keep!==0)keepY();clearInterval(timer);timer=0;stopAll();const y=scrollY,h=location.hash.slice(1)||(fresh()?'start':'home'),[b,...rest]=h.split('-'),i=CH.findIndex((_,j)=>hash(j)===b),v=VIEWS[b]||VIEWS.home;app.onclick=null;
+const VIEWS={home:['home',home],start:['home',home],hw:['hw',a=>HX.view(a),'שיעורי בית'],level:['home',level,'מה אני כבר יודע'],tests:['tests',tests,'מבחני דמה'],exam:['tests',a=>exam(a),'מבחן עם שעון'],drill:['tests',drill,'תרגול מעורב'],labs:['tests',labs,'המעבדות של השנה'],byexam:['tests',byexam,'לפי מבחן'],wrong:['tests',()=>{const w=wrongs();sub('השאלות שטעיתי בהן',w.length?'לחץ "לנסות שוב". מי שפותר בניסיון הראשון, השאלה יוצאת מהרשימה.':'');if(w.length)qlist($('#sb'),w);else $('#sb').innerHTML='<p>אין כאן שאלות כרגע.</p>'+go('drill','ל־10 שאלות אקראיות','main')},'השאלות שטעיתי בהן'],cards:['tests',()=>{sub('כרטיסיות','');deck($('#sb'),FR.Q.filter(q=>q.k!=='files'))},'כרטיסיות'],final:['tests',final,FIN.t],traps:['tests',traps,'כל המלכודות'],code:['code',code,'כתיבת קוד'],sheet:['sheet',sheet,'דף נוסחאות'],track:['track',track,'המעקב שלי'],plan:['track',()=>plan(),'תוכנית לפי ימים'],fast:['track',()=>plan('fast'),'מסלול מקוצר']};
+function route(keep){if(keep!==0)keepY();clearInterval(timer);timer=0;stopAll();const y=scrollY,h=location.hash.slice(1)||'home',[b,...rest]=h.split('-'),i=CH.findIndex((_,j)=>hash(j)===b),v=VIEWS[b]||VIEWS.home;app.onclick=null;
 document.documentElement.dataset.h=i>=0?(ST.find(x=>x[0]===rest[0])||ST[0])[3]:b==='traps'?'red':b==='files'?'blue':{home:'blue',hw:'purple',tests:'orange',code:'purple',sheet:'teal',track:'green'}[v[0]];
 if(i<0)setFocus(0);
 if(i>=0){chapter(i,rest[0],rest[1]==='back');const to=/^s\d+$/.test(rest[1]||'')&&$('#sec'+rest[1].slice(1));if(to){setTimeout(()=>to.scrollIntoView({block:'start'}),60)}}else v[1](rest.join('-'));const cur=i>=0?'home':v[0];$$('#nav a').forEach(a=>a.getAttribute('href')==='#'+cur?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
-document.title=(i>=0?CH[i].t+' | ':v[2]?v[2]+' | ':'')+'מבוא למדמ״ח למבחן';scrollTo(0,keep===1?y:0)}
+document.title=(i>=0?CH[i].t+' | ':v[2]?v[2]+' | ':'')+'מבוא למדמ״ח למבחן';scrollTo(0,keep===1?y:0);if(b==='start'||!location.hash&&fresh()&&!S.$seen)start();else if(keep!==1||!fresh())shut()}
 let yt=0;const keepY=()=>{if($('#steps')){S.$y=scrollY/Math.max(1,document.documentElement.scrollHeight);local()}};addEventListener('scroll',()=>{clearTimeout(yt);yt=setTimeout(keepY,400)},{passive:true});addEventListener('pagehide',keepY);
 addEventListener('hashchange',()=>route());route(0);Sync.init();
 const th=$('#th'),dark=()=>{const d=document.documentElement.dataset,m=d.mode||d.theme;return m?m==='dark':matchMedia('(prefers-color-scheme:dark)').matches};
